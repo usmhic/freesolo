@@ -22,7 +22,7 @@ public class JwtProvider {
     public JwtProvider(AppProperties props) {
         String secret = props.getJwt().getSecret();
         if (secret == null || secret.length() < 32) {
-            throw new IllegalStateException("JWT_SECRET must be configured with at least 32 characters");
+            throw new IllegalStateException("AUTH_SECRET must be configured with at least 32 characters");
         }
         this.props = props;
     }

@@ -2,9 +2,11 @@ spring:
   application:
     name: freesolo-api
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/freesolo}
-    username: ${POSTGRES_USER:postgres}
-    password: ${POSTGRES_PASSWORD}
+    # DATABASE_URL (postgresql://user:password@host:port/database) overrides these;
+    # see config/DatabaseUrlEnvironmentPostProcessor.
+    url: jdbc:postgresql://localhost:5432/freesolo
+    username: freesolo
+    password: ${POSTGRES_PASSWORD:}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -45,7 +47,7 @@ server:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:}
+    secret: ${AUTH_SECRET:}
     expiration-ms: ${JWT_EXPIRATION_MS:2592000000} # 30 days
   admin-email: ${ADMIN_EMAIL:admin@freesolo.local}
   cors:
@@ -53,7 +55,7 @@ app:
     # web app, Expo web or a test client happens to come up on locally. Set
     # CORS_ORIGINS explicitly in production to pin exact origins.
     allowed-origins: ${CORS_ORIGINS:http://localhost:*,http://127.0.0.1:*,exp://*,freesolo://*}
-  frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  frontend-url: ${APP_URL:http://localhost:3000}
   cookie:
     secure: ${COOKIE_SECURE:false}
     same-site: ${COOKIE_SAME_SITE:Lax}
@@ -88,7 +90,7 @@ app:
     model: ${OPENROUTER_MODEL:}
     base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
     timeout-ms: ${OPENROUTER_TIMEOUT_MS:20000}
-    app-url: ${FRONTEND_URL:http://localhost:3000}
+    app-url: ${APP_URL:http://localhost:3000}
 
   oauth:
     google:

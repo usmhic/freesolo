@@ -27,8 +27,8 @@ jobs:
       run:
         working-directory: web
     env:
-      SPRING_BOOT_API_URL: http://localhost:8080
-      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      API_URL: http://localhost:8080
+      APP_URL: http://localhost:3000
 
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +38,7 @@ jobs:
         run: |
           jwt_secret="$(openssl rand -hex 32)"
           echo "::add-mask::$jwt_secret"
-          echo "JWT_SECRET=$jwt_secret" >> "$GITHUB_ENV"
+          echo "AUTH_SECRET=$jwt_secret" >> "$GITHUB_ENV"
 
       - uses: pnpm/action-setup@v4
         with:
@@ -125,8 +125,8 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           build-args: |
-            APP_URL=${{ vars.NEXT_PUBLIC_APP_URL || 'https://freesolo.osas.cloud' }}
-            SPRING_BOOT_API_URL=${{ vars.SPRING_BOOT_API_URL || 'https://api.freesolo.osas.cloud' }}
+            APP_URL=${{ vars.APP_URL || vars.NEXT_PUBLIC_APP_URL || 'https://freesolo.osas.cloud' }}
+            API_URL=${{ vars.API_URL || vars.SPRING_BOOT_API_URL || 'https://api.freesolo.osas.cloud' }}
 
   # ── Docker smoke test (PRs only) ─────────────────────────────────────────────
   docker-test:
@@ -143,7 +143,7 @@ jobs:
         run: |
           jwt_secret="$(openssl rand -hex 32)"
           echo "::add-mask::$jwt_secret"
-          echo "JWT_SECRET=$jwt_secret" >> "$GITHUB_ENV"
+          echo "AUTH_SECRET=$jwt_secret" >> "$GITHUB_ENV"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -161,9 +161,9 @@ jobs:
       - name: Start container
         run: |
           docker run -d --name freesolo-web-test -p 3000:3000 \
-            -e SPRING_BOOT_API_URL=http://localhost:8080 \
-            -e JWT_SECRET \
-            -e NEXT_PUBLIC_APP_URL=http://localhost:3000 \
+            -e API_URL=http://localhost:8080 \
+            -e AUTH_SECRET \
+            -e APP_URL=http://localhost:3000 \
             freesolo-web:pr-test
 
       - name: Wait for server

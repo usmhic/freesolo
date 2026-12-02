@@ -44,6 +44,8 @@ try {
         !a.data.equals(b.data)
       )
         stale.push(path);
+    } else if (path.endsWith(".ico")) {
+      if (!readFileSync(actual).equals(readFileSync(expected))) stale.push(path);
     } else if (
       // Text exports may be checked out with CRLF on Windows; compare content, not line endings.
       readFileSync(actual, "utf8").replace(/\r\n/g, "\n") !==

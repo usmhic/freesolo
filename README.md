@@ -140,7 +140,7 @@ Mobile (Expo) ───────── Bearer token ────────�
 ```
 
 The API is the single source of truth. The web app never touches the database directly — it
-proxies `/api/**` and verifies the JWT cookie locally with the same `JWT_SECRET`. The mobile app
+proxies `/api/**` and verifies the JWT cookie locally with the same `AUTH_SECRET`. The mobile app
 skips the proxy entirely and calls the API with a Bearer token.
 
 Full breakdown in [ARCHITECTURE.md](./ARCHITECTURE.md).
@@ -157,17 +157,20 @@ Full breakdown in [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## 🔧 Configuration
 
-All configuration lives in the ignored root `.env`. Copy [`.env.example`](./.env.example), set the
-three empty secrets (`POSTGRES_PASSWORD`, `JWT_SECRET`, `MINIO_PASSWORD`), and run
-`node scripts/check-env.mjs`. The template is grouped by what each setting is for:
+All configuration lives in the ignored root `.env` (local) and `.env.prod` (production), which share
+the tracked [`.env.example`](./.env.example) layout. Copy the template, fill `POSTGRES_PASSWORD`,
+`DATABASE_URL`, `AUTH_SECRET` and `MINIO_SECRET_KEY`, and run `node scripts/check-env.mjs`.
+The template is grouped by what each setting is for (see
+[LOCAL_DEVELOPMENT.md](./LOCAL_DEVELOPMENT.md#environment)):
 
 | Group | Variables |
 |---|---|
-| App | `APP_URL` (public web URL), ports, and the API URL for the web and mobile apps |
-| Database | `POSTGRES_*` and `DATABASE_URL` (for running the API natively) |
-| Sign-in | `JWT_SECRET` (shared by the API and web app) and `ADMIN_EMAIL` (gets the admin role) |
-| File storage | `MINIO_*`; `MINIO_PUBLIC_URL` is returned for uploaded files |
-| Optional | `OPENROUTER_*` (AI answer checking), `ORS_API_KEY` (routing), `RESEND_API_KEY` (email), `EXPO_ACCESS_TOKEN` (push), `GOOGLE_*` / `APPLE_*` (social sign-in) |
+| App | `APP_URL` (public web URL), `API_URL` and `EXPO_PUBLIC_API_URL` |
+| Local ports | Host ports for native and Compose runs |
+| Database | `POSTGRES_PASSWORD` and `DATABASE_URL` (`postgresql://user:password@host:port/database`) |
+| Auth | `AUTH_SECRET` (shared by the API and web app), `ADMIN_EMAIL` (gets the admin role), `GOOGLE_*` / `APPLE_*` (optional social sign-in) |
+| Storage | `MINIO_*`; `MINIO_PUBLIC_URL` is returned for uploaded files |
+| Optional | `RESEND_API_KEY` / `EMAIL_FROM` (email), `OPENROUTER_*` (AI answer checking), `ORS_API_KEY` (routing), `EXPO_ACCESS_TOKEN` (push) |
 
 Optional services stay off while their keys are empty. ⚠️ Change every password and secret before
 deployment. Other API settings have working defaults, documented in [api/README.md](./api/README.md).

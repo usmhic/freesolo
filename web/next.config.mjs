@@ -8,20 +8,25 @@ const withMDX = createMDX();
 
 // Next.js resolves `rewrites()` at BUILD time and bakes the result into
 // routes-manifest.json, so this must be set as a build arg (see Dockerfile) —
-// a runtime `-e SPRING_BOOT_API_URL` will not reach the /api/** proxy.
-const SPRING_BOOT_API_URL =
-  process.env.SPRING_BOOT_API_URL ?? 'https://api.freesolo.osas.cloud';
+// a runtime `-e API_URL` will not reach the /api/** proxy. API_INTERNAL_URL
+// (optional) lets the proxy use a private address, e.g. http://api:8080 in Compose.
+const API_URL =
+  process.env.API_INTERNAL_URL || process.env.API_URL || 'https://api.freesolo.osas.cloud';
+
+// .env keeps one APP_URL; expose it to client code under the name Next.js inlines.
+const publicEnv = process.env.APP_URL ? { NEXT_PUBLIC_APP_URL: process.env.APP_URL } : {};
 
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
   output: 'standalone',
+  env: publicEnv,
   async rewrites() {
     return [
       // Proxy all /api/** requests to the Spring Boot API
       {
         source: '/api/:path*',
-        destination: `${SPRING_BOOT_API_URL}/api/:path*`,
+        destination: `${API_URL}/api/:path*`,
       },
       // Fumadocs MDX
       {

@@ -8,7 +8,8 @@ The web front-end for the FreeSolo platform. Serves the public landing page, the
 
 `public/new-logo.png` is the original brand master. From the repository root, run
 `node scripts/generate-brand.mjs` to regenerate the web marks, 16–512 px browser
-icons, 180 px Apple icon, 1200 × 630 social card, 1024 px mobile app and Android
+icons (transparent favicons and `app/favicon.ico`, plus opaque maskable PWA
+icons), 180 px Apple icon, 1200 × 630 social card, 1024 px mobile app and Android
 adaptive assets, monochrome notification assets, and splash mark. The generator
 preserves transparency for marks and uses opaque backgrounds for app icons.
 Legacy `logo.png` and `logo-dark.png` paths both use the new artwork.
@@ -22,7 +23,7 @@ Legacy `logo.png` and `logo-dark.png` paths both use the new artwork.
 | Language | TypeScript |
 | Auth | JWT cookie verified via `jose` — issued by the Spring Boot API |
 | API calls | `lib/server-api.ts` (signed-in server calls), `lib/public-api.ts` (cached public reads), `lib/browser-api.ts` (browser calls through the proxy) |
-| API proxy | Next.js rewrites — `/api/**` → Spring Boot at `SPRING_BOOT_API_URL` |
+| API proxy | Next.js rewrites — `/api/**` → Spring Boot at `API_URL` |
 | Docs | Fumadocs MDX at `/docs` |
 | UI | Tailwind CSS 4 · lucide-react |
 
@@ -35,16 +36,18 @@ cp .env.example .env
 docker compose up --build web
 ```
 
-For native web work, run `pnpm install` and `pnpm dev` with `SPRING_BOOT_API_URL` and `JWT_SECRET` exported by your shell.
+For native web work, run `pnpm install` and `pnpm dev`; `next.config.mjs` loads the root `.env`.
 
-The Spring Boot API must be running at `SPRING_BOOT_API_URL`.
+The Spring Boot API must be running at `API_URL`.
 
 ### Required environment variables
 
 | Variable | Description |
 |---|---|
-| `SPRING_BOOT_API_URL` | URL of the Spring Boot API. Defaults to `https://api.freesolo.osas.cloud`. Needed at **build** time (baked into the `/api/**` rewrite) *and* at runtime (server-side calls in `lib/server-api.ts` and `lib/public-api.ts`) |
-| `JWT_SECRET` | **Must match** the API's `JWT_SECRET` — used to verify the auth cookie locally |
+| `APP_URL` | Public URL of this web app; exposed to the browser bundle as `NEXT_PUBLIC_APP_URL` at **build** time |
+| `API_URL` | URL of the Spring Boot API. Defaults to `https://api.freesolo.osas.cloud`. Needed at **build** time (baked into the `/api/**` rewrite) *and* at runtime (server-side calls in `lib/server-api.ts` and `lib/public-api.ts`) |
+| `API_INTERNAL_URL` | Optional private API URL that wins over `API_URL` for the proxy and server-side calls (Compose sets `http://api:8080`) |
+| `AUTH_SECRET` | **Must match** the API's `AUTH_SECRET` — used to verify the auth cookie locally |
 | `NEXT_PUBLIC_MAP_TILE_URL` | Optional. Raster tile URL template (`{z}/{x}/{y}`) for maps. Empty uses OpenStreetMap's public tiles, which are meant for light traffic; set your own provider for production. Inlined at **build** time |
 | `NEXT_PUBLIC_MAP_TILE_DARK_URL` | Optional. Dark-mode tiles. Without it, dark mode tints the light tiles |
 | `NEXT_PUBLIC_MAP_TILE_ATTRIBUTION` | Optional. Attribution HTML for a custom tile provider |
@@ -58,17 +61,17 @@ The shared values used by Compose are documented in the root `.env.example`.
 
 1. The user signs in via `/admin/sign-in`, which calls `POST /api/auth/otp/verify` (or an OAuth callback).
 2. Spring Boot issues a `freesolo-token` HttpOnly cookie containing a signed JWT.
-3. Server components (`lib/auth.ts`) read and verify that cookie using `jose` and the shared `JWT_SECRET`.
+3. Server components (`lib/auth.ts`) read and verify that cookie using `jose` and the shared `AUTH_SECRET`.
 4. Server actions (`lib/server-api.ts`) forward the token to Spring Boot in the `Authorization: Bearer` header.
 5. Browser requests to `/api/**` are proxied by Next.js rewrites, so cookies pass through automatically.
 
 ## How the API proxy works
 
-`next.config.mjs` rewrites `/api/:path*` → `${SPRING_BOOT_API_URL}/api/:path*`.
+`next.config.mjs` rewrites `/api/:path*` → `${API_INTERNAL_URL || API_URL}/api/:path*`.
 
 Next.js resolves `rewrites()` when `next build` runs and writes the result into
 `routes-manifest.json`, so the proxy target is fixed at build time. Pass it as a
-Docker `--build-arg`; a runtime `-e SPRING_BOOT_API_URL` only affects the
+Docker `--build-arg`; a runtime `-e API_URL` only affects the
 server-side client in `lib/server-api.ts`.
 
 This means the browser never needs to know the Spring Boot URL, CORS is transparent, and HttpOnly cookies work seamlessly across both layers.
@@ -141,14 +144,14 @@ pnpm types:check   # tsc --noEmit + Fumadocs type gen
 # Build (NEXT_PUBLIC_APP_URL and the /api/** proxy target are inlined here)
 docker build \
   --build-arg APP_URL=https://freesolo.osas.cloud \
-  --build-arg SPRING_BOOT_API_URL=https://api.freesolo.osas.cloud \
+  --build-arg API_URL=https://api.freesolo.osas.cloud \
   -t freesolo-web .
 
-# Run (supply runtime secrets via environment). SPRING_BOOT_API_URL here only
+# Run (supply runtime secrets via environment). API_INTERNAL_URL here only
 # redirects server-side calls; the browser proxy uses the build-arg value.
 docker run -p 3000:3000 \
-  -e SPRING_BOOT_API_URL=http://api:8080 \
-  -e JWT_SECRET=your-shared-secret-here \
+  -e API_INTERNAL_URL=http://api:8080 \
+  -e AUTH_SECRET=your-shared-secret-here \
   freesolo-web
 ```
 

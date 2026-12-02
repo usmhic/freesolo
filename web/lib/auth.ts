@@ -31,7 +31,7 @@ interface TokenPayload extends JWTPayload {
 }
 
 async function verifyToken(token: string): Promise<TokenPayload | null> {
-  const configuredSecret = process.env.JWT_SECRET;
+  const configuredSecret = process.env.AUTH_SECRET;
   if (!configuredSecret) return null;
 
   try {

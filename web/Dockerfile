@@ -15,17 +15,20 @@ RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
 # ── Build ─────────────────────────────────────────────────────────────────────
 FROM base AS builder
 
-# Both are consumed at BUILD time: Next.js bakes `rewrites()` into
-# routes-manifest.json and inlines NEXT_PUBLIC_* into the client bundle, so
-# supplying these only at runtime has no effect on either.
-ARG SPRING_BOOT_API_URL=https://api.freesolo.osas.cloud
+# Consumed at BUILD time: Next.js bakes `rewrites()` into routes-manifest.json
+# and inlines APP_URL (as NEXT_PUBLIC_APP_URL) into the client bundle, so
+# supplying these only at runtime has no effect on either. API_INTERNAL_URL is
+# optional and lets the /api proxy use a private address (Compose: http://api:8080).
+ARG API_URL=https://api.freesolo.osas.cloud
+ARG API_INTERNAL_URL=
 ARG APP_URL=https://freesolo.osas.cloud
 # Optional map tile provider; empty means OpenStreetMap's public tiles.
 ARG NEXT_PUBLIC_MAP_TILE_URL=
 ARG NEXT_PUBLIC_MAP_TILE_DARK_URL=
 ARG NEXT_PUBLIC_MAP_TILE_ATTRIBUTION=
-ENV SPRING_BOOT_API_URL=${SPRING_BOOT_API_URL} \
-    NEXT_PUBLIC_APP_URL=${APP_URL} \
+ENV API_URL=${API_URL} \
+    API_INTERNAL_URL=${API_INTERNAL_URL} \
+    APP_URL=${APP_URL} \
     NEXT_PUBLIC_MAP_TILE_URL=${NEXT_PUBLIC_MAP_TILE_URL} \
     NEXT_PUBLIC_MAP_TILE_DARK_URL=${NEXT_PUBLIC_MAP_TILE_DARK_URL} \
     NEXT_PUBLIC_MAP_TILE_ATTRIBUTION=${NEXT_PUBLIC_MAP_TILE_ATTRIBUTION}
@@ -46,14 +49,14 @@ LABEL org.opencontainers.image.title="freesolo-web" \
       org.opencontainers.image.authors="usmhic" \
       org.opencontainers.image.licenses="MIT"
 
-# SPRING_BOOT_API_URL here only serves server-side calls (lib/api-client.ts);
-# override with -e to reach the API over an internal address, e.g.
+# API_URL here only serves server-side calls (lib/public-api.ts); set
+# API_INTERNAL_URL with -e to reach the API over an internal address, e.g.
 # http://api:8080 inside Compose.
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
-    SPRING_BOOT_API_URL=https://api.freesolo.osas.cloud
+    API_URL=https://api.freesolo.osas.cloud
 
 RUN apk add --no-cache curl \
  && addgroup --system --gid 1001 nodejs \

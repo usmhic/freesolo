@@ -49,7 +49,7 @@ export default async function HomePage() {
               <span className="size-1.5 rounded-full bg-sunset" />
               {t.badge}
             </span>
-            <h1 className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-6xl lg:text-[4.1rem]">
+            <h1 className="mt-6 font-display text-[2.6rem] font-bold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[4rem]">
               {t.h1a}
               <br />
               {t.h1b}
@@ -146,11 +146,14 @@ export default async function HomePage() {
       <section className="py-14 sm:py-24">
         <div className="container-page">
           <SectionHeading eyebrow={t.whyEyebrow} title={t.whyTitle} lead={t.whyLead} center />
-          <div className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+          <div className="mt-8 grid overflow-hidden rounded-3xl border border-line bg-surface sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
             {t.why.map(([title, body], i) => {
               const Icon = WHY_ICONS[i];
               return (
-                <div key={title} className="card flex gap-4 p-4 sm:block sm:p-6">
+                <div
+                  key={title}
+                  className="flex gap-4 border-line p-5 not-first:border-t sm:block sm:p-7 sm:not-first:border-t-0 sm:[&:nth-child(n+3)]:border-t sm:even:border-s lg:[&:nth-child(n+3)]:border-t-0 lg:not-first:border-s"
+                >
                   <Icon className="mt-0.5 size-6 shrink-0 text-sunset" />
                   <div className="min-w-0">
                     <h3 className="font-display text-lg font-bold sm:mt-4">{title}</h3>
@@ -179,8 +182,11 @@ export default async function HomePage() {
               ))}
             </div>
           ) : (
-            <div className="mt-10 grid gap-6 rounded-3xl border border-dashed border-line p-10 text-center">
-              <p className="text-ink-soft">
+            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-line bg-surface px-5 py-4 sm:mt-10">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sunset-soft text-sunset">
+                <Users className="size-5" />
+              </span>
+              <p className="text-sm text-ink-soft sm:text-[15px]">
                 {t.noTrips}{" "}
                 <Link href="/play" className="font-semibold text-sunset hover:underline">{t.noTripsLink}</Link>.
               </p>
@@ -227,7 +233,7 @@ export default async function HomePage() {
             <svg aria-hidden className="absolute inset-0 size-full opacity-20" viewBox="0 0 800 300" preserveAspectRatio="none">
               <path d="M-20 260 C 160 160, 300 300, 460 180 S 700 60, 820 120" fill="none" stroke="#fff" strokeWidth="4" strokeDasharray="3 14" strokeLinecap="round" />
             </svg>
-            <h2 className="relative font-display text-3xl font-extrabold tracking-tight sm:text-5xl">{t.finalTitle}</h2>
+            <h2 className="relative font-display text-3xl font-bold tracking-[-0.03em] sm:text-5xl">{t.finalTitle}</h2>
             <p className="relative mx-auto mt-4 max-w-xl text-white/90">{t.finalLead}</p>
             <div className="relative mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link href="/play" className="btn bg-white px-6 py-3 text-navy hover:bg-white/90">{t.start} <ArrowRight className="size-4" /></Link>

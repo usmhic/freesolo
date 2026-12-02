@@ -7,7 +7,7 @@ server:
 app:
   cors:
     allowed-origins: ${CORS_ORIGINS:https://freesolo.osas.cloud}
-  frontend-url: ${FRONTEND_URL:https://freesolo.osas.cloud}
+  frontend-url: ${APP_URL:https://freesolo.osas.cloud}
   cookie:
     secure: true
     same-site: None

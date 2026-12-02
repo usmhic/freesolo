@@ -25,7 +25,7 @@ Mobile (Expo)  ──────────────────── Bear
   REST API backed by PostgreSQL via Spring Data JPA. It issues JWTs and stores uploads in
   MinIO/S3.
 - **`web/`** does not talk to the database directly. It **proxies** `/api/**` requests to the
-  Spring Boot API and verifies the JWT cookie locally (using the same `JWT_SECRET` as the API) to
+  Spring Boot API and verifies the JWT cookie locally (using the same `AUTH_SECRET` as the API) to
   avoid a network round-trip on every request. Server components and the admin UI still call the
   API over HTTP for data.
 - **`mobile/`** calls the Spring Boot API directly with a Bearer token — there's no proxy layer on
@@ -143,7 +143,7 @@ mappings and fails fast on drift rather than silently altering the schema itself
 - **Schema-per-domain**: modules own explicit PostgreSQL schemas while the unified
   API retains simple in-process transactions and one deployment.
 - **Web-side JWT verification**: rather than round-tripping to the API on every request just to
-  check "is this user logged in," the web app verifies the JWT locally with the same `JWT_SECRET`
+  check "is this user logged in," the web app verifies the JWT locally with the same `AUTH_SECRET`
   that Compose supplies to the API.
 - **Environment-variable configuration**: required local configuration lives in the repository-root
   `.env`; `.env.example` is the only committed template. Optional integration settings are injected

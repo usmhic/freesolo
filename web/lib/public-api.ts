@@ -5,7 +5,8 @@
  * without the API) they return null and the page shows its empty state.
  */
 
-export const API_URL = process.env.SPRING_BOOT_API_URL ?? "https://api.freesolo.osas.cloud";
+export const API_URL =
+  process.env.API_INTERNAL_URL || process.env.API_URL || "https://api.freesolo.osas.cloud";
 
 /** How long a public read may be served from cache. */
 export const PUBLIC_REVALIDATE_SECONDS = 60;

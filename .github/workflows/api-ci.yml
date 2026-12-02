@@ -54,11 +54,11 @@ jobs:
           - 5432:5432
 
     env:
-      DATABASE_URL: jdbc:postgresql://localhost:5432/freesolo_test?user=freesolo
+      DATABASE_URL: postgresql://freesolo@localhost:5432/freesolo_test
       JWT_EXPIRATION_MS: 3600000
       ADMIN_EMAIL: admin@test.local
       CORS_ORIGINS: http://localhost:3000
-      FRONTEND_URL: http://localhost:3000
+      APP_URL: http://localhost:3000
       COOKIE_SECURE: "false"
       EMAIL_FROM: "FreeSolo <noreply@test.local>"
       MINIO_ENDPOINT: http://localhost:9000
@@ -76,7 +76,7 @@ jobs:
           echo "::add-mask::$jwt_secret"
           echo "::add-mask::$minio_access"
           echo "::add-mask::$minio_secret"
-          echo "JWT_SECRET=$jwt_secret" >> "$GITHUB_ENV"
+          echo "AUTH_SECRET=$jwt_secret" >> "$GITHUB_ENV"
           echo "MINIO_ACCESS_KEY=$minio_access" >> "$GITHUB_ENV"
           echo "MINIO_SECRET_KEY=$minio_secret" >> "$GITHUB_ENV"
 
@@ -178,7 +178,7 @@ jobs:
           echo "::add-mask::$jwt_secret"
           echo "::add-mask::$minio_access"
           echo "::add-mask::$minio_secret"
-          echo "JWT_SECRET=$jwt_secret" >> "$GITHUB_ENV"
+          echo "AUTH_SECRET=$jwt_secret" >> "$GITHUB_ENV"
           echo "MINIO_ACCESS_KEY=$minio_access" >> "$GITHUB_ENV"
           echo "MINIO_SECRET_KEY=$minio_secret" >> "$GITHUB_ENV"
 
@@ -198,11 +198,11 @@ jobs:
         run: |
           docker run -d --name freesolo-api-test -p 8080:8080 \
             --network host \
-            -e DATABASE_URL="jdbc:postgresql://localhost:5432/freesolo?user=freesolo" \
-            -e JWT_SECRET \
+            -e DATABASE_URL="postgresql://freesolo@localhost:5432/freesolo" \
+            -e AUTH_SECRET \
             -e ADMIN_EMAIL=admin@test.local \
             -e CORS_ORIGINS=http://localhost:3000 \
-            -e FRONTEND_URL=http://localhost:3000 \
+            -e APP_URL=http://localhost:3000 \
             -e COOKIE_SECURE=false \
             -e MINIO_ENDPOINT=http://localhost:9000 \
             -e MINIO_ACCESS_KEY \

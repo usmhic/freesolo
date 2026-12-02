@@ -37,18 +37,19 @@ cp .env.example .env
 docker compose up --build api
 ```
 
-For native API work, start `db`, `minio`, and `minio-init` with Compose, then run `mvn spring-boot:run` with the required variables exported by your shell.
+For native API work, start `db`, `minio`, and `minio-init` with Compose, then run `node scripts/with-root-env.mjs --api mvn -f api/pom.xml spring-boot:run` from the repository root so the root `.env` is loaded.
 
 ### Required environment variables
 
 | Variable | Description |
 |---|---|
-| `DATABASE_URL` | PostgreSQL JDBC URL — `jdbc:postgresql://localhost:5432/freesolo` |
-| `JWT_SECRET` | 32+ char secret — `openssl rand -hex 32` — **shared with the web layer** |
+| `DATABASE_URL` | `postgresql://user:password@host:port/database` (a `jdbc:postgresql://` URL also works) |
+| `AUTH_SECRET` | 32+ char secret — `openssl rand -hex 32` — **shared with the web layer** |
 | `ADMIN_EMAIL` | First user to sign up with this email is auto-promoted to admin |
 
-The root `.env.example` contains only the variable names required by the default
-Compose stack, with intentionally empty values. Optional integrations use
+The API reads the same names as the root `.env.example` (shared by `.env` and
+`.env.prod`). Storage uses `MINIO_ENDPOINT`, `MINIO_PUBLIC_URL`, `MINIO_ACCESS_KEY`
+and `MINIO_SECRET_KEY`; the web origin is `APP_URL`. Optional integrations use
 `RESEND_API_KEY`, `EMAIL_FROM`, `EXPO_ACCESS_TOKEN`, `ORS_API_KEY`,
 `OPENROUTER_API_KEY` with `OPENROUTER_MODEL` (any vision-capable model on
 [OpenRouter](https://openrouter.ai/models), which judges game answers and
@@ -141,8 +142,8 @@ docker build -t freesolo-api .
 
 # Run (supply env vars at runtime — never bake secrets into the image)
 docker run -p 8080:8080 \
-  -e DATABASE_URL=jdbc:postgresql://host.docker.internal:5432/freesolo \
-  -e JWT_SECRET=your-secret-here \
+  -e DATABASE_URL=postgresql://freesolo:password@host.docker.internal:5432/freesolo \
+  -e AUTH_SECRET=your-secret-here \
   -e ADMIN_EMAIL=admin@example.com \
   freesolo-api
 ```
