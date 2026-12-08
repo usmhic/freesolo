@@ -70,8 +70,13 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
-freesolo-508208-96b85db9e6c2.json
+# Google Cloud service-account keys (<project>-<12 hex>.json), e.g. the Play publishing key
+*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f].json
 .cache/
 
 # Local / CI check evidence (uploaded separately by Actions)
 /ci-logs/
+
+# Local upgrade-tool state
+.tsupgrader/
+.github/modernize/
