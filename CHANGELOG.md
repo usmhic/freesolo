@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Optional observability: the API can publish Prometheus metrics (off by
+  default, `MANAGEMENT_ENDPOINTS`), and `docker compose --profile observability`
+  starts Prometheus and Grafana with a ready-made "FreeSolo API" dashboard.
+- `docs/scaling.md`: where each part should be hosted from pilot to growth,
+  rough costs, and which services (Redis, a message queue, search, a CDN) to
+  add and when; `docs/observability.md`.
+- A guided tour for newcomers, `docs/tutorial/README.md`: seven levels from
+  `docker compose up` to a first pull request.
+- `CLAUDE.md` and a fuller `AGENTS.md` with code conventions and where to add
+  things, so AI assistants can contribute; a section on using them in
+  CONTRIBUTING.md.
+
 - Venue owners' dashboard in the app works: `GET /api/businesses/mine` lists
   your venues in any review status, and `GET /api/businesses/{id}/dashboard`
   returns this month's revenue, live experiences, travelers served and how
@@ -183,6 +195,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and a duplicate application form, plus unused API repository queries.
 
 ### Fixed
+
+- Scheduled email campaigns could go out twice when more than one API copy
+  runs. Each campaign is now claimed with a conditional update before sending.
+- Unknown API paths answer 404 instead of a logged 500.
 
 - Mobile sign-in: the app called Better Auth endpoints that the API does not
   serve, so email codes and Google and Apple sign-in failed. It now uses the

@@ -145,7 +145,9 @@ The API is the single source of truth. The web app never touches the database di
 proxies `/api/**` and verifies the JWT cookie locally with the same `AUTH_SECRET`. The mobile app
 skips the proxy entirely and calls the API with a Bearer token.
 
-Full breakdown in [ARCHITECTURE.md](./ARCHITECTURE.md).
+Full breakdown in [ARCHITECTURE.md](./ARCHITECTURE.md). The web app and API keep no session state,
+so both scale out behind a load balancer; [docs/scaling.md](./docs/scaling.md) plans the hosting
+from one server to many, and an optional `observability` Compose profile adds Prometheus and Grafana.
 
 ## 📁 Repository layout
 
@@ -258,7 +260,10 @@ Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freeso
 
 | Doc | What's in it |
 |---|---|
+| [Guided tour](./docs/tutorial/README.md) | An afternoon from `docker compose up` to your first pull request, in seven levels |
 | [Architecture](./ARCHITECTURE.md) | Service boundaries, data flow, and directory purposes |
+| [Hosting and scaling](./docs/scaling.md) | Where each part runs at each stage, rough costs, and which services to add when |
+| [Observability](./docs/observability.md) | Optional Prometheus metrics and a Grafana dashboard |
 | [Configuration](./docs/configuration.md) | Every environment variable: default, whether it's required, what it does |
 | [Deployment](./docs/deployment.md) | Images, production settings, migrations, Dokploy, releases |
 | [Local development](./docs/development.md) | Native setup, signing in locally, tests, workflows |
@@ -269,7 +274,7 @@ Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freeso
 | [Game content guide](./api/src/main/resources/play/README.md) | Adding a city or a mission |
 | [Engineering standards](./STANDARDS.md) | Shared conventions across every usmhic project |
 | [Package naming](./docs/package-naming.md) | Public package, namespace, and app identifiers |
-| [Coding-agent guide](./AGENTS.md) | Repository map, commands, and guardrails |
+| [Coding-agent guide](./AGENTS.md) | Map, commands, code conventions and guardrails for AI assistants (`CLAUDE.md` imports it) |
 | [Security policy](./SECURITY.md) | Private vulnerability reporting and deployment notes |
 
 ## 🤝 Contributing

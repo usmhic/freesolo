@@ -5,6 +5,9 @@ structure and why the API, web, and mobile boundaries fall where they do.
 Repository-wide conventions live in [STANDARDS.md](./STANDARDS.md), and the
 concise machine-readable working map lives in [AGENTS.md](./AGENTS.md).
 
+New here? The [guided tour](./docs/tutorial/README.md) takes an afternoon and
+walks you from `docker compose up` to your first pull request.
+
 Thank you for contributing. By participating, you agree to follow the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 ## Start locally
@@ -60,6 +63,14 @@ Validate cross-service changes from the repository root:
 docker compose config --quiet
 docker compose up --build
 ```
+
+## Using AI assistants
+
+AI coding assistants are welcome. [AGENTS.md](./AGENTS.md) (imported by
+`CLAUDE.md`) gives them the map, commands and conventions. You stay the author:
+read and run what the assistant wrote, make sure the checks pass, and say in the
+pull request which parts it generated. Never paste secrets or private data into
+an assistant.
 
 ## Pull requests
 

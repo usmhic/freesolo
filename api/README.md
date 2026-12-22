@@ -132,6 +132,7 @@ minimum group size.
 | Method | Path | Description |
 |---|---|---|
 | `GET` | `/actuator/health` | Spring Actuator health check |
+| `GET` | `/actuator/prometheus` | Prometheus metrics, only when `MANAGEMENT_ENDPOINTS` includes `prometheus`; keep it private ([docs/observability.md](../docs/observability.md)) |
 
 ## Development
 
