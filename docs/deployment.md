@@ -14,20 +14,30 @@ The mobile app is built and shipped separately; see
 
 ## Images
 
-`api-ci.yml` and `web-ci.yml` publish both images on every push to `main`, after
-the checks pass, with these tags:
+`.github/workflows/docker.yml` ("Docker images") builds both images the same
+way, with one build cache per image, following the naming and tagging scheme
+shared by the usmhic projects:
 
-- `main`: the latest build of `main`;
-- `sha-<short commit>`: one immutable tag per build, best for deployments;
-- `dev`: the same build as `main`, kept because the live demo still pulls it.
-  Point the deployment at `main` or a `sha-` tag, then remove the
-  `type=raw,value=dev` line from both workflows.
+| Event | What happens | Tags |
+| --- | --- | --- |
+| Pull request | Builds each image, starts it, waits for its health check, and runs `examples/play-api` against the API | `pr-<number>`, not pushed |
+| Push to `dev` | Publishes, then redeploys the live demo | `dev`, `sha-<commit>` |
+| Push to `main` | Publishes | `main`, `sha-<commit>` |
+| Tag `vX.Y.Z` | Publishes a release for `linux/amd64` and `linux/arm64` | `X.Y.Z`, `X.Y`, `latest`, `sha-<commit>` |
 
-There is no `latest` tag. To build the images yourself:
+`sha-<commit>` tags never move, so they are the safest choice for a deployment.
+Only a version tag moves `latest`. Branch builds are `linux/amd64` only, to stay
+fast. Publishing from `dev` is FreeSolo's addition to the shared scheme, because
+the live demo runs the `dev` images.
+
+Locally, Compose and the commands below name the images `freesolo-api:local`
+and `freesolo-web:local`.
+
+To build the images yourself:
 
 ```bash
-docker build -t freesolo-api ./api
-docker build -t freesolo-web \
+docker build -t freesolo-api:local ./api
+docker build -t freesolo-web:local \
   --build-arg APP_URL=https://freesolo.example.org \
   --build-arg API_URL=https://api.freesolo.example.org \
   ./web
@@ -76,16 +86,19 @@ put a TLS-terminating reverse proxy in front of the web app and API.
 
 ## Dokploy (the live demo)
 
-The demo at freesolo.osas.cloud runs the published images on
-[Dokploy](https://dokploy.com). After publishing, each workflow posts the commit,
-branch and image digest to a Dokploy webhook, which redeploys the app:
+The demo at freesolo.osas.cloud runs the published `dev` images on
+[Dokploy](https://dokploy.com). After a push to `dev` publishes them,
+`docker.yml` posts the commit, branch and image digest to each app's Dokploy
+webhook, which redeploys it:
 
-| Secret | Workflow |
+| Secret | Image |
 | --- | --- |
-| `DOKPLOY_API_WEBHOOK_URL` | `api-ci.yml` |
-| `DOKPLOY_WEB_WEBHOOK_URL` | `web-ci.yml` |
+| `DOKPLOY_API_WEBHOOK_URL` | `freesolo-api` |
+| `DOKPLOY_WEB_WEBHOOK_URL` | `freesolo-web` |
 
-Without these secrets the step is skipped. The web image's build arguments come
+Without a secret the step is skipped. To deploy from another branch, set the
+repository variable `DEPLOY_BRANCH` (for example to `main`) and point Dokploy at
+that branch's image tag. The web image's build arguments come
 from the repository variables `APP_URL` and `API_URL`, defaulting to the demo's
 URLs.
 

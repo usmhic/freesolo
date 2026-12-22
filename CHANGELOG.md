@@ -120,6 +120,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Images are built by one workflow, `docker.yml`, for both apps: smoke-tested on
+  pull requests, published from `dev` (which redeploys the live demo) and `main`
+  as the branch name plus `sha-<commit>`, and from `vX.Y.Z` tags as `X.Y.Z`,
+  `X.Y` and `latest`. Each image has its own build cache. `api-ci.yml` and
+  `web-ci.yml` now only run the code checks.
+- The API image is built in Spring Boot layers, so a code change ships a small
+  layer, and it has a Docker health check. The web image keeps the Next.js build
+  cache between local builds and no longer installs curl.
+- `dev` is back as the working branch: pull requests go into `dev`, releases
+  go from `dev` to `main`, and Android tester builds run from `dev`. CI runs on
+  both branches.
 - `main` is now the release branch: CI runs on every pull request and on pushes
   to `main`, images publish from `main` (tagged `main` and `sha-…`, plus `dev`
   while the live deployment still pulls it), tester and store builds run from

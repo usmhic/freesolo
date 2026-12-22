@@ -1,14 +1,15 @@
 # Mobile delivery — FreeSolo
 
 How the FreeSolo app gets from a branch to a device. Four independent pipelines,
-one per delivery target and platform; all of them build from `main`.
+one per delivery target and platform. Tester builds come from `dev`, store builds
+from `main`.
 Pull requests that touch `mobile/` are checked by `mobile-ci.yml` (type-check and
 Android and iOS JavaScript bundles), with no signing.
 
 | Branch | Platform | Workflow | Destination |
 | --- | --- | --- | --- |
-| `main` | Android | `mobile-android-dev.yml` | **Firebase App Distribution** (testers' *App Tester* app) |
-| `main` (manual) | iOS | `mobile-ios-dev.yml` | Firebase App Distribution — **configured, manual-only** (see [iOS tester builds](#ios-tester-builds)) |
+| `dev` | Android | `mobile-android-dev.yml` | **Firebase App Distribution** (testers' *App Tester* app) |
+| `dev` (manual) | iOS | `mobile-ios-dev.yml` | Firebase App Distribution — **configured, manual-only** (see [iOS tester builds](#ios-tester-builds)) |
 | `main` (manual) | Android | `mobile-android-release.yml` | **Google Play Console** |
 | `main` (manual) | iOS | `mobile-ios-release.yml` | **App Store Connect** |
 
@@ -26,9 +27,9 @@ and no concurrency group.
 
 ## What runs when
 
-### `main` → testers
+### `dev` → testers
 
-Pushing to `main` with changes under `mobile/` runs `mobile-android-dev.yml`.
+Pushing to `dev` with changes under `mobile/` runs `mobile-android-dev.yml`.
 Until the `development` environment has the keystore and Firebase secrets, the
 build is skipped with a notice in the run summary. Once they are set, it does this:
 
@@ -59,14 +60,14 @@ repository variable to `completed`.
 
 `mobile-ios-dev.yml` is fully configured — the fastlane `ios_dev` lane, the
 Ad Hoc signing steps, and the App Distribution upload are all in place — but it
-runs only via **Run workflow** (`workflow_dispatch`), because pushes to `main`
+runs only via **Run workflow** (`workflow_dispatch`), because pushes to `dev`
 are specified to distribute Android only.
 
 To make it automatic, uncomment the `push:` trigger at the top of the file:
 
 ```yaml
 # push:
-#   branches: [main]
+#   branches: [dev]
 #   paths:
 #     - "mobile/**"
 #     - ".github/workflows/mobile-ios-dev.yml"
@@ -88,8 +89,8 @@ credentials never sit in the same place:
 
 Create them under **Settings → Environments**. Adding a required reviewer to
 `production` turns every store upload into an approval gate — recommended.
-If an environment limits which branches may deploy, allow `main` (the
-workflows used to run from `dev`).
+If an environment limits which branches may deploy, allow `dev` for
+`development` and `main` for `production`.
 
 ### `development` secrets
 
@@ -261,7 +262,7 @@ CI installs inside `mobile` (`pnpm install --frozen-lockfile`), keyed on
 ```
 .github/workflows/
   mobile-ci.yml                pull requests -> type-check and bundles
-  mobile-android-dev.yml       main -> App Distribution
+  mobile-android-dev.yml       dev  -> App Distribution
   mobile-ios-dev.yml           manual -> App Distribution
   mobile-android-release.yml   manual from main -> Play Console
   mobile-ios-release.yml       manual from main -> App Store Connect

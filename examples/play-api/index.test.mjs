@@ -1,5 +1,5 @@
 // Runs the example against a fake API, so it needs no server. CI also runs it
-// against the real API container (see .github/workflows/api-ci.yml).
+// against the real API container (see .github/workflows/docker.yml).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createClient, play } from './index.mjs';

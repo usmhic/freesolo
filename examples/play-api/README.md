@@ -47,4 +47,4 @@ node --test
 ```
 
 The tests run the script against a fake API with fictional data. CI also runs
-the script against the real API container in `.github/workflows/api-ci.yml`.
+the script against the real API container in `.github/workflows/docker.yml`.

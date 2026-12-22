@@ -24,6 +24,7 @@ trip with other solo travelers.
 [![API CI](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml)
 [![Web CI](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml)
 [![Mobile CI](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml)
+[![Docker](https://github.com/usmhic/freesolo/actions/workflows/docker.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/docker.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 <sub>Java 21 · Spring Boot · Next.js · Expo · PostgreSQL · MinIO · one <code>docker compose up</code></sub>
@@ -191,7 +192,7 @@ deployment.
 
 📱 **The App Store and Play Store listings aren't live yet** — the Expo app is built and running,
 and the delivery pipelines are wired up (see [docs/mobile-delivery.md](./docs/mobile-delivery.md)):
-`main` ships Android builds to testers via Firebase App Distribution, and store uploads are started by hand from `main` through the production environment.
+`dev` ships Android builds to testers via Firebase App Distribution, and store uploads are started by hand from `main` through the production environment.
 Until the listings go live, running it locally takes about a minute:
 
 ```bash
@@ -235,17 +236,23 @@ CI runs both: the API client against the API container, and the overlay through 
 
 | Workflow | Purpose |
 | --- | --- |
-| `api-ci.yml` | Maven tests, Compose validation, API image smoke test with the example client; publishes the image from `main` |
-| `web-ci.yml` | Type-check, lint, unit and example tests, production build, image smoke test; publishes the image from `main` |
+| `api-ci.yml` | Maven tests and Compose validation |
+| `web-ci.yml` | Type-check, lint, unit and example tests, production build |
+| `docker.yml` | Builds both images; smoke-tests them on pull requests (the API with the example client), publishes them from `dev`, `main` and version tags, and redeploys the live demo from `dev` |
 | `mobile-ci.yml` | Type-check and Android and iOS JavaScript bundles on pull requests |
-| `mobile-android-dev.yml` | Signed APK to testers via Firebase App Distribution, on pushes to `main` |
+| `mobile-android-dev.yml` | Signed APK to testers via Firebase App Distribution, on pushes to `dev` |
 | `mobile-ios-dev.yml` | Signed Ad Hoc IPA to testers via Firebase App Distribution (manual) |
 | `mobile-android-release.yml` | Signed AAB to Google Play Console (manual, from `main`) |
 | `mobile-ios-release.yml` | Signed IPA to App Store Connect (manual, from `main`) |
 | `release.yml` | Create a GitHub release from a `vX.Y.Z` tag on `main` |
 
-Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freesolo-web`, tagged
-`main` and `sha-<commit>`; no automatic `latest` promotion.
+Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freesolo-web`:
+
+| Event | Tags |
+|---|---|
+| Push to `dev` | `dev`, `sha-<commit>` (the live demo deploys this) |
+| Push to `main` | `main`, `sha-<commit>` |
+| Tag `vX.Y.Z` | `X.Y.Z`, `X.Y`, `latest`, `sha-<commit>` (amd64 and arm64) |
 
 ## 📚 Documentation
 
