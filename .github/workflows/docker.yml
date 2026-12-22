@@ -1,14 +1,15 @@
-name: Docker
+name: Docker images
 
 # One workflow builds both images the same way.
 #
 #   pull request   build, start and smoke-test each image; nothing is pushed
 #   push to dev    push :dev and :sha-<commit>, then redeploy the live demo
 #   push to main   push :main and :sha-<commit>
-#   tag vX.Y.Z     push :X.Y.Z, :X.Y and :latest
+#   tag vX.Y.Z     push :X.Y.Z, :X.Y, :latest and :sha-<commit>, for amd64 and arm64
 #
 # Images: ghcr.io/<owner>/freesolo-api and ghcr.io/<owner>/freesolo-web.
-# See docs/deployment.md.
+# Publishing from dev is FreeSolo's addition to the shared scheme: the live
+# demo runs the dev images. See docs/deployment.md.
 
 on:
   pull_request:
@@ -36,6 +37,10 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
+  # Lets GHCR show the image description from the labels.
+  DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
+  # Releases also build for arm64; branch builds stay amd64 for speed.
+  PLATFORMS: ${{ startsWith(github.ref, 'refs/tags/v') && 'linux/amd64,linux/arm64' || 'linux/amd64' }}
   # Only pushes and dispatches publish; pull requests build and test locally.
   PUBLISH: ${{ github.event_name != 'pull_request' }}
 
@@ -70,6 +75,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up QEMU for arm64
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: docker/setup-qemu-action@v3
+
       - uses: docker/setup-buildx-action@v4
 
       - name: Log in to GHCR
@@ -98,8 +107,10 @@ jobs:
           context: ./${{ matrix.app }}
           push: ${{ env.PUBLISH == 'true' }}
           load: ${{ env.PUBLISH != 'true' }}
+          platforms: ${{ env.PLATFORMS }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
           # One cache per image, so the two images don't evict each other.
           cache-from: type=gha,scope=freesolo-${{ matrix.app }}
           cache-to: type=gha,scope=freesolo-${{ matrix.app }},mode=max
@@ -107,6 +118,14 @@ jobs:
           build-args: |
             APP_URL=${{ env.PUBLISH == 'true' && (vars.APP_URL || 'https://freesolo.osas.cloud') || 'http://localhost:3000' }}
             API_URL=${{ env.PUBLISH == 'true' && (vars.API_URL || 'https://api.freesolo.osas.cloud') || 'http://localhost:8080' }}
+
+      - name: List the tags
+        run: |
+          {
+            echo "### freesolo-${{ matrix.app }}"
+            if [ "$PUBLISH" = true ]; then echo "Pushed:"; else echo "Built, not pushed:"; fi
+            echo '${{ steps.meta.outputs.tags }}' | sed 's/^/- `/; s/$/`/'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # ── Smoke tests (pull requests) ───────────────────────────────────────────
       - name: Generate throwaway credentials

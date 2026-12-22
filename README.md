@@ -252,7 +252,7 @@ Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freeso
 |---|---|
 | Push to `dev` | `dev`, `sha-<commit>` (the live demo deploys this) |
 | Push to `main` | `main`, `sha-<commit>` |
-| Tag `vX.Y.Z` | `X.Y.Z`, `X.Y`, `latest` |
+| Tag `vX.Y.Z` | `X.Y.Z`, `X.Y`, `latest`, `sha-<commit>` (amd64 and arm64) |
 
 ## 📚 Documentation
 

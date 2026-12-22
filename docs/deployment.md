@@ -14,24 +14,30 @@ The mobile app is built and shipped separately; see
 
 ## Images
 
-`.github/workflows/docker.yml` builds both images the same way, with one build
-cache per image:
+`.github/workflows/docker.yml` ("Docker images") builds both images the same
+way, with one build cache per image, following the naming and tagging scheme
+shared by the usmhic projects:
 
 | Event | What happens | Tags |
 | --- | --- | --- |
 | Pull request | Builds each image, starts it, waits for its health check, and runs `examples/play-api` against the API | `pr-<number>`, not pushed |
 | Push to `dev` | Publishes, then redeploys the live demo | `dev`, `sha-<commit>` |
 | Push to `main` | Publishes | `main`, `sha-<commit>` |
-| Tag `vX.Y.Z` | Publishes a release | `X.Y.Z`, `X.Y`, `latest` |
+| Tag `vX.Y.Z` | Publishes a release for `linux/amd64` and `linux/arm64` | `X.Y.Z`, `X.Y`, `latest`, `sha-<commit>` |
 
 `sha-<commit>` tags never move, so they are the safest choice for a deployment.
-Only a version tag moves `latest`.
+Only a version tag moves `latest`. Branch builds are `linux/amd64` only, to stay
+fast. Publishing from `dev` is FreeSolo's addition to the shared scheme, because
+the live demo runs the `dev` images.
+
+Locally, Compose and the commands below name the images `freesolo-api:local`
+and `freesolo-web:local`.
 
 To build the images yourself:
 
 ```bash
-docker build -t freesolo-api ./api
-docker build -t freesolo-web \
+docker build -t freesolo-api:local ./api
+docker build -t freesolo-web:local \
   --build-arg APP_URL=https://freesolo.example.org \
   --build-arg API_URL=https://api.freesolo.example.org \
   ./web

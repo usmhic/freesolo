@@ -1,4 +1,7 @@
 # syntax=docker/dockerfile:1
+# FreeSolo web app. Build: docker build -t freesolo-web:local ./web
+#   (--build-arg APP_URL=… --build-arg API_URL=… for anything but the live demo)
+# Published as ghcr.io/usmhic/freesolo-web (see docs/deployment.md).
 
 # ── Base ──────────────────────────────────────────────────────────────────────
 FROM node:24-alpine AS base

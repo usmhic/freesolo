@@ -1,4 +1,6 @@
 # syntax=docker/dockerfile:1
+# FreeSolo API. Build: docker build -t freesolo-api:local ./api
+# Published as ghcr.io/usmhic/freesolo-api (see docs/deployment.md).
 
 # ── Build ─────────────────────────────────────────────────────────────────────
 FROM maven:3.9-eclipse-temurin-21-alpine AS build
