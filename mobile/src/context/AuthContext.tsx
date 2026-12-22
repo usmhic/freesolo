@@ -52,22 +52,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const requestOtp = async (email: string): Promise<{ error: string | null }> => {
-    const res = await apiRequestOtp(email);
-    if (res.error) return { error: (res.error as any).message ?? "Couldn't send the code" };
-    return { error: null };
+    const { error } = await apiRequestOtp(email);
+    return { error };
   };
 
   const verifyOtp = async (email: string, code: string): Promise<{ error: string | null }> => {
-    const res = await apiVerifyOtp(email, code);
-    if (res.error) return { error: (res.error as any).message ?? "That code didn't work" };
+    const { error } = await apiVerifyOtp(email, code);
+    if (error) return { error };
     await refreshUser();
     await registerForPushNotifications();
     return { error: null };
   };
 
   const signInWithSocial = async (provider: "google" | "apple"): Promise<{ error: string | null }> => {
-    const res = await apiSignInWithSocial(provider);
-    if (res.error) return { error: (res.error as any).message ?? `Couldn't continue with ${provider === "google" ? "Google" : "Apple"}` };
+    const { error } = await apiSignInWithSocial(provider);
+    if (error) return { error };
     await refreshUser();
     await registerForPushNotifications();
     return { error: null };

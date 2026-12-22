@@ -1,7 +1,6 @@
 import * as SecureStore from "expo-secure-store";
-import { createAuthClient } from "better-auth/client";
-import { emailOTPClient, genericOAuthClient } from "better-auth/client/plugins";
-import { expoClient } from "@better-auth/expo/client";
+import * as Linking from "expo-linking";
+import * as WebBrowser from "expo-web-browser";
 
 /**
  * Resolves the FreeSolo API base URL.
@@ -19,20 +18,6 @@ function resolveApiUrl(): string {
 export const API_URL = resolveApiUrl().replace(/\/+$/, "");
 
 const SESSION_KEY = "freesolo_session_token";
-
-// expoClient drives the whole passwordless flow — it pairs with the expo()
-// server plugin to open Google/Apple sign-in in a browser tab
-// (Browser.openAuthSessionAsync), capture the resulting session cookie via a
-// "freesolo://" deep link, and persist it in SecureStore. emailOTPClient /
-// genericOAuthClient just add the typed client actions for OTP and Apple.
-export const authClient = createAuthClient({
-  baseURL: API_URL,
-  plugins: [
-    expoClient({ scheme: "freesolo", storagePrefix: "freesolo", storage: SecureStore }),
-    emailOTPClient(),
-    genericOAuthClient(),
-  ],
-});
 
 export const getToken   = (): Promise<string | null> => SecureStore.getItemAsync(SESSION_KEY);
 export const setToken   = (t: string): Promise<void>  => SecureStore.setItemAsync(SESSION_KEY, t);
@@ -53,53 +38,62 @@ export async function apiFetch<T = unknown>(
       ...options,
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}`, Cookie: `better-auth.session_token=${token}` } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(options.headers as Record<string, string> ?? {}),
       },
     });
     const json = await res.json().catch(() => ({})) as Record<string, unknown>;
-    if (!res.ok) return { data: null, error: (json.error as string) ?? "Something went wrong", status: res.status };
+    if (!res.ok) {
+      // The API answers errors as { status, error, message }; message is the readable one.
+      const message = (json.message as string) || (json.error as string) || "Something went wrong";
+      return { data: null, error: message, status: res.status };
+    }
     return { data: (json.data ?? json) as T, error: null, status: res.status };
   } catch {
     return { data: null, error: "Network error — check your connection", status: 0 };
   }
 }
 
-function extractToken(res: { data: unknown }): string | undefined {
-  const data = res.data as Record<string, any> | null;
-  return data?.token ?? data?.session?.token;
+type AuthResult = { error: string | null };
+
+/** Sends a sign-in code to the email address (POST /api/auth/otp/send). */
+export async function requestOtp(email: string): Promise<AuthResult> {
+  const { error } = await apiFetch("/api/auth/otp/send", { method: "POST", body: JSON.stringify({ email }) });
+  return { error };
 }
 
-export async function requestOtp(email: string) {
-  return authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" });
+/** Exchanges the emailed code for a session token and keeps it (POST /api/auth/otp/verify). */
+export async function verifyOtp(email: string, code: string): Promise<AuthResult> {
+  const { data, error } = await apiFetch<{ token?: string }>("/api/auth/otp/verify", {
+    method: "POST",
+    body: JSON.stringify({ email, code }),
+  });
+  if (error) return { error };
+  if (!data?.token) return { error: "The server did not return a session" };
+  await setToken(data.token);
+  return { error: null };
 }
 
-export async function verifyOtp(email: string, otp: string) {
-  const res = await authClient.signIn.emailOtp({ email, otp });
-  const token = extractToken(res);
-  if (token) await setToken(token);
-  return res;
-}
-
-export async function signInWithSocial(provider: "google" | "apple") {
-  const res =
-    provider === "google"
-      ? await authClient.signIn.social({ provider: "google", callbackURL: "freesolo://" })
-      : await authClient.signIn.oauth2({ providerId: "apple", callbackURL: "freesolo://" });
-  if (res.error) return res;
-  // expoClient drives the browser redirect and stores the resulting session
-  // cookie itself — it doesn't hand back a bearer token directly. Fetch the
-  // now-active session and mirror its token into SESSION_KEY so apiFetch's
-  // manual Bearer/Cookie headers keep working for plain `fetch` calls against
-  // webapi routes that don't go through `authClient`.
-  const session = await authClient.getSession();
-  const token = (session.data as any)?.session?.token;
-  if (token) await setToken(token);
-  return res;
+/**
+ * Signs in with Google or Apple in a browser tab. The API's OAuth callback
+ * redirects back to this app's deep link with ?token=… (see AuthController).
+ */
+export async function signInWithSocial(provider: "google" | "apple"): Promise<AuthResult> {
+  const returnUrl = Linking.createURL("auth");
+  const { data, error } = await apiFetch<{ url?: string }>(
+    `/api/auth/oauth/${provider}/authorize?redirect_uri=${encodeURIComponent(returnUrl)}`,
+  );
+  if (error || !data?.url) return { error: error ?? "Sign-in is not available right now" };
+  const result = await WebBrowser.openAuthSessionAsync(data.url, returnUrl);
+  if (result.type !== "success") return { error: "Sign-in was cancelled" };
+  const token = Linking.parse(result.url).queryParams?.token;
+  if (typeof token !== "string" || !token) return { error: "The server did not return a session" };
+  await setToken(token);
+  return { error: null };
 }
 
 export async function signOut() {
-  await authClient.signOut();
+  await apiFetch("/api/auth/signout", { method: "POST" });
   await clearToken();
 }
 

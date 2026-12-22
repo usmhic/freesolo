@@ -26,8 +26,7 @@ export default function BusinessDashboardScreen({ navigation }) {
 
   const load = useCallback(async () => {
     setError(null);
-    const me = await apiFetch('/api/users/me');
-    const mine = (me.data?.businesses ?? [])[0];
+    const mine = ((await apiFetch('/api/businesses/mine')).data ?? [])[0];
     if (!mine) { setBusiness(null); setPending(true); setLoading(false); setRefreshing(false); return; }
     if (mine.status !== 'approved') {
       setBusiness(mine); setPending(true); setLoading(false); setRefreshing(false); return;
