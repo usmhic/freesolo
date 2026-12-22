@@ -110,7 +110,8 @@ jobs:
           platforms: ${{ env.PLATFORMS }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          annotations: ${{ steps.meta.outputs.annotations }}
+          # Index annotations only work when pushing; a local load has no index.
+          annotations: ${{ env.PUBLISH == 'true' && steps.meta.outputs.annotations || '' }}
           # One cache per image, so the two images don't evict each other.
           cache-from: type=gha,scope=freesolo-${{ matrix.app }}
           cache-to: type=gha,scope=freesolo-${{ matrix.app }},mode=max
