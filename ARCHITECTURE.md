@@ -76,14 +76,16 @@ freesolo/
 │       ├── components/               Shared native UI (Button, Card, Field, Chip…)
 │       └── theme/                    Design tokens (colors, fonts, spacing)
 │
+├── docs/                             Configuration, deployment, development, mobile delivery, naming
+├── examples/                         Runnable examples: API client, production Compose overlay
+├── scripts/                          Environment, brand-asset, mission and CI helpers
 ├── docker-compose.yml                The full local stack: Postgres, MinIO, api, web
-├── .env                              Local development values — gitignored, ready to run
+├── .env                              Local development values — gitignored, you create it
 ├── .env.example                      The committed reference for every variable
 ├── ARCHITECTURE.md                   This file — how the system fits together and why
 ├── AGENTS.md                         Condensed working map for automated contributors
 ├── STANDARDS.md                      Repository-wide conventions
-├── CONTRIBUTING.md                   How to set up, change, verify, and submit
-└── PACKAGE_NAMING.md                 Naming rules for published artifacts
+└── CONTRIBUTING.md                   How to set up, change, verify, and submit
 ```
 
 Three rules explain most of the layout:

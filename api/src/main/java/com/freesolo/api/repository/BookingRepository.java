@@ -37,6 +37,12 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
     @Query("SELECT COUNT(b) FROM Booking b WHERE b.status IN :statuses AND b.createdAt >= :since")
     long countByStatusesSince(@Param("statuses") List<String> statuses, @Param("since") LocalDateTime since);
 
+    @Query("SELECT COALESCE(SUM(b.seats * b.experience.price), 0) FROM Booking b WHERE b.status IN :statuses AND b.experience.business.id = :businessId AND b.createdAt >= :since")
+    double sumRevenueForBusinessSince(@Param("statuses") List<String> statuses, @Param("businessId") String businessId, @Param("since") LocalDateTime since);
+
+    @Query("SELECT COALESCE(SUM(b.seats), 0) FROM Booking b WHERE b.status IN :statuses AND b.experience.business.id = :businessId")
+    long sumSeatsForBusiness(@Param("statuses") List<String> statuses, @Param("businessId") String businessId);
+
     @Query("SELECT COUNT(b) FROM Booking b WHERE b.status IN :statuses AND b.experience.business.id = :businessId AND b.createdAt >= :since")
     long countForBusinessByStatusesSince(@Param("statuses") List<String> statuses, @Param("businessId") String businessId, @Param("since") LocalDateTime since);
 }

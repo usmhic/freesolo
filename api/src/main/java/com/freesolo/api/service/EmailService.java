@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
 import org.springframework.web.client.RestClient;
 
 import java.util.Map;
@@ -47,6 +48,12 @@ public class EmailService {
     }
 
     private void send(String to, String subject, String html) {
+        if (!StringUtils.hasText(props.getResend().getApiKey())) {
+            // Local development without Resend: write the email to the log instead,
+            // so sign-in codes can be read from `docker compose logs api`.
+            log.info("Email not sent because RESEND_API_KEY is empty. To: {}. Subject: {}", to, subject);
+            return;
+        }
         try {
             RestClient.create()
                     .post()

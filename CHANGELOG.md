@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Venue owners' dashboard in the app works: `GET /api/businesses/mine` lists
+  your venues in any review status, and `GET /api/businesses/{id}/dashboard`
+  returns this month's revenue, live experiences, travelers served and how
+  full each experience is.
+- Sign in with Apple is finished on the API. Asking for a provider that has no
+  client id now answers "not configured" instead of sending users to a broken
+  page.
+- `examples/play-api`, a dependency-free Node client that plays a city through
+  the public API (CI runs it against the API container), and
+  `examples/production-compose`, a Compose overlay that runs the stack behind
+  Caddy with automatic HTTPS and no database or storage ports on the host.
+- Web unit tests (Vitest) for the shared helpers and the four dictionaries, and
+  a mobile CI workflow that type-checks the app and bundles it for Android and
+  iOS on every pull request.
+- `docs/configuration.md` (every environment variable) and `docs/deployment.md`.
+
 - FreeSolo becomes a history game for travelers. Tell it where you're
   travelling and for how long, and it turns the city into a walk of levels:
   short lessons tied to real places, each with a challenge you solve on the
@@ -104,6 +120,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `main` is now the release branch: CI runs on every pull request and on pushes
+  to `main`, images publish from `main` (tagged `main` and `sha-…`, plus `dev`
+  while the live deployment still pulls it), tester and store builds run from
+  `main`, and releases must be tagged on `main`.
+- `.env.example` describes every variable, adds the map tile settings and an
+  Advanced group of commented-out defaults. Its lines moved, so recreate `.env`
+  and `.env.prod` from it (`node scripts/check-env.mjs` reports the mismatch).
+- Compose passes `MINIO_BUCKET` and the advanced API settings through, and uses
+  `pgsty/minio` and `pgsty/mc`, community builds of MinIO, because MinIO's own
+  images are no longer on Docker Hub.
+- The guides moved into `docs/`: `docs/development.md`,
+  `docs/mobile-delivery.md` and `docs/package-naming.md`.
+- `actions/setup-java` v6 and `docker/setup-buildx-action` v4 in workflows.
+
 - `.env.example` is grouped by purpose (app, database, sign-in, file storage,
   then one group per optional service), with each service's port next to its
   settings. Values that only repeated an API default are gone, and each value
@@ -134,10 +164,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- `better-auth` and `@better-auth/expo` from the mobile app.
+
 - Leftover web helpers from the Prisma era (`lib/api.ts`, `lib/route-config.ts`)
   and a duplicate application form, plus unused API repository queries.
 
 ### Fixed
+
+- Mobile sign-in: the app called Better Auth endpoints that the API does not
+  serve, so email codes and Google and Apple sign-in failed. It now uses the
+  API's own sign-in endpoints and receives the token on its deep link.
+- A local stack without `RESEND_API_KEY` could not sign anyone in, because the
+  code was sent to Resend and lost. Emails are now written to the API log.
+- A fresh `docker compose up` failed to pull the MinIO images.
 
 - The My sky page and the main navigation label are translated (they showed
   English in every language).

@@ -20,7 +20,7 @@ guidance.
 |---|---|
 | Framework | Spring Boot 4.1 |
 | Language | Java 21 |
-| Auth | JWT (HS256) via JJWT · Google OAuth · Apple OAuth |
+| Auth | HMAC-signed JWT via JJWT · email one-time codes · Google and Apple sign-in |
 | Database | PostgreSQL · Spring Data JPA · Hibernate |
 | Storage | MinIO (S3-compatible) |
 | Email | Resend |
@@ -33,7 +33,7 @@ From the repository root:
 
 ```bash
 cp .env.example .env
-# Fill every empty value in .env before starting Compose.
+# Fill POSTGRES_PASSWORD, AUTH_SECRET and MINIO_SECRET_KEY in .env, then:
 docker compose up --build api
 ```
 
@@ -45,7 +45,7 @@ For native API work, start `db`, `minio`, and `minio-init` with Compose, then ru
 |---|---|
 | `DATABASE_URL` | `postgresql://user:password@host:port/database` (a `jdbc:postgresql://` URL also works) |
 | `AUTH_SECRET` | 32+ char secret — `openssl rand -hex 32` — **shared with the web layer** |
-| `ADMIN_EMAIL` | First user to sign up with this email is auto-promoted to admin |
+| `ADMIN_EMAIL` | Created, or promoted, with the admin role every time the API starts |
 
 The API reads the same names as the root `.env.example` (shared by `.env` and
 `.env.prod`). Storage uses `MINIO_ENDPOINT`, `MINIO_PUBLIC_URL`, `MINIO_ACCESS_KEY`
@@ -55,6 +55,10 @@ and `MINIO_SECRET_KEY`; the web origin is `APP_URL`. Optional integrations use
 [OpenRouter](https://openrouter.ai/models), which judges game answers and
 photos; without both, answers are matched against each lesson's accepted list), `GOOGLE_*`, and `APPLE_*`; inject them through your deployment
 platform when enabling those features. `application.yml` contains only non-secret defaults.
+Every variable is described in [docs/configuration.md](../docs/configuration.md).
+
+Without `RESEND_API_KEY`, emails are written to the log instead of sent, so a
+local sign-in code can be read with `docker compose logs api`.
 
 ## API overview
 
@@ -65,10 +69,11 @@ All endpoints are under `/api/`. Authentication uses a JWT stored in an HttpOnly
 | Method | Path | Description |
 |---|---|---|
 | `POST` | `/api/auth/otp/send` | Send sign-in OTP to email |
-| `POST` | `/api/auth/otp/verify` | Verify OTP, issue JWT cookie |
+| `POST` | `/api/auth/otp/verify` | Verify OTP; returns `{ token, user }` and sets the JWT cookie |
 | `POST` | `/api/auth/signout` | Clear the JWT cookie |
-| `GET` | `/api/auth/oauth/{provider}/authorize` | Begin OAuth flow (Google, Apple) |
-| `GET` | `/api/auth/oauth/callback` | OAuth callback — issue JWT cookie |
+| `GET` | `/api/auth/oauth/{provider}/authorize?redirect_uri=` | Begin Google or Apple sign-in; 400 when that provider is not configured |
+| `GET`/`POST` | `/api/auth/oauth/{provider}/callback` | Provider callback: sets the JWT cookie, or redirects a `freesolo://` or `exp://` `redirect_uri` with `?token=` |
+| `GET` | `/api/auth/session` | The signed-in user, or `{ "user": null }` |
 
 ### Public — `/api/experiences`, `/api/applications`
 
@@ -89,6 +94,8 @@ Require a valid JWT. See controllers for the full list. The group-trip flow:
 | `GET` | `/api/experiences/{id}/members` | Who's going |
 | `GET` | `/api/hosting/listings` | Your listings, with waiting join requests counted |
 | `GET` | `/api/hosting/venues` | Your venues |
+| `GET` | `/api/businesses/mine` | Venues you own, in any review status |
+| `GET` | `/api/businesses/{id}/dashboard` | This month's revenue, live experiences, travelers served and how full each active experience is (owner or admin) |
 | `GET` | `/api/hosting/listings/{id}/requests` | Join requests and the current group (host only) |
 | `POST` | `/api/hosting/requests/{bookingId}/approve` | Accept a traveler (host only) |
 | `POST` | `/api/hosting/requests/{bookingId}/decline` | Decline a traveler (host only) |

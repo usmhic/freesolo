@@ -1,0 +1,15 @@
+{
+  "name": "freesolo-example-play-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plays one FreeSolo city through the public API, with no dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test"
+  }
+}

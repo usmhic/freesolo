@@ -91,7 +91,7 @@ export default function AdminSignInPage() {
       );
       const data = await res.json();
       if (!res.ok || !data.url) {
-        setError(`Couldn't continue with ${provider === "google" ? "Google" : "Apple"}.`);
+        setError(data.message ?? `Couldn't continue with ${provider === "google" ? "Google" : "Apple"}.`);
         setLoading(null);
         return;
       }

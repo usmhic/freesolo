@@ -20,7 +20,8 @@
     "start": "node ../scripts/with-root-env.mjs --web next start",
     "types:check": "next typegen && fumadocs-mdx && tsc --noEmit",
     "postinstall": "fumadocs-mdx",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run"
   },
   "dependencies": {
     "fumadocs-core": "16.11.5",
@@ -48,6 +49,7 @@
     "eslint-config-next": "16.2.10",
     "postcss": "^8.5.19",
     "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

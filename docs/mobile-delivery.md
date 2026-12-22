@@ -1,14 +1,16 @@
 # Mobile delivery — FreeSolo
 
 How the FreeSolo app gets from a branch to a device. Four independent pipelines,
-one per delivery target and platform; all work happens on `dev`.
+one per delivery target and platform; all of them build from `main`.
+Pull requests that touch `mobile/` are checked by `mobile-ci.yml` (type-check and
+Android and iOS JavaScript bundles), with no signing.
 
 | Branch | Platform | Workflow | Destination |
 | --- | --- | --- | --- |
-| `dev` | Android | `mobile-android-dev.yml` | **Firebase App Distribution** (testers' *App Tester* app) |
-| `dev` | iOS | `mobile-ios-dev.yml` | Firebase App Distribution — **configured, manual-only** (see [iOS on dev](#ios-on-dev)) |
-| `dev` (manual) | Android | `mobile-android-release.yml` | **Google Play Console** |
-| `dev` (manual) | iOS | `mobile-ios-release.yml` | **App Store Connect** |
+| `main` | Android | `mobile-android-dev.yml` | **Firebase App Distribution** (testers' *App Tester* app) |
+| `main` (manual) | iOS | `mobile-ios-dev.yml` | Firebase App Distribution — **configured, manual-only** (see [iOS tester builds](#ios-tester-builds)) |
+| `main` (manual) | Android | `mobile-android-release.yml` | **Google Play Console** |
+| `main` (manual) | iOS | `mobile-ios-release.yml` | **App Store Connect** |
 
 Android and iOS are **separate workflow files** on purpose. A failing iOS build
 cannot block an Android release, and vice versa — they share no job, no runner,
@@ -24,9 +26,9 @@ and no concurrency group.
 
 ## What runs when
 
-### `dev` → testers
+### `main` → testers
 
-Pushing to `dev` with changes under `mobile/` runs `mobile-android-dev.yml`:
+Pushing to `main` with changes under `mobile/` runs `mobile-android-dev.yml`:
 
 1. **Type-check** — fails fast before anything expensive.
 2. **Prebuild** — `expo prebuild --platform android` generates the native project.
@@ -36,9 +38,9 @@ Pushing to `dev` with changes under `mobile/` runs `mobile-android-dev.yml`:
    message as release notes; testers in `FIREBASE_TESTER_GROUPS` are notified.
 5. The APK is also kept as a workflow artifact for 30 days.
 
-### Manual release from `dev` → stores
+### Manual release from `main` → stores
 
-Run each store workflow manually from `dev` using **Actions → Run workflow**:
+Run each store workflow manually from `main` using **Actions → Run workflow**:
 
 - **Android** builds a signed **AAB** and uploads it to Play Console.
 - **iOS** builds a signed **App Store IPA** and uploads it to App Store Connect.
@@ -51,18 +53,18 @@ public.
 To roll out automatically instead, set the `GOOGLE_PLAY_RELEASE_STATUS`
 repository variable to `completed`.
 
-### iOS on dev
+### iOS tester builds
 
 `mobile-ios-dev.yml` is fully configured — the fastlane `ios_dev` lane, the
 Ad Hoc signing steps, and the App Distribution upload are all in place — but it
-runs only via **Run workflow** (`workflow_dispatch`), because dev pushes are
-specified to distribute Android only.
+runs only via **Run workflow** (`workflow_dispatch`), because pushes to `main`
+are specified to distribute Android only.
 
 To make it automatic, uncomment the `push:` trigger at the top of the file:
 
 ```yaml
 # push:
-#   branches: [dev]
+#   branches: [main]
 #   paths:
 #     - "mobile/**"
 #     - ".github/workflows/mobile-ios-dev.yml"
@@ -84,6 +86,8 @@ credentials never sit in the same place:
 
 Create them under **Settings → Environments**. Adding a required reviewer to
 `production` turns every store upload into an approval gate — recommended.
+If an environment limits which branches may deploy, allow `main` (the
+workflows used to run from `dev`).
 
 ### `development` secrets
 
@@ -223,7 +227,7 @@ bump that by hand when you want a new user-visible version.
 ## Running by hand
 
 Every workflow has `workflow_dispatch` — **Actions → pick the workflow → Run
-workflow**. The two dev workflows also accept custom `release_notes` to show
+workflow**. The two tester workflows (`*-dev.yml`) also accept custom `release_notes` to show
 testers.
 
 Locally, from `mobile/`:
@@ -254,10 +258,11 @@ CI installs inside `mobile` (`pnpm install --frozen-lockfile`), keyed on
 
 ```
 .github/workflows/
-  mobile-android-dev.yml       dev  -> App Distribution
+  mobile-ci.yml                pull requests -> type-check and bundles
+  mobile-android-dev.yml       main -> App Distribution
   mobile-ios-dev.yml           manual -> App Distribution
-  mobile-android-release.yml   manual from dev -> Play Console
-  mobile-ios-release.yml       manual from dev -> App Store Connect
+  mobile-android-release.yml   manual from main -> Play Console
+  mobile-ios-release.yml       manual from main -> App Store Connect
 
 mobile/
   Gemfile                      fastlane + plugins
