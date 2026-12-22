@@ -41,6 +41,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/experiences").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/experiences/featured").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/experiences/{id}").permitAll()
+                // Signed-in owner's own venues; listed before the public {id} read it would match.
+                .requestMatchers(HttpMethod.GET, "/api/businesses/mine").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/businesses").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/businesses/{id}").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/reviews").permitAll()
