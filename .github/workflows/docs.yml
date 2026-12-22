@@ -1,0 +1,33 @@
+name: Docs
+
+on:
+  pull_request:
+    paths: ["**/*.md", ".github/workflows/docs.yml", "docs/**"]
+  push:
+    branches: [main, dev]
+    paths: ["**/*.md", ".github/workflows/docs.yml", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Relative links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --offline checks only links to files in this repository, so the job never
+      # depends on outside sites being up.
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --offline --no-progress
+            --exclude-path node_modules --exclude-path web/node_modules --exclude-path mobile/node_modules
+            './**/*.md'
+          fail: true

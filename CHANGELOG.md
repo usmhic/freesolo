@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CLAUDE.md` and a fuller `AGENTS.md` with code conventions and where to add
   things, so AI assistants can contribute; a section on using them in
   CONTRIBUTING.md.
+- README screenshots of the web app (desktop, phone, Arabic and admin) in
+  `docs/images/screenshots`, with `scripts/take-screenshots.mjs` and
+  `docs/images/README.md` to retake them. The README now follows the same
+  section order as the other usmhic projects.
+- Open-source checks: CodeQL code scanning (`codeql.yml`), a relative-link
+  check for the Markdown docs (`docs.yml`), and release-note categories
+  (`.github/release.yml`).
 
 - Venue owners' dashboard in the app works: `GET /api/businesses/mine` lists
   your venues in any review status, and `GET /api/businesses/{id}/dashboard`
