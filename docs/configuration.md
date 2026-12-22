@@ -114,6 +114,8 @@ you set them; Compose passes them through with the same defaults.
 | `APP_STORE_URL`, `PLAY_STORE_URL` | store home pages | Store links in emails. |
 | `ORS_BASE_URL`, `ORS_TIMEOUT_MS` | `https://api.openrouteservice.org`, `8000` | OpenRouteService endpoint and timeout. |
 | `OPENROUTER_BASE_URL`, `OPENROUTER_TIMEOUT_MS` | `https://openrouter.ai/api/v1`, `20000` | OpenRouter endpoint and timeout. |
+| `MANAGEMENT_ENDPOINTS` | `health,info` | Actuator endpoints the API exposes. Add `prometheus` for metrics; keep that path private ([observability.md](./observability.md)). |
+| `PROMETHEUS_PORT`, `GRAFANA_PORT` | `9090`, `3003` | Host ports for the `observability` Compose profile, bound to 127.0.0.1. |
 
 ## Set by Compose or the scripts
 

@@ -91,6 +91,8 @@ services:
       ORS_TIMEOUT_MS: ${ORS_TIMEOUT_MS:-8000}
       OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
       OPENROUTER_TIMEOUT_MS: ${OPENROUTER_TIMEOUT_MS:-20000}
+      # Add prometheus to scrape metrics with the observability profile.
+      MANAGEMENT_ENDPOINTS: ${MANAGEMENT_ENDPOINTS:-health,info}
     ports:
       - "${API_PORT:-8080}:8080"
     healthcheck:
@@ -131,6 +133,42 @@ services:
       start_period: 20s
       retries: 5
 
+  # ── Optional: metrics and dashboards ────────────────────────────────────────
+  # MANAGEMENT_ENDPOINTS=health,info,prometheus docker compose --profile observability up -d
+  # Grafana: http://localhost:3003 (local only, no login). See docs/observability.md.
+  prometheus:
+    image: prom/prometheus:v3
+    profiles: [observability]
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "127.0.0.1:${PROMETHEUS_PORT:-9090}:9090"
+
+  grafana:
+    image: grafana/grafana:13.0
+    profiles: [observability]
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      # Local use only: anonymous admin, bound to 127.0.0.1.
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "127.0.0.1:${GRAFANA_PORT:-3003}:3000"
+
 volumes:
   postgres_data:
   minio_data:
+  prometheus_data:
+  grafana_data:

@@ -138,6 +138,19 @@ to their domain schemas without recreating their data. Hibernate is deliberately
 with `ddl-auto: validate` (not `update`/`create`), so it only checks the schema matches entity
 mappings and fails fast on drift rather than silently altering the schema itself.
 
+## Hosting and scaling
+
+Everything above runs on one server today. The web app and the API keep no
+session state in memory, so both can run as several copies behind a load
+balancer; PostgreSQL and object storage are the stateful parts and move to
+managed services first. Background work (scheduled email campaigns) is claimed
+atomically in the database, so it runs once however many API copies there are.
+
+[docs/scaling.md](./docs/scaling.md) describes where each part should be
+hosted at each stage, rough costs, and which extra services (Redis, a message
+queue, search) to add and when. [docs/observability.md](./docs/observability.md)
+covers metrics and dashboards.
+
 ## Key design decisions
 
 - **API-owns-everything**: the database schema, auth, and business rules live in one Spring Boot
