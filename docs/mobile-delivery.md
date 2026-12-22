@@ -28,7 +28,9 @@ and no concurrency group.
 
 ### `main` → testers
 
-Pushing to `main` with changes under `mobile/` runs `mobile-android-dev.yml`:
+Pushing to `main` with changes under `mobile/` runs `mobile-android-dev.yml`.
+Until the `development` environment has the keystore and Firebase secrets, the
+build is skipped with a notice in the run summary. Once they are set, it does this:
 
 1. **Type-check** — fails fast before anything expensive.
 2. **Prebuild** — `expo prebuild --platform android` generates the native project.

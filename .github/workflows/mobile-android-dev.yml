@@ -70,41 +70,68 @@ jobs:
         working-directory: mobile
 
     steps:
-      - uses: actions/checkout@v4
+      # Signing and Firebase secrets live in the `development` environment. Until
+      # they are set, skip the build with a notice instead of failing every push.
+      - name: Check delivery credentials
+        id: creds
+        # Runs before checkout, so not in the job's default `mobile` directory.
+        working-directory: ${{ github.workspace }}
+        env:
+          ANDROID_INTERNAL_KEYSTORE_BASE64: ${{ secrets.ANDROID_INTERNAL_KEYSTORE_BASE64 }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          FIREBASE_ANDROID_APP_ID: ${{ secrets.FIREBASE_ANDROID_APP_ID }}
+        run: |
+          if [ -n "$ANDROID_INTERNAL_KEYSTORE_BASE64" ] && [ -n "$FIREBASE_SERVICE_ACCOUNT_JSON" ] && [ -n "$FIREBASE_ANDROID_APP_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Tester build skipped::Set the signing and Firebase secrets in the development environment (see docs/mobile-delivery.md) to distribute Android builds."
+          fi
 
-      - uses: pnpm/action-setup@v4
+      - if: steps.creds.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - if: steps.creds.outputs.ready == 'true'
+        uses: pnpm/action-setup@v4
         with:
           version: 11.6.0
 
-      - uses: actions/setup-node@v4
+      - if: steps.creds.outputs.ready == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: "24.18.0"
           cache: pnpm
           cache-dependency-path: mobile/pnpm-lock.yaml
 
       - name: Install dependencies
+        if: steps.creds.outputs.ready == 'true'
         run: pnpm install --frozen-lockfile
 
-      - uses: actions/setup-java@v6
+      - if: steps.creds.outputs.ready == 'true'
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
 
-      - uses: ruby/setup-ruby@v1
+      - if: steps.creds.outputs.ready == 'true'
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"
           bundler-cache: true
           working-directory: mobile
 
       - name: Set native build number
+        if: steps.creds.outputs.ready == 'true'
         run: node scripts/set-native-build-number.mjs "$GITHUB_RUN_NUMBER"
 
       - name: Prebuild native Android project
+        if: steps.creds.outputs.ready == 'true'
         env:
           EXPO_PUBLIC_API_URL: ${{ vars.DEV_API_URL || 'http://localhost:8080' }}
         run: npx expo prebuild --platform android --no-install
 
       - name: Decode signing keystore and Firebase service account
+        if: steps.creds.outputs.ready == 'true'
         run: |
           echo "$ANDROID_INTERNAL_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/internal.keystore"
           echo "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-service-account.json"
@@ -113,6 +140,7 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
 
       - name: Build & distribute (fastlane android_dev)
+        if: steps.creds.outputs.ready == 'true'
         run: bundle exec fastlane android android_dev
         env:
           ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/internal.keystore
@@ -126,14 +154,15 @@ jobs:
             ${{ inputs.release_notes || format('main {0} — {1}', github.sha, github.event.head_commit.message) }}
 
       - name: Discard local version bump
-        if: always()
+        if: always() && steps.creds.outputs.ready == 'true'
         run: git checkout -- app.json
 
       - name: Remove decoded credentials
-        if: always()
+        if: always() && steps.creds.outputs.ready == 'true'
         run: rm -f "$RUNNER_TEMP/internal.keystore" "$RUNNER_TEMP/firebase-service-account.json"
 
-      - uses: actions/upload-artifact@v4
+      - if: steps.creds.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
         with:
           name: freesolo-android-dev-${{ github.run_number }}
           path: mobile/android/app/build/outputs/apk/release/*.apk
