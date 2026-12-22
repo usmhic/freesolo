@@ -1,0 +1,13 @@
+# Groups the notes that `gh release create --generate-notes` (release.yml) writes.
+changelog:
+  categories:
+    - title: New features
+      labels: [enhancement]
+    - title: Fixes
+      labels: [bug]
+    - title: Documentation
+      labels: [documentation]
+    - title: Dependencies
+      labels: [dependencies, github_actions, java, javascript]
+    - title: Other changes
+      labels: ["*"]
