@@ -21,14 +21,15 @@ shared by the usmhic projects:
 | Event | What happens | Tags |
 | --- | --- | --- |
 | Pull request | Builds each image, starts it, waits for its health check, and runs `examples/play-api` against the API | `pr-<number>`, not pushed |
-| Push to `dev` | Publishes, then redeploys the live demo | `dev`, `sha-<commit>` |
-| Push to `main` | Publishes | `main`, `sha-<commit>` |
+| Push to `main` | Publishes, then redeploys the live demo | `main`, `sha-<commit>`, and `dev` (see below) |
 | Tag `vX.Y.Z` | Publishes a release for `linux/amd64` and `linux/arm64` | `X.Y.Z`, `X.Y`, `latest`, `sha-<commit>` |
 
 `sha-<commit>` tags never move, so they are the safest choice for a deployment.
 Only a version tag moves `latest`. Branch builds are `linux/amd64` only, to stay
-fast. Publishing from `dev` is FreeSolo's addition to the shared scheme, because
-the live demo runs the `dev` images.
+fast. `main` is the only branch. The live demo was set up to run the `dev`
+images from an earlier `dev` branch, so pushes to `main` also move the `dev`
+tag. Once both Dokploy apps use the `main` tag, remove the
+`type=raw,value=dev` line from `docker.yml`.
 
 Locally, Compose and the commands below name the images `freesolo-api:local`
 and `freesolo-web:local`.
@@ -86,8 +87,9 @@ put a TLS-terminating reverse proxy in front of the web app and API.
 
 ## Dokploy (the live demo)
 
-The demo at freesolo.osas.cloud runs the published `dev` images on
-[Dokploy](https://dokploy.com). After a push to `dev` publishes them,
+The demo at freesolo.osas.cloud runs the published images on
+[Dokploy](https://dokploy.com) (today the `dev` tag, which pushes to `main`
+keep up to date; `main` is the tag to use). After a push to `main` publishes them,
 `docker.yml` posts the commit, branch and image digest to each app's Dokploy
 webhook, which redeploys it:
 
@@ -96,9 +98,8 @@ webhook, which redeploys it:
 | `DOKPLOY_API_WEBHOOK_URL` | `freesolo-api` |
 | `DOKPLOY_WEB_WEBHOOK_URL` | `freesolo-web` |
 
-Without a secret the step is skipped. To deploy from another branch, set the
-repository variable `DEPLOY_BRANCH` (for example to `main`) and point Dokploy at
-that branch's image tag. The web image's build arguments come
+Without a secret the step is skipped. `DEPLOY_BRANCH` (repository variable,
+default `main`) names the branch whose pushes redeploy the demo. The web image's build arguments come
 from the repository variables `APP_URL` and `API_URL`, defaulting to the demo's
 URLs.
 
@@ -118,10 +119,10 @@ browsers should load them from.
 | `api-ci.yml` | Maven tests against PostgreSQL and Compose validation |
 | `web-ci.yml` | Type check, lint, unit and example tests, production build |
 | `mobile-ci.yml` | Type check and Android and iOS JavaScript bundles |
-| `docker.yml` | Builds both images; on pull requests it smoke-tests them (the API with the example client), and it publishes from `dev`, `main` and version tags and redeploys the live demo from `dev` |
+| `docker.yml` | Builds both images; on pull requests it smoke-tests them (the API with the example client), and it publishes from `main` and version tags and redeploys the live demo from `main` |
 | `codeql.yml` | CodeQL code scanning for Java, TypeScript and the workflows, weekly and on every change |
 | `docs.yml` | Checks that relative links in the Markdown docs point at files that exist |
-| `mobile-android-dev.yml` | Signed APK to testers through Firebase App Distribution, on pushes to `dev` |
+| `mobile-android-dev.yml` | Signed APK to testers through Firebase App Distribution, on pushes to `main` |
 | `mobile-ios-dev.yml` | Signed Ad Hoc IPA to testers through Firebase App Distribution (manual) |
 | `mobile-android-release.yml` | Signed AAB to Google Play Console (manual, from `main`) |
 | `mobile-ios-release.yml` | Signed IPA to App Store Connect (manual, from `main`) |

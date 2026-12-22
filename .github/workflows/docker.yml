@@ -3,13 +3,14 @@ name: Docker images
 # One workflow builds both images the same way.
 #
 #   pull request   build, start and smoke-test each image; nothing is pushed
-#   push to dev    push :dev and :sha-<commit>, then redeploy the live demo
-#   push to main   push :main and :sha-<commit>
+#   push to main   push :main and :sha-<commit> (plus :dev, see below), then
+#                  redeploy the live demo
 #   tag vX.Y.Z     push :X.Y.Z, :X.Y, :latest and :sha-<commit>, for amd64 and arm64
 #
 # Images: ghcr.io/<owner>/freesolo-api and ghcr.io/<owner>/freesolo-web.
-# Publishing from dev is FreeSolo's addition to the shared scheme: the live
-# demo runs the dev images. See docs/deployment.md.
+# The live demo used to run the :dev images from a dev branch. main is now the
+# only branch, so pushes to main also move :dev until the demo is pointed at
+# :main; then the alias can go. See docs/deployment.md.
 
 on:
   pull_request:
@@ -19,7 +20,7 @@ on:
       - "examples/play-api/**"
       - ".github/workflows/docker.yml"
   push:
-    branches: [main, dev]
+    branches: [main]
     tags: ["v*.*.*"]
     paths:
       - "api/**"
@@ -95,6 +96,7 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ github.repository_owner }}/freesolo-${{ matrix.app }}
           tags: |
             type=ref,event=branch
+            type=raw,value=dev,enable=${{ github.ref == 'refs/heads/main' }}
             type=ref,event=pr
             type=sha,prefix=sha-,format=short,enable=${{ github.event_name != 'pull_request' }}
             type=semver,pattern={{version}}
@@ -193,9 +195,9 @@ jobs:
 
       # ── Deploy the live demo ──────────────────────────────────────────────────
       # Dokploy redeploys from the branch in the DEPLOY_BRANCH variable (default
-      # dev). The step is skipped while the app's webhook secret is unset.
+      # main). The step is skipped while the app's webhook secret is unset.
       - name: Notify Dokploy
-        if: github.event_name == 'push' && github.ref_name == (vars.DEPLOY_BRANCH || 'dev')
+        if: github.event_name == 'push' && github.ref_name == (vars.DEPLOY_BRANCH || 'main')
         env:
           WEBHOOK: ${{ matrix.app == 'api' && secrets.DOKPLOY_API_WEBHOOK_URL || secrets.DOKPLOY_WEB_WEBHOOK_URL }}
           DIGEST: ${{ steps.build.outputs.digest }}

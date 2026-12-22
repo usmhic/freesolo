@@ -136,6 +136,6 @@ you use that pipeline:
 | Name | Kind | Used by |
 | --- | --- | --- |
 | `DOKPLOY_API_WEBHOOK_URL`, `DOKPLOY_WEB_WEBHOOK_URL` | secret | `docker.yml`: redeploy the live demo after its images are published |
-| `DEPLOY_BRANCH` | variable | `docker.yml`: the branch whose pushes redeploy the live demo; defaults to `dev` |
+| `DEPLOY_BRANCH` | variable | `docker.yml`: the branch whose pushes redeploy the live demo; defaults to `main` |
 | `APP_URL`, `API_URL` | variable | `docker.yml`: build arguments for the published web image |
 | Mobile signing and store credentials | environment secrets | the mobile workflows; see [mobile-delivery.md](./mobile-delivery.md) |

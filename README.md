@@ -4,11 +4,15 @@
 
 # FreeSolo
 
-**A history game for the city you're in, with small group trips for solo travelers.**
+**Solo-travel discovery and community.**
 
-Tell FreeSolo where you're travelling and it turns the city into a walk of short missions: look
-closely at a real place, answer the challenge, and unlock the sourced story of what happened there.
-Earn stardust, climb from Nebula to Black Hole, and when you want company, join a small group trip.
+FreeSolo is an open-source app for people who travel alone. Tell it where you're going and it turns
+the city into a walk of short history missions: look closely at a real place, answer the challenge,
+and unlock the sourced story of what happened there. Earn stardust, climb from Nebula to Black Hole,
+and when you want company, join a small group trip with other solo travelers.
+
+The whole stack (API, web app, mobile app, game content and deployment files) is MIT-licensed and
+runs on your machine with one command. Contributions are welcome.
 
 [![API CI](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml)
 [![Web CI](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml)
@@ -16,6 +20,8 @@ Earn stardust, climb from Nebula to Black Hole, and when you want company, join 
 [![Docker images](https://github.com/usmhic/freesolo/actions/workflows/docker.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/docker.yml)
 [![CodeQL](https://github.com/usmhic/freesolo/actions/workflows/codeql.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Open source](https://img.shields.io/badge/open%20source-yes-brightgreen.svg)](./CONTRIBUTING.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 [Live demo](https://freesolo.osas.cloud) ·
 [Live API](https://api.freesolo.osas.cloud) ·
@@ -193,9 +199,9 @@ Run each server in its own terminal. The API creates and migrates its database o
 | Examples | `node --test "examples/**/*.test.mjs"` |
 
 **Mobile apps.** The App Store and Play Store listings aren't live yet. The Expo app runs, and the
-delivery pipelines are set up ([docs/mobile-delivery.md](./docs/mobile-delivery.md)): `dev` sends
-Android builds to testers through Firebase App Distribution, and store uploads start by hand from
-`main`. To try it, start the backend with `docker compose up -d db minio minio-init api`, run
+delivery pipelines are set up ([docs/mobile-delivery.md](./docs/mobile-delivery.md)): pushes to
+`main` send Android builds to testers through Firebase App Distribution, and store uploads start by
+hand. To try it, start the backend with `docker compose up -d db minio minio-init api`, run
 `pnpm --dir mobile start` and scan the QR code with Expo Go. For a physical phone, set
 `EXPO_PUBLIC_API_URL` to your computer's LAN address. Identifiers: iOS `com.freesolo.app`,
 Android `com.osascloud.freesolo`.
@@ -261,8 +267,7 @@ docker compose -f docker-compose.yml -f examples/production-compose/compose.prod
 
 | Event | Tags on `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freesolo-web` |
 |---|---|
-| Push to `dev` | `dev`, `sha-<commit>` (the live demo deploys this) |
-| Push to `main` | `main`, `sha-<commit>` |
+| Push to `main` | `main`, `sha-<commit>`, and `dev` while the live demo still follows that tag |
 | Tag `vX.Y.Z` | `X.Y.Z`, `X.Y`, `latest`, `sha-<commit>` (amd64 and arm64) |
 
 [docs/deployment.md](./docs/deployment.md) covers production settings, migrations, the Dokploy
@@ -292,8 +297,8 @@ hosting from one server to many, with rough costs. Never commit `.env.prod`.
 
 - **Contributing:** issues and pull requests are welcome. Start with
   [CONTRIBUTING.md](./CONTRIBUTING.md), the [guided tour](./docs/tutorial/README.md) and the
-  [Code of Conduct](./CODE_OF_CONDUCT.md). Work branches go into `dev`, and releases go from
-  `dev` to `main`.
+  [Code of Conduct](./CODE_OF_CONDUCT.md). Pull requests go into `main`, the only long-lived
+  branch, and releases are `vX.Y.Z` tags on it.
 - **Security:** report vulnerabilities privately as [SECURITY.md](./SECURITY.md) describes.
   CodeQL scans the Java, TypeScript and workflow code on every change.
 - **License:** [MIT](./LICENSE) © [usmhic](https://github.com/usmhic)
