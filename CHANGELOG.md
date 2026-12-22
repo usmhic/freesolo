@@ -133,6 +133,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The guides moved into `docs/`: `docs/development.md`,
   `docs/mobile-delivery.md` and `docs/package-naming.md`.
 - `actions/setup-java` v6 and `docker/setup-buildx-action` v4 in workflows.
+- The Android tester build skips itself with a notice until its signing and
+  Firebase secrets are set, instead of failing every push to `main`.
 
 - `.env.example` is grouped by purpose (app, database, sign-in, file storage,
   then one group per optional service), with each service's port next to its
