@@ -1,219 +1,256 @@
 <div align="center">
 
-# 🧗 FreeSolo
+<img src="./web/public/icon-192.png" alt="FreeSolo logo" width="88" />
 
-### Every street has a story. Play it.
+# FreeSolo
 
-**A history game for the city you're in.** Tell FreeSolo where you're travelling
-and it turns the city into a walk of short levels: look closely at a real place,
-answer the challenge, and unlock the story of what happened there. Earn stardust,
-climb from Nebula to Black Hole, and — when you want company — join a small group
-trip with other solo travelers.
+**A history game for the city you're in, with small group trips for solo travelers.**
 
-<br />
-
-[![Live demo](https://img.shields.io/badge/▶_Live_demo-freesolo.osas.cloud-C4A882?style=for-the-badge&labelColor=0D0D0D)](https://freesolo.osas.cloud)
-[![API](https://img.shields.io/badge/⚙_Live_API-api.freesolo.osas.cloud-C4A882?style=for-the-badge&labelColor=0D0D0D)](https://api.freesolo.osas.cloud)
-[![Docs](https://img.shields.io/badge/📖_Help_center-Read_the_docs-C4A882?style=for-the-badge&labelColor=0D0D0D)](https://freesolo.osas.cloud/docs)
-
-[![iOS](https://img.shields.io/badge/iOS-Coming_soon-0D0D0D?style=for-the-badge&logo=apple&logoColor=white)](#mobile-apps)
-[![Android](https://img.shields.io/badge/Android-Coming_soon-0D0D0D?style=for-the-badge&logo=android&logoColor=white)](#mobile-apps)
-
-<br />
+Tell FreeSolo where you're travelling and it turns the city into a walk of short missions: look
+closely at a real place, answer the challenge, and unlock the sourced story of what happened there.
+Earn stardust, climb from Nebula to Black Hole, and when you want company, join a small group trip.
 
 [![API CI](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml)
 [![Web CI](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml)
 [![Mobile CI](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml)
-[![Docker](https://github.com/usmhic/freesolo/actions/workflows/docker.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/docker.yml)
+[![Docker images](https://github.com/usmhic/freesolo/actions/workflows/docker.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/docker.yml)
+[![CodeQL](https://github.com/usmhic/freesolo/actions/workflows/codeql.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
+[Live demo](https://freesolo.osas.cloud) ·
+[Live API](https://api.freesolo.osas.cloud) ·
+[Help center](https://freesolo.osas.cloud/docs) ·
+[Guided tour](./docs/tutorial/README.md)
 
 <sub>Java 21 · Spring Boot · Next.js · Expo · PostgreSQL · MinIO · one <code>docker compose up</code></sub>
 
 </div>
 
----
+## Contents
 
-Setup, tests and workflows for contributors: [Local development](./docs/development.md).
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Quick start with Docker](#quick-start-with-docker)
+- [Local development](#local-development)
+- [Project structure](#project-structure)
+- [Configuration](#configuration)
+- [Deployment](#deployment)
+- [Documentation](#documentation)
+- [Contributing, security and license](#contributing-security-and-license)
 
-## 🎬 Try the demo
+## Screenshots
 
-| Where | Link | What you'll see |
-|---|---|---|
-| 🌍 **Web app** | **[freesolo.osas.cloud](https://freesolo.osas.cloud)** | The public site, the experience feed, and the booking flow |
-| ⚙️ **API** | **[api.freesolo.osas.cloud](https://api.freesolo.osas.cloud)** | The live Spring Boot API the web and mobile clients talk to |
-| 📖 **Help center** | **[freesolo.osas.cloud/docs](https://freesolo.osas.cloud/docs)** | End-user guides: joining, exploring, booking, hosting, reviews |
-| 🔐 **Admin** | [freesolo.osas.cloud/admin](https://freesolo.osas.cloud/admin) | Application review, bookings, and the Swagger API reference |
+<table>
+  <tr>
+    <td width="50%"><img src="./docs/images/screenshots/landing.webp" alt="Landing page with a sample mission card" /></td>
+    <td width="50%"><img src="./docs/images/screenshots/play.webp" alt="City gallery with Tangier, Porto, Córdoba, Rotterdam and Salzburg" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Landing page</sub></td>
+    <td align="center"><sub>Pick a city</sub></td>
+  </tr>
+  <tr>
+    <td><img src="./docs/images/screenshots/play-city.webp" alt="Tangier journey split across days, next to a route map" /></td>
+    <td><img src="./docs/images/screenshots/play-lesson.webp" alt="A mission: the photo stays blurred until you solve the challenge" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>A city journey, split across your days</sub></td>
+    <td align="center"><sub>A mission, solved on the spot</sub></td>
+  </tr>
+  <tr>
+    <td><img src="./docs/images/screenshots/trips.webp" alt="Group trips list" /></td>
+    <td><img src="./docs/images/screenshots/admin.webp" alt="Admin dashboard" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Small group trips</sub></td>
+    <td align="center"><sub>Admin dashboard</sub></td>
+  </tr>
+</table>
 
-> 💡 **FreeSolo is invite-gated by design.** Joining starts with a short application that a real
-> person reads — so every member has been looked at by a human. Running the stack locally makes
-> you the admin (see [`ADMIN_EMAIL`](#-configuration)), which is the fastest way to click through
-> the whole flow end to end.
+<p align="center">
+  <img src="./docs/images/screenshots/landing-mobile.webp" alt="Landing page on a phone" width="24%" />
+  <img src="./docs/images/screenshots/play-lesson-mobile.webp" alt="A mission on a phone" width="24%" />
+  <img src="./docs/images/screenshots/trips-mobile.webp" alt="Group trips on a phone" width="24%" />
+  <br />
+  <sub>On a phone</sub>
+</p>
 
-## ✨ How it works, in one breath
+<details>
+<summary>More screenshots: Arabic, a trip page, admin listings and the help center</summary>
+
+| | |
+|---|---|
+| ![Landing page in Arabic, right to left](./docs/images/screenshots/landing-ar.webp) | ![A group trip page](./docs/images/screenshots/trip.webp) |
+| ![Admin experiences list](./docs/images/screenshots/admin-experiences.webp) | ![Help center](./docs/images/screenshots/help.webp) |
+
+</details>
+
+The screenshots come from a local stack with three fictional sample trips. Map tiles are missing
+because the capture ran offline. [docs/images/README.md](./docs/images/README.md) explains how to
+retake them.
+
+## Features
+
+**How a game goes**
 
 1. **Tell it where.** Pick your city and how many days you're there.
-2. **Get your journey.** The city's levels, ordered into a walk and split across your days.
-3. **Solve on the spot.** Type what you found or snap a photo — answers are matched, and with AI
+2. **Get your journey.** The city's missions, ordered into a walk and split across your days.
+3. **Solve on the spot.** Type what you found or snap a photo. Answers are matched, and with AI
    checking switched on, your own words, other languages and photos count too.
 4. **Learn and light a star.** The sourced story unlocks, you earn stardust, and your sky fills up.
-   Want company? Apply to join and travel with a small, vetted group.
 
-Playable now: Tangier, Porto, Córdoba, Rotterdam and Salzburg. The first levels in every city are free with no account. City packs unlock the rest (free during
-the pilot). Play in English, French, Spanish or Arabic. Lessons live in
-[`api/src/main/resources/play/cities`](./api/src/main/resources/play/cities), one JSON file per mission,
-and every fact cites a source. See the [content guide](./api/src/main/resources/play/README.md) to add a city or mission.
+Playable now: Tangier, Porto, Córdoba, Rotterdam and Salzburg. The first missions in every city
+are free with no account, and city packs unlock the rest (free during the pilot). Play in English,
+French, Spanish or Arabic. Missions live in
+[`api/src/main/resources/play/cities`](./api/src/main/resources/play/cities), one JSON file each,
+and every fact cites a source. The [content guide](./api/src/main/resources/play/README.md)
+explains how to add a city or a mission.
 
-## 🗺️ What's inside
+**What's in the box**
 
-| | Surface | Highlights |
-|---|---|---|
-| 🌍 | **Web** | The city history game (Play, levels, My sky), group trip pages with route maps, a route planner, Fumadocs help center |
-| 🔐 | **Admin** | Applications, businesses, experiences, bookings, reviews, users, media, marketing |
-| 📱 | **Mobile** | Expo app with the trip and experience feed, trip routes, hosting and join requests, maps, notifications, and camera uploads |
-| ⚙️ | **API** | Spring Boot REST API — sole owner of auth, business rules, and the PostgreSQL schema |
-| 📦 | **Storage** | MinIO (S3-compatible) for every uploaded photo and document |
+| Part | Highlights |
+|---|---|
+| Web | The game (Play, missions, My sky, ranking), group trip pages with route maps, a route planner and a Fumadocs help center |
+| Admin | Applications, businesses, experiences, bookings, reviews, users, media, email campaigns and the Swagger reference |
+| Mobile | Expo app with the trip and experience feed, routes, hosting and join requests, maps, notifications and camera uploads |
+| API | Spring Boot REST API, the only owner of auth, business rules and the PostgreSQL schema |
+| Storage | MinIO (S3-compatible) for every uploaded photo and document |
 
-## 🧱 Tech stack
+FreeSolo is invite-gated by design: joining starts with a short application that a person reads.
+Running the stack locally makes you the admin (`ADMIN_EMAIL`), which is the quickest way to click
+through the whole flow.
 
-| Surface | Stack |
+**Tech stack**
+
+| Part | Stack |
 | --- | --- |
 | API | Java 21, Spring Boot, Spring Security, Flyway, PostgreSQL |
 | Web | Next.js, React, TypeScript, Tailwind CSS, Leaflet, Fumadocs |
-| Maps | OpenRouteService (routing and place search, called by the API), OpenStreetMap tiles |
-| AI | Any model on OpenRouter (optional) judges game answers and photos, called by the API |
 | Mobile | Expo and React Native |
+| Maps | OpenRouteService (routing and place search, called by the API), OpenStreetMap tiles |
+| AI (optional) | Any OpenRouter model judges answers and photos, called by the API |
 | Storage | MinIO (S3-compatible) |
 | Delivery | Docker Compose, GitHub Actions, GHCR |
 
-## 🚀 Quick start
+## Quick start with Docker
 
-Docker Compose is the supported full-stack development path. It starts PostgreSQL, MinIO, the API,
-and the web app, and creates the object-storage bucket automatically.
+You need Docker 24+ with Compose v2. Compose starts PostgreSQL, MinIO, the API and the web app,
+and creates the storage bucket.
 
 ```bash
 git clone https://github.com/usmhic/freesolo.git && cd freesolo
 cp .env.example .env       # PowerShell: Copy-Item .env.example .env
-# Fill the empty secret values in .env (keep safe localhost defaults), then:
+# Fill the empty secrets in .env: POSTGRES_PASSWORD (and the same password inside DATABASE_URL),
+# AUTH_SECRET (openssl rand -base64 32) and MINIO_SECRET_KEY. Then:
 docker compose up --build
 ```
 
-`.env.example` already carries working localhost defaults for everything that is not a secret, so
-the only values you need to invent are the passwords and the JWT secret. `.env` is gitignored;
-never commit it.
-
-🗺️ Route planning works out of the box with straight-line estimates. For real road and trail
-times and place search, add a free [OpenRouteService](https://openrouteservice.org/dev/#/signup)
-key as `ORS_API_KEY`. The API calls OpenRouteService, so the key never reaches a browser or the app.
-
-☕ Grab a coffee for the first build, then open (ports from `.env.example`):
+The first build takes a few minutes. Then open:
 
 | Service | URL |
 |---|---|
-| 🌍 Web | http://localhost:3002 |
-| ❤️ API health | http://localhost:8080/actuator/health |
-| 📖 API reference | http://localhost:8080/swagger-ui.html |
-| 📦 MinIO console | http://localhost:9021 |
-| 🐘 PostgreSQL | localhost:5434 |
+| Web | http://localhost:3002 |
+| API health | http://localhost:8080/actuator/health |
+| API reference | http://localhost:8080/swagger-ui.html |
+| MinIO console | http://localhost:9021 |
+| PostgreSQL | localhost:5434 |
 
-🔑 Sign in at http://localhost:3002/admin/sign-in with `admin@freesolo.local` (`ADMIN_EMAIL`).
-Without an email key the sign-in code goes to the API log:
+Sign in at http://localhost:3002/admin/sign-in with `admin@freesolo.local` (`ADMIN_EMAIL`).
+Without an email key, the sign-in code is printed in the API log:
 `docker compose logs api | grep "sign-in code"`.
 
-Useful commands:
+Route planning uses straight-line estimates out of the box. For real road and trail times and
+place search, add a free [OpenRouteService](https://openrouteservice.org/dev/#/signup) key as
+`ORS_API_KEY`. The API calls OpenRouteService, so the key never reaches a browser.
 
 ```bash
 docker compose logs -f api web
+docker compose --profile observability up -d   # optional Prometheus and Grafana
 docker compose down
-docker compose down --volumes  # also deletes local database and uploads
+docker compose down --volumes                  # also deletes the local database and uploads
 ```
 
-## 🏛️ Architecture at a glance
+## Local development
 
+Prerequisites, pinned in [`mise.toml`](./mise.toml): Java 21, Maven 3.9, Node 24 and pnpm 11.
+Docker runs the database and storage.
+
+```bash
+cp .env.example .env && node scripts/check-env.mjs        # fill the secrets, then check
+docker compose up -d db minio minio-init                  # database and storage only
+node scripts/with-root-env.mjs --api mvn -f api/pom.xml spring-boot:run
+pnpm --dir web install --frozen-lockfile && pnpm --dir web dev
+pnpm --dir mobile install --frozen-lockfile && pnpm --dir mobile start
 ```
-Browser / Mobile app
-        │  HTTPS
-        ▼
-┌───────────────────┐
-│   Next.js (web)   │  :3000
-│   Public + Admin  │──── proxies /api/** ────▶  Spring Boot (api)  :8080
-│   JWT cookie      │                            REST · JWT + OAuth
-└───────────────────┘                            MinIO · Resend · PostgreSQL
-Mobile (Expo) ───────── Bearer token ─────────▶
-```
 
-The API is the single source of truth. The web app never touches the database directly — it
-proxies `/api/**` and verifies the JWT cookie locally with the same `AUTH_SECRET`. The mobile app
-skips the proxy entirely and calls the API with a Bearer token.
+Run each server in its own terminal. The API creates and migrates its database on start.
 
-Full breakdown in [ARCHITECTURE.md](./ARCHITECTURE.md). The web app and API keep no session state,
-so both scale out behind a load balancer; [docs/scaling.md](./docs/scaling.md) plans the hosting
-from one server to many, and an optional `observability` Compose profile adds Prometheus and Grafana.
-
-## 📁 Repository layout
-
-| Path | Purpose |
+| Check | Command |
 |---|---|
-| [`api/`](./api) | Java 21 and Spring Boot API; owns auth, business logic, and the PostgreSQL schema |
-| [`web/`](./web) | Next.js web app and API proxy |
-| [`mobile/`](./mobile) | Expo SDK 57 mobile client |
-| [`examples/`](./examples) | Runnable examples: an API client and a production Compose overlay |
-| [`docs/`](./docs) | Configuration, deployment, development and mobile delivery guides |
-| [`scripts/`](./scripts) | Environment, brand-asset, mission and CI helper scripts |
-| [`docker-compose.yml`](./docker-compose.yml) | Complete local stack |
-| [`.env.example`](./.env.example) | The only environment template |
+| API tests | `mvn -B -f api/pom.xml verify` (needs PostgreSQL; see [docs/development.md](./docs/development.md)) |
+| Web | `pnpm --dir web types:check && pnpm --dir web lint && pnpm --dir web test && pnpm --dir web build` |
+| Mobile | `pnpm --dir mobile types:check` |
+| Examples | `node --test "examples/**/*.test.mjs"` |
 
-## 🔧 Configuration
+**Mobile apps.** The App Store and Play Store listings aren't live yet. The Expo app runs, and the
+delivery pipelines are set up ([docs/mobile-delivery.md](./docs/mobile-delivery.md)): `dev` sends
+Android builds to testers through Firebase App Distribution, and store uploads start by hand from
+`main`. To try it, start the backend with `docker compose up -d db minio minio-init api`, run
+`pnpm --dir mobile start` and scan the QR code with Expo Go. For a physical phone, set
+`EXPO_PUBLIC_API_URL` to your computer's LAN address. Identifiers: iOS `com.freesolo.app`,
+Android `com.osascloud.freesolo`.
 
-All configuration lives in the ignored root `.env` (local) and `.env.prod` (production), which share
-the tracked [`.env.example`](./.env.example) layout. Copy the template, fill `POSTGRES_PASSWORD`,
-`DATABASE_URL`, `AUTH_SECRET` and `MINIO_SECRET_KEY`, and run `node scripts/check-env.mjs`.
-The template is grouped by what each setting is for, and every variable is described in
-[docs/configuration.md](./docs/configuration.md):
+## Project structure
+
+```
+freesolo/
+├── api/                      Spring Boot API: auth, business rules, PostgreSQL schema (Flyway)
+│   └── src/main/resources/play/   game content, one JSON file per mission
+├── web/                      Next.js app: public site, game, admin, help center, /api proxy
+├── mobile/                   Expo SDK 57 app
+├── examples/
+│   ├── play-api/             dependency-free Node client that plays a city through the API
+│   └── production-compose/   one-server overlay with Caddy and automatic HTTPS
+├── observability/            optional Prometheus and Grafana config ("observability" profile)
+├── docs/                     configuration, deployment, development, scaling, tutorial, images
+├── scripts/                  env checks, brand assets, mission and CI helpers
+├── .github/                  workflows, issue and PR templates, Dependabot, release notes
+├── docker-compose.yml        the full local stack
+└── .env.example              the only environment template
+```
+
+The API is the single source of truth. The web app never touches the database: it proxies
+`/api/**` and verifies the JWT cookie with the same `AUTH_SECRET`. The mobile app calls the API
+directly with a Bearer token. [ARCHITECTURE.md](./ARCHITECTURE.md) has the details.
+
+```
+Browser ───▶ Next.js web (:3002) ── /api/** ──▶ Spring Boot API (:8080) ──▶ PostgreSQL, MinIO
+Mobile (Expo) ─────────── Bearer token ──────▶        └──▶ Resend, OpenRouter, OpenRouteService (optional)
+```
+
+## Configuration
+
+Settings live in the ignored root `.env` (local) and `.env.prod` (production), which keep the
+same keys on the same lines as the tracked [`.env.example`](./.env.example). Run
+`node scripts/check-env.mjs` after editing. [docs/configuration.md](./docs/configuration.md)
+describes every variable.
 
 | Group | Variables |
 |---|---|
-| App | `APP_URL` (public web URL), `API_URL` and `EXPO_PUBLIC_API_URL` |
+| App | `APP_URL` (public web URL), `API_URL`, `EXPO_PUBLIC_API_URL` |
 | Local ports | Host ports for native and Compose runs |
-| Database | `POSTGRES_PASSWORD` and `DATABASE_URL` (`postgresql://user:password@host:port/database`) |
-| Auth | `AUTH_SECRET` (shared by the API and web app), `ADMIN_EMAIL` (gets the admin role), `GOOGLE_*` / `APPLE_*` (optional social sign-in) |
+| Database | `POSTGRES_PASSWORD`, `DATABASE_URL` (`postgresql://user:password@host:port/database`) |
+| Auth | `AUTH_SECRET` (shared by the API and web), `ADMIN_EMAIL`, optional `GOOGLE_*` and `APPLE_*` |
 | Storage | `MINIO_*`; `MINIO_PUBLIC_URL` is returned for uploaded files |
-| Optional | `RESEND_API_KEY` / `EMAIL_FROM` (email), `OPENROUTER_*` (AI answer checking), `ORS_API_KEY` and `NEXT_PUBLIC_MAP_TILE_*` (maps), `EXPO_ACCESS_TOKEN` (push) |
-| Advanced | Commented out, with working defaults: CORS, cookies, session length, service endpoints |
+| Optional | `RESEND_API_KEY` and `EMAIL_FROM` (email), `OPENROUTER_*` (AI checking), `ORS_API_KEY` and `NEXT_PUBLIC_MAP_TILE_*` (maps), `EXPO_ACCESS_TOKEN` (push) |
+| Advanced | Commented out, with working defaults: CORS, cookies, session length, endpoints, metrics |
 
-Optional services stay off while their keys are empty. ⚠️ Change every password and secret before
-deployment.
+Optional services stay off while their keys are empty. Change every password and secret before
+you deploy.
 
-## Mobile apps
+## Deployment
 
-<div align="center">
-
-[![iOS](https://img.shields.io/badge/iOS-Coming_soon-0D0D0D?style=for-the-badge&logo=apple&logoColor=white)](#mobile-apps)
-[![Android](https://img.shields.io/badge/Android-Coming_soon-0D0D0D?style=for-the-badge&logo=android&logoColor=white)](#mobile-apps)
-
-</div>
-
-📱 **The App Store and Play Store listings aren't live yet** — the Expo app is built and running,
-and the delivery pipelines are wired up (see [docs/mobile-delivery.md](./docs/mobile-delivery.md)):
-`dev` ships Android builds to testers via Firebase App Distribution, and store uploads are started by hand from `main` through the production environment.
-Until the listings go live, running it locally takes about a minute:
-
-```bash
-docker compose up -d db minio minio-init api   # backend in Compose
-cd mobile && pnpm install && pnpm start        # app on your host
-```
-
-Scan the QR code with **Expo Go** and you're in. Set `EXPO_PUBLIC_API_URL` in your shell when a
-simulator or physical device cannot reach `http://localhost:8080` — use the computer's LAN address
-for a physical device. See [mobile/README.md](./mobile/README.md).
-
-| | Identifier |
-|---|---|
-| 🍎 iOS bundle | `com.freesolo.app` |
-| 🤖 Android package | `com.osascloud.freesolo` |
-
-## 🌐 Deployment
-
-The API and web app ship as images on GHCR, and the API migrates its database on start. For one
+The API and web images are published to GHCR, and the API migrates its database on start. For one
 server, the [production Compose example](./examples/production-compose) adds HTTPS through Caddy
 and keeps PostgreSQL and MinIO off the host's ports:
 
@@ -222,69 +259,41 @@ docker compose -f docker-compose.yml -f examples/production-compose/compose.prod
   --env-file .env.prod --env-file examples/production-compose/hosts.env up -d --build
 ```
 
-Images, production settings, migrations and the Dokploy setup behind the live demo are in
-[docs/deployment.md](./docs/deployment.md). Never commit `.env.prod`.
-
-## 🧪 Examples
-
-| Example | What it shows |
-|---|---|
-| [`examples/play-api`](./examples/play-api) | A dependency-free Node script that plays a city through the public API |
-| [`examples/production-compose`](./examples/production-compose) | Running the full stack on one server behind Caddy with automatic HTTPS |
-
-CI runs both: the API client against the API container, and the overlay through `docker compose config`.
-
-## 🤖 CI/CD
-
-| Workflow | Purpose |
-| --- | --- |
-| `api-ci.yml` | Maven tests and Compose validation |
-| `web-ci.yml` | Type-check, lint, unit and example tests, production build |
-| `docker.yml` | Builds both images; smoke-tests them on pull requests (the API with the example client), publishes them from `dev`, `main` and version tags, and redeploys the live demo from `dev` |
-| `mobile-ci.yml` | Type-check and Android and iOS JavaScript bundles on pull requests |
-| `mobile-android-dev.yml` | Signed APK to testers via Firebase App Distribution, on pushes to `dev` |
-| `mobile-ios-dev.yml` | Signed Ad Hoc IPA to testers via Firebase App Distribution (manual) |
-| `mobile-android-release.yml` | Signed AAB to Google Play Console (manual, from `main`) |
-| `mobile-ios-release.yml` | Signed IPA to App Store Connect (manual, from `main`) |
-| `release.yml` | Create a GitHub release from a `vX.Y.Z` tag on `main` |
-
-Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freesolo-web`:
-
-| Event | Tags |
+| Event | Tags on `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freesolo-web` |
 |---|---|
 | Push to `dev` | `dev`, `sha-<commit>` (the live demo deploys this) |
 | Push to `main` | `main`, `sha-<commit>` |
 | Tag `vX.Y.Z` | `X.Y.Z`, `X.Y`, `latest`, `sha-<commit>` (amd64 and arm64) |
 
-## 📚 Documentation
+[docs/deployment.md](./docs/deployment.md) covers production settings, migrations, the Dokploy
+setup behind the live demo and every CI/CD workflow. [docs/scaling.md](./docs/scaling.md) plans
+hosting from one server to many, with rough costs. Never commit `.env.prod`.
+
+## Documentation
 
 | Doc | What's in it |
 |---|---|
 | [Guided tour](./docs/tutorial/README.md) | An afternoon from `docker compose up` to your first pull request, in seven levels |
-| [Architecture](./ARCHITECTURE.md) | Service boundaries, data flow, and directory purposes |
-| [Hosting and scaling](./docs/scaling.md) | Where each part runs at each stage, rough costs, and which services to add when |
-| [Observability](./docs/observability.md) | Optional Prometheus metrics and a Grafana dashboard |
+| [Architecture](./ARCHITECTURE.md) | Service boundaries, data flow and directory purposes |
+| [Hosting and scaling](./docs/scaling.md) | Where each part runs at each stage, rough costs, which services to add when |
 | [Configuration](./docs/configuration.md) | Every environment variable: default, whether it's required, what it does |
-| [Deployment](./docs/deployment.md) | Images, production settings, migrations, Dokploy, releases |
-| [Local development](./docs/development.md) | Native setup, signing in locally, tests, workflows |
-| [API guide](./api/README.md) | Spring Boot modules, endpoints, migrations, and optional integrations |
-| [Web guide](./web/README.md) | Next.js app, proxy layer, and the help center |
-| [Mobile guide](./mobile/README.md) | Expo setup, device testing, and builds |
-| [Mobile delivery](./docs/mobile-delivery.md) | Signing secrets, App Distribution, and store submission |
+| [Deployment](./docs/deployment.md) | Images, production settings, migrations, Dokploy, workflows, releases |
+| [Local development](./docs/development.md) | Native setup, signing in locally, tests, brand assets |
+| [Observability](./docs/observability.md) | Optional Prometheus metrics and a Grafana dashboard |
+| [API guide](./api/README.md) | Spring Boot modules, endpoints, migrations, optional integrations |
+| [Web guide](./web/README.md) | Next.js app, proxy layer and the help center |
+| [Mobile guide](./mobile/README.md) and [delivery](./docs/mobile-delivery.md) | Expo setup, device testing, signing, App Distribution and stores |
 | [Game content guide](./api/src/main/resources/play/README.md) | Adding a city or a mission |
-| [Engineering standards](./STANDARDS.md) | Shared conventions across every usmhic project |
-| [Package naming](./docs/package-naming.md) | Public package, namespace, and app identifiers |
-| [Coding-agent guide](./AGENTS.md) | Map, commands, code conventions and guardrails for AI assistants (`CLAUDE.md` imports it) |
-| [Security policy](./SECURITY.md) | Private vulnerability reporting and deployment notes |
+| [Examples](./examples) | [`play-api`](./examples/play-api) and [`production-compose`](./examples/production-compose); CI runs both |
+| [Engineering standards](./STANDARDS.md) and [package naming](./docs/package-naming.md) | Shared conventions across usmhic projects and public identifiers |
+| [Coding-agent guide](./AGENTS.md) | Map, commands and guardrails for AI assistants (`CLAUDE.md` imports it) |
 
-## 🤝 Contributing
+## Contributing, security and license
 
-Issues and pull requests are welcome — focused fixes, bold ideas, and thoughtful docs improvements
-all count. Start with [CONTRIBUTING.md](./CONTRIBUTING.md) and follow the
-[Code of Conduct](./CODE_OF_CONDUCT.md).
-
-## 📄 License
-
-[MIT](./LICENSE) © [usmhic](https://github.com/usmhic)
-
-<div align="center"><sub>Built for people who travel alone but don't want to <em>be</em> alone. ⛰️</sub></div>
+- **Contributing:** issues and pull requests are welcome. Start with
+  [CONTRIBUTING.md](./CONTRIBUTING.md), the [guided tour](./docs/tutorial/README.md) and the
+  [Code of Conduct](./CODE_OF_CONDUCT.md). Work branches go into `dev`, and releases go from
+  `dev` to `main`.
+- **Security:** report vulnerabilities privately as [SECURITY.md](./SECURITY.md) describes.
+  CodeQL scans the Java, TypeScript and workflow code, and pull requests get a dependency review.
+- **License:** [MIT](./LICENSE) © [usmhic](https://github.com/usmhic)

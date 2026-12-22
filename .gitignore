@@ -80,3 +80,4 @@ Desktop.ini
 # Local upgrade-tool state
 .tsupgrader/
 .github/modernize/
+/screenshots-out/

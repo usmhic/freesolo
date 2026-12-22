@@ -111,8 +111,25 @@ with public read access. Any S3-compatible service works instead: set
 the bucket's objects publicly readable, and set `MINIO_PUBLIC_URL` to the URL
 browsers should load them from.
 
+## Workflows
+
+| Workflow | Purpose |
+| --- | --- |
+| `api-ci.yml` | Maven tests against PostgreSQL and Compose validation |
+| `web-ci.yml` | Type check, lint, unit and example tests, production build |
+| `mobile-ci.yml` | Type check and Android and iOS JavaScript bundles |
+| `docker.yml` | Builds both images; on pull requests it smoke-tests them (the API with the example client), and it publishes from `dev`, `main` and version tags and redeploys the live demo from `dev` |
+| `codeql.yml` | CodeQL code scanning for Java, TypeScript and the workflows, weekly and on every change |
+| `dependency-review.yml` | Flags new dependencies with known vulnerabilities in pull requests |
+| `docs.yml` | Checks that relative links in the Markdown docs point at files that exist |
+| `mobile-android-dev.yml` | Signed APK to testers through Firebase App Distribution, on pushes to `dev` |
+| `mobile-ios-dev.yml` | Signed Ad Hoc IPA to testers through Firebase App Distribution (manual) |
+| `mobile-android-release.yml` | Signed AAB to Google Play Console (manual, from `main`) |
+| `mobile-ios-release.yml` | Signed IPA to App Store Connect (manual, from `main`) |
+| `release.yml` | GitHub release from a `vX.Y.Z` tag on `main` |
+
 ## Releases
 
 Tag a commit on `main` as `vX.Y.Z` and push the tag; `release.yml` creates the
-GitHub release with generated notes. Update `CHANGELOG.md` in the pull request
+GitHub release with generated notes, grouped by the labels in `.github/release.yml`. Update `CHANGELOG.md` in the pull request
 before tagging.
