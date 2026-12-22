@@ -23,8 +23,7 @@ trip with other solo travelers.
 
 [![API CI](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml)
 [![Web CI](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml)
-[![Android CI](https://github.com/usmhic/freesolo/actions/workflows/mobile-android-dev.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/mobile-android-dev.yml)
-[![iOS CI](https://github.com/usmhic/freesolo/actions/workflows/mobile-ios-release.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/mobile-ios-release.yml)
+[![Mobile CI](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 <sub>Java 21 · Spring Boot · Next.js · Expo · PostgreSQL · MinIO · one <code>docker compose up</code></sub>
@@ -33,10 +32,7 @@ trip with other solo travelers.
 
 ---
 
-Local setup, shared workspace ports, environment conventions, and `dev` workflows:
-[Local development](./LOCAL_DEVELOPMENT.md).
-Review scope, validation evidence, workflow changes, and bot cleanup:
-[Review log](docs/REVIEW_LOG.md).
+Setup, tests and workflows for contributors: [Local development](./docs/development.md).
 
 ## 🎬 Try the demo
 
@@ -108,14 +104,19 @@ never commit it.
 times and place search, add a free [OpenRouteService](https://openrouteservice.org/dev/#/signup)
 key as `ORS_API_KEY`. The API calls OpenRouteService, so the key never reaches a browser or the app.
 
-☕ Grab a coffee for the first build, then open:
+☕ Grab a coffee for the first build, then open (ports from `.env.example`):
 
 | Service | URL |
 |---|---|
 | 🌍 Web | http://localhost:3002 |
 | ❤️ API health | http://localhost:8080/actuator/health |
-| 📦 MinIO console | http://localhost:9001 |
-| 🐘 PostgreSQL | localhost:5432 |
+| 📖 API reference | http://localhost:8080/swagger-ui.html |
+| 📦 MinIO console | http://localhost:9021 |
+| 🐘 PostgreSQL | localhost:5434 |
+
+🔑 Sign in at http://localhost:3002/admin/sign-in with `admin@freesolo.local` (`ADMIN_EMAIL`).
+Without an email key the sign-in code goes to the API log:
+`docker compose logs api | grep "sign-in code"`.
 
 Useful commands:
 
@@ -152,7 +153,10 @@ Full breakdown in [ARCHITECTURE.md](./ARCHITECTURE.md).
 | [`api/`](./api) | Java 21 and Spring Boot API; owns auth, business logic, and the PostgreSQL schema |
 | [`web/`](./web) | Next.js web app and API proxy |
 | [`mobile/`](./mobile) | Expo SDK 57 mobile client |
-| [`docker-compose.yml`](./docker-compose.yml) | Complete local/deployment stack |
+| [`examples/`](./examples) | Runnable examples: an API client and a production Compose overlay |
+| [`docs/`](./docs) | Configuration, deployment, development and mobile delivery guides |
+| [`scripts/`](./scripts) | Environment, brand-asset, mission and CI helper scripts |
+| [`docker-compose.yml`](./docker-compose.yml) | Complete local stack |
 | [`.env.example`](./.env.example) | The only environment template |
 
 ## 🔧 Configuration
@@ -160,8 +164,8 @@ Full breakdown in [ARCHITECTURE.md](./ARCHITECTURE.md).
 All configuration lives in the ignored root `.env` (local) and `.env.prod` (production), which share
 the tracked [`.env.example`](./.env.example) layout. Copy the template, fill `POSTGRES_PASSWORD`,
 `DATABASE_URL`, `AUTH_SECRET` and `MINIO_SECRET_KEY`, and run `node scripts/check-env.mjs`.
-The template is grouped by what each setting is for (see
-[LOCAL_DEVELOPMENT.md](./LOCAL_DEVELOPMENT.md#environment)):
+The template is grouped by what each setting is for, and every variable is described in
+[docs/configuration.md](./docs/configuration.md):
 
 | Group | Variables |
 |---|---|
@@ -170,10 +174,11 @@ The template is grouped by what each setting is for (see
 | Database | `POSTGRES_PASSWORD` and `DATABASE_URL` (`postgresql://user:password@host:port/database`) |
 | Auth | `AUTH_SECRET` (shared by the API and web app), `ADMIN_EMAIL` (gets the admin role), `GOOGLE_*` / `APPLE_*` (optional social sign-in) |
 | Storage | `MINIO_*`; `MINIO_PUBLIC_URL` is returned for uploaded files |
-| Optional | `RESEND_API_KEY` / `EMAIL_FROM` (email), `OPENROUTER_*` (AI answer checking), `ORS_API_KEY` (routing), `EXPO_ACCESS_TOKEN` (push) |
+| Optional | `RESEND_API_KEY` / `EMAIL_FROM` (email), `OPENROUTER_*` (AI answer checking), `ORS_API_KEY` and `NEXT_PUBLIC_MAP_TILE_*` (maps), `EXPO_ACCESS_TOKEN` (push) |
+| Advanced | Commented out, with working defaults: CORS, cookies, session length, service endpoints |
 
 Optional services stay off while their keys are empty. ⚠️ Change every password and secret before
-deployment. Other API settings have working defaults, documented in [api/README.md](./api/README.md).
+deployment.
 
 ## Mobile apps
 
@@ -185,8 +190,8 @@ deployment. Other API settings have working defaults, documented in [api/README.
 </div>
 
 📱 **The App Store and Play Store listings aren't live yet** — the Expo app is built and running,
-and the delivery pipelines are wired up (see [MOBILE_DELIVERY.md](./MOBILE_DELIVERY.md)):
-`dev` ships Android builds to testers via Firebase App Distribution, store uploads are manual from `dev` through the production environment.
+and the delivery pipelines are wired up (see [docs/mobile-delivery.md](./docs/mobile-delivery.md)):
+`main` ships Android builds to testers via Firebase App Distribution, and store uploads are started by hand from `main` through the production environment.
 Until the listings go live, running it locally takes about a minute:
 
 ```bash
@@ -205,43 +210,58 @@ for a physical device. See [mobile/README.md](./mobile/README.md).
 
 ## 🌐 Deployment
 
-Use production secrets in the deployment environment, set `APP_URL` to the public HTTPS URL, and run:
+The API and web app ship as images on GHCR, and the API migrates its database on start. For one
+server, the [production Compose example](./examples/production-compose) adds HTTPS through Caddy
+and keeps PostgreSQL and MinIO off the host's ports:
 
 ```bash
-docker compose up -d --build
+docker compose -f docker-compose.yml -f examples/production-compose/compose.production.yml \
+  --env-file .env.prod --env-file examples/production-compose/hosts.env up -d --build
 ```
 
-Place a TLS-terminating reverse proxy in front of the web service. Do not commit the production
-`.env` or expose PostgreSQL/MinIO ports publicly; restrict those published ports in the deployment
-platform or a production override.
+Images, production settings, migrations and the Dokploy setup behind the live demo are in
+[docs/deployment.md](./docs/deployment.md). Never commit `.env.prod`.
+
+## 🧪 Examples
+
+| Example | What it shows |
+|---|---|
+| [`examples/play-api`](./examples/play-api) | A dependency-free Node script that plays a city through the public API |
+| [`examples/production-compose`](./examples/production-compose) | Running the full stack on one server behind Caddy with automatic HTTPS |
+
+CI runs both: the API client against the API container, and the overlay through `docker compose config`.
 
 ## 🤖 CI/CD
 
 | Workflow | Purpose |
 | --- | --- |
-| `api-ci.yml` | Maven verification, Compose validation, API image build/publish, and PR smoke test |
-| `web-ci.yml` | Type-check, lint, web image build/publish, and PR smoke test |
-| `mobile-android-dev.yml` | Type-check, signed APK, distribute to testers via Firebase App Distribution (`dev`) |
-| `mobile-ios-dev.yml` | Signed Ad Hoc IPA, distribute to testers via Firebase App Distribution (manual) |
-| `mobile-android-release.yml` | Signed AAB, upload to Google Play Console (manual from `dev`) |
-| `mobile-ios-release.yml` | Signed IPA, upload to App Store Connect (manual from `dev`) |
-| `release.yml` | Create a GitHub release from a `vX.Y.Z` tag |
+| `api-ci.yml` | Maven tests, Compose validation, API image smoke test with the example client; publishes the image from `main` |
+| `web-ci.yml` | Type-check, lint, unit and example tests, production build, image smoke test; publishes the image from `main` |
+| `mobile-ci.yml` | Type-check and Android and iOS JavaScript bundles on pull requests |
+| `mobile-android-dev.yml` | Signed APK to testers via Firebase App Distribution, on pushes to `main` |
+| `mobile-ios-dev.yml` | Signed Ad Hoc IPA to testers via Firebase App Distribution (manual) |
+| `mobile-android-release.yml` | Signed AAB to Google Play Console (manual, from `main`) |
+| `mobile-ios-release.yml` | Signed IPA to App Store Connect (manual, from `main`) |
+| `release.yml` | Create a GitHub release from a `vX.Y.Z` tag on `main` |
 
-Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freesolo-web`, with
-`dev` and immutable SHA tags; no automatic `latest` promotion.
+Images are published as `ghcr.io/usmhic/freesolo-api` and `ghcr.io/usmhic/freesolo-web`, tagged
+`main` and `sha-<commit>`; no automatic `latest` promotion.
 
 ## 📚 Documentation
 
 | Doc | What's in it |
 |---|---|
 | [Architecture](./ARCHITECTURE.md) | Service boundaries, data flow, and directory purposes |
-| [API guide](./api/README.md) | Spring Boot modules, migrations, and optional integrations |
+| [Configuration](./docs/configuration.md) | Every environment variable: default, whether it's required, what it does |
+| [Deployment](./docs/deployment.md) | Images, production settings, migrations, Dokploy, releases |
+| [Local development](./docs/development.md) | Native setup, signing in locally, tests, workflows |
+| [API guide](./api/README.md) | Spring Boot modules, endpoints, migrations, and optional integrations |
 | [Web guide](./web/README.md) | Next.js app, proxy layer, and the help center |
 | [Mobile guide](./mobile/README.md) | Expo setup, device testing, and builds |
-| [Mobile delivery](./MOBILE_DELIVERY.md) | Signing secrets, App Distribution, and store submission |
-| [Mobile delivery](./MOBILE_DELIVERY.md) | How dev builds reach testers and release builds reach the stores |
+| [Mobile delivery](./docs/mobile-delivery.md) | Signing secrets, App Distribution, and store submission |
+| [Game content guide](./api/src/main/resources/play/README.md) | Adding a city or a mission |
 | [Engineering standards](./STANDARDS.md) | Shared conventions across every usmhic project |
-| [Package naming](./PACKAGE_NAMING.md) | Public package, namespace, and app identifiers |
+| [Package naming](./docs/package-naming.md) | Public package, namespace, and app identifiers |
 | [Coding-agent guide](./AGENTS.md) | Repository map, commands, and guardrails |
 | [Security policy](./SECURITY.md) | Private vulnerability reporting and deployment notes |
 

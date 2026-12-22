@@ -1,0 +1,20 @@
+# Normalize line endings; scripts and configs stay LF on every platform.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.jar binary
+*.keystore binary
+
+# Lockfiles: keep diffs short in reviews
+pnpm-lock.yaml -diff linguist-generated
+Gemfile.lock -diff

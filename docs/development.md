@@ -1,6 +1,8 @@
 # Local development
 
-Use the Node and pnpm versions in `mise.toml`.
+Use the Java, Maven, Node and pnpm versions in `mise.toml` (Java 21, Maven 3.9,
+Node 24, pnpm 11). Docker 24+ with Compose v2 runs the full stack. Every
+environment variable is described in [configuration.md](./configuration.md).
 
 ## Environment
 
@@ -23,10 +25,12 @@ skaddosh, Expenn and FreeSolo share one environment layout:
 | Storage | `MINIO_ENDPOINT`, `MINIO_PUBLIC_URL` (Expenn and FreeSolo), `MINIO_BUCKET`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY` |
 | Email | `RESEND_API_KEY`, `EMAIL_FROM`: Resend is the only email provider |
 | AI | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`: OpenRouter is the only AI provider (skaddosh and FreeSolo) |
-| Maps | `ORS_API_KEY` (OpenRouteService, server-only) |
+| Maps | `ORS_API_KEY` (OpenRouteService, server-only); FreeSolo also has `NEXT_PUBLIC_MAP_TILE_*` for custom web map tiles |
 
 Product-specific groups come last: Paddle, identity verification and on-chain Kudos in
 skaddosh, RabbitMQ in Expenn, and Expo push notifications in FreeSolo.
+FreeSolo's template ends with an Advanced group of commented-out settings that
+already have working defaults (CORS, cookies, session length, service endpoints).
 
 The workspace uses distinct ports so all three products can run together:
 
@@ -76,13 +80,70 @@ are opaque because their platforms crop them or fill transparency with black. Th
 logo is preserved. Android foreground artwork stays inside its safe area, and
 launcher icons are opaque 1024×1024 images.
 
+## Signing in locally
+
+Sign-in is passwordless: the API emails a six-digit code. Without
+`RESEND_API_KEY` the email is written to the API log instead, so read the code
+there:
+
+```sh
+docker compose logs api | grep "sign-in code"
+```
+
+`ADMIN_EMAIL` (default `admin@freesolo.local`) is created with the admin role
+when the API starts, so signing in with it opens `/admin`.
+
+## Tests and checks
+
+Run the checks for the parts you changed; CI runs the same commands.
+
+```sh
+# API: unit and integration tests (needs PostgreSQL; see below)
+mvn -f api/pom.xml verify
+
+# Web: types, lint, unit tests, production build
+pnpm --dir web install --frozen-lockfile
+pnpm --dir web types:check
+pnpm --dir web lint
+pnpm --dir web test
+pnpm --dir web build
+
+# Mobile: types, and the JavaScript bundles for both platforms
+pnpm --dir mobile install --frozen-lockfile
+pnpm --dir mobile types:check
+pnpm --dir mobile exec expo export --platform android --platform ios --output-dir dist
+
+# Examples and repository scripts
+node --test "examples/**/*.test.mjs"
+node --test scripts/ci-check.test.mjs
+node scripts/check-env.mjs
+docker compose config --quiet
+```
+
+The API tests expect a PostgreSQL database named `freesolo_test` that the
+`freesolo` user can reach without a password, as in CI:
+
+```sh
+docker run -d --name freesolo-test-db -p 5432:5432 -e POSTGRES_DB=freesolo_test \
+  -e POSTGRES_USER=freesolo -e POSTGRES_HOST_AUTH_METHOD=trust postgres:16-alpine
+DATABASE_URL=postgresql://freesolo@localhost:5432/freesolo_test \
+  AUTH_SECRET=$(openssl rand -hex 32) mvn -f api/pom.xml verify
+```
+
 ## GitHub workflows
 
-All development and pull requests target `dev`. Web/API CI publishes `dev` and
-commit-SHA container tags on pushes to `dev`; it does not update a `latest` tag.
-Android tester builds run on `dev`; iOS tester builds remain manual. Store builds
-are manual workflows selected on `dev`, using the existing production environment.
-Version-tag GitHub releases verify that the tagged commit belongs to `dev`.
+`main` is the only long-lived branch. Work happens on short branches
+(`feat/…`, `fix/…`, `docs/…`, `chore/…`) opened as pull requests into `main`.
+
+- `api-ci.yml`, `web-ci.yml` and `mobile-ci.yml` run on every pull request that
+  touches their part of the repository, and on pushes to `main`.
+- Pushes to `main` publish `ghcr.io/usmhic/freesolo-api` and
+  `ghcr.io/usmhic/freesolo-web` as `main` and `sha-<commit>` (plus `dev`, kept
+  while the live deployment still pulls that tag), then notify Dokploy. There is
+  no `latest` tag.
+- Android tester builds run on pushes to `main`; iOS tester builds and store
+  builds are started by hand from `main` (see [mobile-delivery.md](./mobile-delivery.md)).
+- A `vX.Y.Z` tag on a commit in `main` creates a GitHub release.
 
 Local checks and setup never require a commit or push.
 
@@ -92,8 +153,9 @@ Web CI retains check output and a GitHub job summary; logs are uploaded as
 `web-check-logs` for 14 days, including failures. Local logs under `ci-logs/`
 are ignored. `scripts/ci-check.mjs` preserves the child exit status and redacts
 known secret environment values; do not deliberately print credentials.
-Scheduled dependency version PRs are paused; review dependency/security alerts
-manually on `dev`. See [docs/REVIEW_LOG.md](docs/REVIEW_LOG.md) for scope and evidence.
+Scheduled dependency version PRs are paused; review dependency and security
+alerts by hand. [review-2026-10.md](./review-2026-10.md) records an earlier
+repository review.
 
 Run `node scripts/check-brand.mjs` after artwork changes to verify all generated
 exports against `web/public/new-logo.png` without modifying the working files.

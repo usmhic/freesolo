@@ -41,7 +41,9 @@ Set mobile build values in your shell or CI environment; the repository does not
 
 ## Authentication
 
-The app signs users in via `POST /api/auth/otp/verify` (or OAuth). Spring Boot returns a JWT that is saved with `expo-secure-store`. Every subsequent API request sends `Authorization: Bearer <token>`.
+The app signs users in with an emailed code (`POST /api/auth/otp/send`, then `POST /api/auth/otp/verify`), or with Google or Apple: it opens the API's authorize URL in a browser tab, and the API's callback sends the user back to the app's deep link (`freesolo://auth`, or `exp://…/--/auth` in Expo Go) with the token. The JWT is saved with `expo-secure-store`, and every later API request sends `Authorization: Bearer <token>`.
+
+Against a local API without an email key, the sign-in code is in the API log: `docker compose logs api | grep "sign-in code"`.
 
 ## Screens
 
