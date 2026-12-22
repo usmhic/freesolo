@@ -7,7 +7,7 @@ on:
       - "scripts/with-root-env.mjs"
       - ".github/workflows/mobile-ci.yml"
   push:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - "mobile/**"
       - "scripts/with-root-env.mjs"

@@ -25,7 +25,7 @@ and the JWT secret need values. `.env` is gitignored; never commit it. The web a
 
 ## Make a change
 
-1. Create a focused branch from `main` (`feat/...`, `fix/...`, `docs/...`, or `chore/...`) and open the pull request into `main`.
+1. Create a focused branch from `dev` (`feat/...`, `fix/...`, `docs/...`, or `chore/...`) and open the pull request into `dev`. `main` holds releases: `dev` reaches it through a release pull request.
 2. Keep API, web, and mobile concerns inside their existing top-level directories.
 3. Add migrations when the database schema changes; never edit a deployed schema manually.
 4. Add every new configuration variable to root `.env.example`, in the section it belongs to, with a comment explaining what it does. Give it a working localhost default when it is not a secret; leave it empty with a comment explaining how to generate it when it is. Keep your own `.env` in the same order so a diff between the two stays readable, and never commit it.

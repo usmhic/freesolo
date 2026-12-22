@@ -1,4 +1,7 @@
 # syntax=docker/dockerfile:1
+# FreeSolo web app. Build: docker build -t freesolo-web:local ./web
+#   (--build-arg APP_URL=… --build-arg API_URL=… for anything but the live demo)
+# Published as ghcr.io/usmhic/freesolo-web (see docs/deployment.md).
 
 # ── Base ──────────────────────────────────────────────────────────────────────
 FROM node:24-alpine AS base
@@ -36,7 +39,9 @@ ENV API_URL=${API_URL} \
 COPY --link --from=deps /app/node_modules ./node_modules
 COPY --link . .
 
+# The .next/cache mount keeps Next.js's build cache between local builds.
 RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    --mount=type=cache,target=/app/.next/cache \
     pnpm run postinstall && pnpm run build
 
 # ── Production runner ─────────────────────────────────────────────────────────
@@ -58,8 +63,7 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     API_URL=https://api.freesolo.osas.cloud
 
-RUN apk add --no-cache curl \
- && addgroup --system --gid 1001 nodejs \
+RUN addgroup --system --gid 1001 nodejs \
  && adduser  --system --uid 1001 --ingroup nodejs nextjs
 
 # Next.js standalone output
@@ -68,7 +72,7 @@ COPY --link --from=builder --chown=1001:1001 /app/.next/standalone ./
 COPY --link --from=builder --chown=1001:1001 /app/.next/static     ./.next/static
 
 HEALTHCHECK --interval=30s --timeout=10s --start-period=20s --retries=3 \
-  CMD curl -fsS http://localhost:3000/ -o /dev/null || exit 1
+  CMD wget -qO /dev/null http://127.0.0.1:3000/ || exit 1
 
 USER nextjs
 EXPOSE 3000
