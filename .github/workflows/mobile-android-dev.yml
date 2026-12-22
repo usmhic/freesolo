@@ -1,7 +1,7 @@
 ####################################################################
-# main branch → signed Android APK → Firebase App Distribution
+# dev branch → signed Android APK → Firebase App Distribution
 #
-# This is the only store pipeline that fires automatically on `main`. The
+# This is the only store pipeline that fires automatically on `dev`. The
 # iOS equivalent (mobile-ios-dev.yml) is fully configured but manual-only,
 # by design — see docs/mobile-delivery.md. Pull requests are checked by
 # mobile-ci.yml.
@@ -10,7 +10,7 @@ name: Dev - Mobile Android (App Distribution)
 
 on:
   push:
-    branches: [main]
+    branches: [dev]
     paths:
       - "mobile/**"
       - "scripts/with-root-env.mjs"
@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   checks:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/dev'
     name: Type-check
     runs-on: ubuntu-latest
     defaults:
@@ -60,7 +60,7 @@ jobs:
         run: pnpm exec tsc --noEmit
 
   distribute:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/dev'
     name: Build & distribute to testers
     runs-on: ubuntu-latest
     needs: checks
@@ -151,7 +151,7 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON_PATH: ${{ runner.temp }}/firebase-service-account.json
           FIREBASE_TESTER_GROUPS: ${{ vars.FIREBASE_TESTER_GROUPS }}
           FIREBASE_RELEASE_NOTES: >-
-            ${{ inputs.release_notes || format('main {0} — {1}', github.sha, github.event.head_commit.message) }}
+            ${{ inputs.release_notes || format('dev {0} — {1}', github.sha, github.event.head_commit.message) }}
 
       - name: Discard local version bump
         if: always() && steps.creds.outputs.ready == 'true'

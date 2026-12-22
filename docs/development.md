@@ -130,19 +130,21 @@ DATABASE_URL=postgresql://freesolo@localhost:5432/freesolo_test \
   AUTH_SECRET=$(openssl rand -hex 32) mvn -f api/pom.xml verify
 ```
 
-## GitHub workflows
+## Branches and GitHub workflows
 
-`main` is the only long-lived branch. Work happens on short branches
-(`feat/…`, `fix/…`, `docs/…`, `chore/…`) opened as pull requests into `main`.
+`dev` is where work lands and `main` holds releases. Work happens on short
+branches (`feat/…`, `fix/…`, `docs/…`, `chore/…`) opened as pull requests into
+`dev`; a release is a pull request from `dev` into `main`.
 
 - `api-ci.yml`, `web-ci.yml` and `mobile-ci.yml` run on every pull request that
-  touches their part of the repository, and on pushes to `main`.
-- Pushes to `main` publish `ghcr.io/usmhic/freesolo-api` and
-  `ghcr.io/usmhic/freesolo-web` as `main` and `sha-<commit>` (plus `dev`, kept
-  while the live deployment still pulls that tag), then notify Dokploy. There is
-  no `latest` tag.
-- Android tester builds run on pushes to `main`; iOS tester builds and store
-  builds are started by hand from `main` (see [mobile-delivery.md](./mobile-delivery.md)).
+  touches their part of the repository, and on pushes to `dev` and `main`.
+- `docker.yml` builds `ghcr.io/usmhic/freesolo-api` and
+  `ghcr.io/usmhic/freesolo-web`. On pull requests it starts each image and
+  smoke-tests it. Pushes to `dev` publish `dev` and `sha-<commit>` and redeploy
+  the live demo; pushes to `main` publish `main` and `sha-<commit>`; a `vX.Y.Z`
+  tag publishes `X.Y.Z`, `X.Y` and `latest`. See [deployment.md](./deployment.md).
+- Android tester builds run on pushes to `dev`; iOS tester builds and store
+  builds are started by hand (see [mobile-delivery.md](./mobile-delivery.md)).
 - A `vX.Y.Z` tag on a commit in `main` creates a GitHub release.
 
 Local checks and setup never require a commit or push.

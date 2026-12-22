@@ -37,5 +37,5 @@ Use versions in `mise.toml`.
 - Keep server-only values out of browser and Expo public variables.
 - Do not edit generated Expo native directories.
 - Update the root environment template, `docs/configuration.md` and the relevant README with configuration.
-- Branch from `main` and open pull requests into `main`; it is the only long-lived branch.
+- Branch from `dev` and open pull requests into `dev`. `main` is the release branch, updated from `dev` by pull request.
 - Preserve focused framework-native tests and formatting.
