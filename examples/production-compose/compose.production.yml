@@ -1,0 +1,49 @@
+# Production overlay for the root docker-compose.yml: HTTPS through Caddy and no
+# database or storage ports on the host. Run from the repository root:
+#
+#   docker compose -f docker-compose.yml -f examples/production-compose/compose.production.yml \
+#     --env-file .env.prod --env-file examples/production-compose/hosts.env up -d --build
+#
+# Needs Docker Compose 2.24 or newer (for !reset) and DNS records for the three
+# hosts below pointing at this machine. See README.md next to this file.
+
+services:
+  db:
+    ports: !reset []
+
+  minio:
+    ports: !reset []
+
+  api:
+    ports: !reset []
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      # Only the web app's origin may call the API from a browser.
+      CORS_ORIGINS: ${APP_URL:?Set APP_URL in .env.prod}
+      COOKIE_SECURE: "true"
+
+  web:
+    ports: !reset []
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    environment:
+      WEB_HOST: ${WEB_HOST:?Set WEB_HOST in hosts.env}
+      API_HOST: ${API_HOST:?Set API_HOST in hosts.env}
+      FILES_HOST: ${FILES_HOST:?Set FILES_HOST in hosts.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./examples/production-compose/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

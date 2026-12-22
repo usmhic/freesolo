@@ -1,0 +1,16 @@
+# Caddy gets and renews TLS certificates for each host automatically.
+
+{$WEB_HOST} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+{$API_HOST} {
+	encode zstd gzip
+	reverse_proxy api:8080
+}
+
+# Uploaded photos and documents, read straight from the public bucket.
+{$FILES_HOST} {
+	reverse_proxy minio:9000
+}
