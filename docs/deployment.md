@@ -120,7 +120,6 @@ browsers should load them from.
 | `mobile-ci.yml` | Type check and Android and iOS JavaScript bundles |
 | `docker.yml` | Builds both images; on pull requests it smoke-tests them (the API with the example client), and it publishes from `dev`, `main` and version tags and redeploys the live demo from `dev` |
 | `codeql.yml` | CodeQL code scanning for Java, TypeScript and the workflows, weekly and on every change |
-| `dependency-review.yml` | Flags new dependencies with known vulnerabilities in pull requests |
 | `docs.yml` | Checks that relative links in the Markdown docs point at files that exist |
 | `mobile-android-dev.yml` | Signed APK to testers through Firebase App Distribution, on pushes to `dev` |
 | `mobile-ios-dev.yml` | Signed Ad Hoc IPA to testers through Firebase App Distribution (manual) |

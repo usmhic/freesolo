@@ -24,9 +24,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `docs/images/screenshots`, with `scripts/take-screenshots.mjs` and
   `docs/images/README.md` to retake them. The README now follows the same
   section order as the other usmhic projects.
-- Open-source checks: CodeQL code scanning (`codeql.yml`), dependency review on
-  pull requests (`dependency-review.yml`), a relative-link check for the
-  Markdown docs (`docs.yml`), and release-note categories (`.github/release.yml`).
+- Open-source checks: CodeQL code scanning (`codeql.yml`), a relative-link
+  check for the Markdown docs (`docs.yml`), and release-note categories
+  (`.github/release.yml`).
 
 - Venue owners' dashboard in the app works: `GET /api/businesses/mine` lists
   your venues in any review status, and `GET /api/businesses/{id}/dashboard`

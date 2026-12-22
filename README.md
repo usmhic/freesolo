@@ -295,5 +295,5 @@ hosting from one server to many, with rough costs. Never commit `.env.prod`.
   [Code of Conduct](./CODE_OF_CONDUCT.md). Work branches go into `dev`, and releases go from
   `dev` to `main`.
 - **Security:** report vulnerabilities privately as [SECURITY.md](./SECURITY.md) describes.
-  CodeQL scans the Java, TypeScript and workflow code, and pull requests get a dependency review.
+  CodeQL scans the Java, TypeScript and workflow code on every change.
 - **License:** [MIT](./LICENSE) © [usmhic](https://github.com/usmhic)
