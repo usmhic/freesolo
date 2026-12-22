@@ -355,15 +355,18 @@ public class AdminService {
         emailCampaignRepository.delete(c);
     }
 
-    @Transactional
+    /**
+     * Sends a campaign once, even with several API instances running the
+     * scheduler: the "sending" claim is a single conditional UPDATE that commits
+     * before any email goes out, so only one instance can win it. Deliberately
+     * not one transaction, which would hide the claim until every email is sent.
+     */
     public void sendCampaign(String campaignId) {
         EmailCampaign campaign = emailCampaignRepository.findById(campaignId)
                 .orElseThrow(() -> ApiException.notFound("Campaign not found"));
-        if (List.of("sent", "sending").contains(campaign.getStatus()))
+        if (emailCampaignRepository.claimForSending(campaignId) == 0)
             throw ApiException.badRequest("Campaign was already sent");
-
         campaign.setStatus("sending");
-        emailCampaignRepository.save(campaign);
 
         List<User> recipients = getSegment(campaign.getSegment());
         for (User user : recipients) {
@@ -391,12 +394,12 @@ public class AdminService {
     }
 
     @Scheduled(fixedDelay = 60_000)
-    @Transactional
     public void processDueCampaigns() {
         List<EmailCampaign> due = emailCampaignRepository
                 .findByStatusAndScheduledAtBefore("scheduled", LocalDateTime.now());
         for (EmailCampaign c : due) {
             try { sendCampaign(c.getId()); }
+            catch (ApiException e) { log.debug("Campaign {} was claimed elsewhere: {}", c.getId(), e.getMessage()); }
             catch (Exception e) { log.error("Failed to send scheduled campaign {}: {}", c.getId(), e.getMessage()); }
         }
     }
