@@ -94,6 +94,6 @@ Sign-in codes go to the API log when `RESEND_API_KEY` is empty:
 - No breaking changes to routes, env var names or data without a migration path and a `CHANGELOG.md` entry under "Breaking".
 - Keep secrets out of Git, logs and test fixtures; template secrets in `.env.example` stay empty.
 - Don't add a dependency when the standard library or an existing one does the job.
-- Branch from `dev`, open pull requests into `dev`, use Conventional Commits (`feat(api): …`, `fix(web): …`, `docs: …`). `main` only receives release pull requests from `dev`.
+- Branch from `main`, open pull requests into `main`, use Conventional Commits (`feat(api): …`, `fix(web): …`, `docs: …`). `main` is the only long-lived branch; releases are `vX.Y.Z` tags on it.
 - Update `CHANGELOG.md` (Unreleased) for anything a user or operator would notice.
 - Done means: the checks for every part you touched pass, docs match the behaviour, and the pull request explains how you tested it.

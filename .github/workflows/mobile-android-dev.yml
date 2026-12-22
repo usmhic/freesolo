@@ -1,7 +1,7 @@
 ####################################################################
-# dev branch → signed Android APK → Firebase App Distribution
+# main branch → signed Android tester APK → Firebase App Distribution
 #
-# This is the only store pipeline that fires automatically on `dev`. The
+# This is the only store pipeline that fires automatically on `main`. The
 # iOS equivalent (mobile-ios-dev.yml) is fully configured but manual-only,
 # by design — see docs/mobile-delivery.md. Pull requests are checked by
 # mobile-ci.yml.
@@ -10,7 +10,7 @@ name: Dev - Mobile Android (App Distribution)
 
 on:
   push:
-    branches: [dev]
+    branches: [main]
     paths:
       - "mobile/**"
       - "scripts/with-root-env.mjs"
@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   checks:
-    if: github.ref == 'refs/heads/dev'
+    if: github.ref == 'refs/heads/main'
     name: Type-check
     runs-on: ubuntu-latest
     defaults:
@@ -60,7 +60,7 @@ jobs:
         run: pnpm exec tsc --noEmit
 
   distribute:
-    if: github.ref == 'refs/heads/dev'
+    if: github.ref == 'refs/heads/main'
     name: Build & distribute to testers
     runs-on: ubuntu-latest
     needs: checks

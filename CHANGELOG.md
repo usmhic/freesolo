@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- `main` is now the only long-lived branch and the default. Pull requests go
+  into `main`, CI and CodeQL run on pushes to `main`, Dependabot targets
+  `main`, Android tester builds run on pushes to `main`, and the live demo
+  redeploys from `main` (`DEPLOY_BRANCH` now defaults to `main`). Pushes to
+  `main` also move the `dev` image tag so the demo keeps updating until it is
+  pointed at the `main` tag.
+- README opens with the tagline "Solo-travel discovery and community" and says
+  plainly that the project is open source.
+
 ### Added
 
 - Optional observability: the API can publish Prometheus metrics (off by
