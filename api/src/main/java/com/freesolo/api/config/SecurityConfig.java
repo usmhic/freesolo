@@ -61,6 +61,9 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/unsubscribe").permitAll()
                 // Health check
                 .requestMatchers("/actuator/health").permitAll()
+                // Metrics answer only when MANAGEMENT_ENDPOINTS exposes them; keep the
+                // path private at the proxy (see docs/observability.md).
+                .requestMatchers(HttpMethod.GET, "/actuator/prometheus").permitAll()
                 // OpenAPI. /v3/api-docs.yaml is a sibling path, not a child of
                 // /v3/api-docs, so it needs its own matcher; /webjars/** serves
                 // the Swagger UI assets.

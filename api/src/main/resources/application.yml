@@ -104,10 +104,17 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info
+        # Add prometheus to scrape metrics (see docs/observability.md). Keep
+        # /actuator/prometheus off the public internet.
+        include: ${MANAGEMENT_ENDPOINTS:health,info}
   endpoint:
     health:
       show-details: when-authorized
+  metrics:
+    distribution:
+      # Latency histograms, so Grafana can show p50/p95/p99 per endpoint.
+      percentiles-histogram:
+        http.server.requests: true
 
 logging:
   level:
