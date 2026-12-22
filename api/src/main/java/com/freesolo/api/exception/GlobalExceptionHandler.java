@@ -10,6 +10,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -70,6 +71,17 @@ public class GlobalExceptionHandler {
                         .status(413)
                         .error("File Too Large")
                         .message("File exceeds maximum allowed size of 20MB")
+                        .build());
+    }
+
+    /** An unknown path is a 404, not a logged server error. */
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ErrorResponse> handle(NoResourceFoundException ex) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(ErrorResponse.builder()
+                        .status(404)
+                        .error("Not Found")
+                        .message("No such endpoint")
                         .build());
     }
 

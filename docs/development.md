@@ -80,6 +80,11 @@ are opaque because their platforms crop them or fill transparency with black. Th
 logo is preserved. Android foreground artwork stays inside its safe area, and
 launcher icons are opaque 1024×1024 images.
 
+New to the codebase? The [guided tour](./tutorial/README.md) walks through
+running, signing in, playing through the API, tracing a request and writing a
+mission. To see metrics while you work, add the `observability` profile
+([observability.md](./observability.md)).
+
 ## Signing in locally
 
 Sign-in is passwordless: the API emails a six-digit code. Without

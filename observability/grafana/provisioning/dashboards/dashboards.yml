@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: FreeSolo
+    folder: FreeSolo
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards
