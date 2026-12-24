@@ -3,8 +3,6 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve, join } from "node:path";
 
-// Shared by skadoosh, expenn and freesolo: keep the three copies identical.
-//
 // Transparency rules:
 // - Browser favicons (favicon.ico, icon-16/32/48, app/icon.png), the PWA "any"
 //   icons, UI marks, logos, splash and Android adaptive foregrounds are
@@ -23,9 +21,7 @@ const require = createRequire(join(web, "package.json"));
 const sharp = createRequire(require.resolve("next/package.json"))("sharp");
 const product = monorepo
   ? "skaddosh"
-  : JSON.parse(readFileSync(join(web, "package.json"))).name.startsWith("expenn")
-    ? "Expenn"
-    : "FreeSolo";
+  : "FreeSolo";
 const brand = monorepo ? "brand/" : "";
 // Every exported size comes from this master.
 const source = join(
@@ -35,61 +31,9 @@ const source = join(
   product === "FreeSolo" ? "new-logo.png" : "logo.png",
 );
 const background =
-  product === "Expenn"
-    ? "#FFFFFF"
-    : product === "skaddosh"
-      ? "#FAF7F2"
-      : "#092F46";
+  product === "skaddosh" ? "#FAF7F2" : "#092F46";
 
-// Turns a white background into real transparency. Pixels at least `threshold`
-// away from white stay fully opaque with their exact colour; anti-aliased edge
-// pixels get partial alpha with white "unmixed" out, so there is no light halo
-// on dark backgrounds. Idempotent on an already-transparent image.
-async function whiteToAlpha(input, threshold = 64) {
-  const { data, info } = await sharp(input)
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  for (let i = 0; i < data.length; i += 4) {
-    const distance = Math.max(255 - data[i], 255 - data[i + 1], 255 - data[i + 2]);
-    const k = Math.min(1, distance / threshold);
-    if (k === 0) {
-      data[i] = data[i + 1] = data[i + 2] = data[i + 3] = 0;
-      continue;
-    }
-    if (k < 1) {
-      for (let c = 0; c < 3; c++)
-        data[i + c] = Math.max(0, Math.round(255 - (255 - data[i + c]) / k));
-    }
-    data[i + 3] = Math.round(data[i + 3] * k);
-  }
-  return sharp(data, { raw: info }).png().toBuffer();
-}
-
-let logo = readFileSync(source);
-let mark;
-if (product === "Expenn") {
-  // The Expenn master is the symbol above the wordmark; make it transparent and
-  // crop the symbol for compact icons.
-  logo = await whiteToAlpha(logo);
-  const { width, height } = await sharp(logo).metadata();
-  mark = await sharp(
-    await sharp(logo)
-      .extract({
-        left: Math.round(width * 0.29),
-        top: Math.round(height * 0.2),
-        width: Math.round(width * 0.42),
-        height: Math.round(height * 0.42),
-      })
-      .png()
-      .toBuffer(),
-  )
-    .trim()
-    .png()
-    .toBuffer();
-} else {
-  mark = await sharp(logo).trim().png().toBuffer();
-}
+const mark = await sharp(readFileSync(source)).trim().png().toBuffer();
 
 async function square(size, padding = 0.12, opaque = false) {
   const artworkSize = Math.round(size * (1 - padding * 2));
@@ -141,10 +85,6 @@ mkdirSync(mobileDir, { recursive: true });
 mkdirSync(appDir, { recursive: true });
 
 // Logos and marks (transparent).
-if (product === "Expenn") {
-  writeFileSync(join(publicDir, "logo.png"), logo);
-  writeFileSync(join(mobileDir, "logo.png"), logo);
-}
 if (product === "FreeSolo") {
   // The full-colour master works on both themes. Preserve legacy paths used by clients.
   for (const dir of [publicDir, mobileDir]) {

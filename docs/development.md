@@ -6,11 +6,11 @@ environment variable is described in [configuration.md](./configuration.md).
 
 ## Environment
 
-skaddosh, Expenn and FreeSolo share one environment layout:
+The environment follows one layout:
 
 - `.env.example` is the tracked template. Copy it to `.env` for local development and to
   `.env.prod` for production values; neither copy is committed.
-- All three files keep the same keys on the same lines. Run `node scripts/check-env.mjs`
+- All environment files keep the same keys on the same lines. Run `node scripts/check-env.mjs`
   after editing any of them; it also checks that the required values are set.
 - Each value has one name, and the apps read those names directly, so the same file works
   natively, in Compose, and in a deployment. Template secrets stay empty.
@@ -18,30 +18,25 @@ skaddosh, Expenn and FreeSolo share one environment layout:
 
 | Group | Keys |
 | --- | --- |
-| App | `APP_URL`, `API_URL` (Expenn and FreeSolo; skaddosh serves its API from `APP_URL`), `EXPO_PUBLIC_API_URL` |
+| App | `APP_URL`, `API_URL`, `EXPO_PUBLIC_API_URL` |
 | Local ports | `WEB_PORT`, `API_PORT`, `EXPO_PORT`, `POSTGRES_PORT`, `MINIO_PORT`, `MINIO_CONSOLE_PORT` (empty in `.env.prod`) |
 | Database | `POSTGRES_PASSWORD`, `DATABASE_URL` as `postgresql://user:password@host:port/database` |
 | Auth | `AUTH_SECRET` (32+ random characters, e.g. `openssl rand -base64 32`), optional Google and Apple sign-in |
-| Storage | `MINIO_ENDPOINT`, `MINIO_PUBLIC_URL` (Expenn and FreeSolo), `MINIO_BUCKET`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY` |
+| Storage | `MINIO_ENDPOINT`, `MINIO_PUBLIC_URL`, `MINIO_BUCKET`, `MINIO_ACCESS_KEY`, `MINIO_SECRET_KEY` |
 | Email | `RESEND_API_KEY`, `EMAIL_FROM`: Resend is the only email provider |
-| AI | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`: OpenRouter is the only AI provider (skaddosh and FreeSolo) |
-| Maps | `ORS_API_KEY` (OpenRouteService, server-only); FreeSolo also has `NEXT_PUBLIC_MAP_TILE_*` for custom web map tiles |
+| AI | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`: OpenRouter is the only AI provider |
+| Maps | `ORS_API_KEY` (OpenRouteService, server-only) and `NEXT_PUBLIC_MAP_TILE_*` for custom web map tiles |
 
-Product-specific groups come last: Paddle, identity verification and on-chain Kudos in
-skaddosh, RabbitMQ in Expenn, and Expo push notifications in FreeSolo.
-FreeSolo's template ends with an Advanced group of commented-out settings that
+Expo push notifications come last. The template ends with an Advanced group of commented-out settings that
 already have working defaults (CORS, cookies, session length, service endpoints).
 
-The workspace uses distinct ports so all three products can run together:
+The default ports leave room for other projects on the same machine:
 
-| Product | Web | API | Expo | PostgreSQL | S3 | S3 console |
-| --- | --- | --- | --- | --- | --- | --- |
-| skaddosh | 3000 | 3000 | 8081 | 5432 | 9000 | 9001 |
-| Expenn | 3001 | 5000 | 8082 | 5433 | 9010 | 9011 |
-| FreeSolo | 3002 | 8080 | 8083 | 5434 | 9020 | 9021 |
+| Web | API | Expo | PostgreSQL | S3 | S3 console |
+| --- | --- | --- | --- | --- | --- |
+| 3002 | 8080 | 8083 | 5434 | 9020 | 9021 |
 
-Database and storage usernames match the product (`skaddosh`, `expenn`, or
-`freesolo`). Keep the password in `DATABASE_URL` equal to `POSTGRES_PASSWORD`, and
+The database and storage username is `freesolo`. Keep the password in `DATABASE_URL` equal to `POSTGRES_PASSWORD`, and
 update public URLs when you change a port. For a physical phone, set
 `EXPO_PUBLIC_API_URL` to your computer's LAN address; Android emulators can use
 `10.0.2.2` in place of `localhost`. Do not put server secrets in `NEXT_PUBLIC_*` or

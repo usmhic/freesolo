@@ -1,5 +1,4 @@
-// Runs a command with the repository-root .env loaded. Shared by skadoosh, expenn and
-// freesolo: keep the three copies identical.
+// Runs a command with the repository-root .env loaded.
 // Usage: node scripts/with-root-env.mjs [--web|--api|--mobile] <command> [args...]
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';

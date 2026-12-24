@@ -1,5 +1,4 @@
-// Checks that .env.example, .env and .env.prod share one layout. Shared by skadoosh,
-// expenn and freesolo: keep the three copies identical.
+// Checks that .env.example, .env and .env.prod share one layout.
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseEnv } from 'node:util';
