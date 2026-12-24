@@ -252,6 +252,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `mobile-ci.yml` type-check step no longer silently no-ops — `mobile/package.json`
   now has a real `types:check` script.
 
+### Security
+
+- Updated packages with known vulnerabilities in the web and mobile apps.
+
 ## [0.1.0] - 2026-07-18
 
 ### Added
