@@ -23,9 +23,9 @@ runs on your machine with one command. Contributions are welcome.
 [![Open source](https://img.shields.io/badge/open%20source-yes-brightgreen.svg)](./CONTRIBUTING.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
-[Live demo](https://freesolo.osas.cloud) ·
-[Live API](https://api.freesolo.osas.cloud) ·
-[Help center](https://freesolo.osas.cloud/docs) ·
+[Website](https://usmhic.github.io/freesolo/) ·
+[How it's built](https://usmhic.github.io/freesolo/tech/) ·
+[Guides](https://usmhic.github.io/freesolo/docs/) ·
 [Guided tour](./docs/tutorial/README.md)
 
 <sub>Java 21 · Spring Boot · Next.js · Expo · PostgreSQL · MinIO · one <code>docker compose up</code></sub>
@@ -219,6 +219,7 @@ freesolo/
 │   └── production-compose/   one-server overlay with Caddy and automatic HTTPS
 ├── observability/            optional Prometheus and Grafana config ("observability" profile)
 ├── docs/                     configuration, deployment, development, scaling, tutorial, images
+│   └── site/                 the project website, published to GitHub Pages
 ├── scripts/                  env checks, brand assets, mission and CI helpers
 ├── .github/                  workflows, issue and PR templates, Dependabot, release notes
 ├── docker-compose.yml        the full local stack

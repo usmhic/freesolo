@@ -81,3 +81,9 @@ Desktop.ini
 .tsupgrader/
 .github/modernize/
 /screenshots-out/
+
+# Project website (docs/site)
+docs/site/node_modules/
+docs/site/dist/
+# Copied from web/public by theme.mjs
+docs/site/shots/photos/

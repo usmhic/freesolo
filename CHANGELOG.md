@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A project website, <https://usmhic.github.io/freesolo/>: a pitch in French, English, Arabic and
+  Spanish that opens on a real mission, technical pages, and every guide. It lives in `docs/site`
+  and is published by `pages.yml`. The README links to it instead of the demo, which is offline.
 - Optional observability: the API can publish Prometheus metrics (off by
   default, `MANAGEMENT_ENDPOINTS`), and `docker compose --profile observability`
   starts Prometheus and Grafana with a ready-made "FreeSolo API" dashboard.

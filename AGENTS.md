@@ -22,6 +22,7 @@ join. Maintained by usmhic, MIT licensed.
 | `web/` | Next.js App Router app: public site, game, planner, admin and help center. Proxies `/api/**` to the API. |
 | `web/lib/` | Shared helpers (API clients, auth, i18n, formatting); unit tests in `web/lib/__tests__/`. |
 | `mobile/` | Expo app. Read [`mobile/AGENTS.md`](./mobile/AGENTS.md) before changing it. |
+| `docs/site/` | The project website on GitHub Pages: a pitch in four languages and technical pages in English ([guide](./docs/site/README.md)). Update its texts in `content/` when a feature they describe changes. |
 | `examples/` | Runnable examples: an API client and a production Compose overlay. |
 | `observability/` | Prometheus and Grafana files for the optional `observability` Compose profile. |
 | `docs/` | Configuration, deployment, development, scaling, observability, mobile delivery, tutorial. |

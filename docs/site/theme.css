@@ -1,0 +1,30 @@
+/* FreeSolo: the blue of the pin, the orange of its sun, and one typeface for Latin and Arabic. */
+:root {
+  --bg: #ffffff;
+  --soft: #e8f1f7;
+  --ink: #10222f;
+  --muted: #4d6170;
+  --line: #cfdde7;
+  --brand: #10263a;
+  --deep: #0a1826;
+  --accent: #ff7a30;
+  --on-accent: #1d0d02;
+  --on-brand-soft: #c9dbe8;
+  --link: #14608f;
+  --focus: #2a8fd0;
+  --font: 'Alexandria Variable', system-ui, sans-serif;
+  --display: 'Alexandria Variable', system-ui, sans-serif;
+  --heavy: 650;
+  --tight: -0.04em;
+  --card: 24px;
+  --round: 99px;
+  --bullet: circle(50%);
+  --road: #2f8fc4;
+}
+body {
+  font-weight: 350;
+}
+strong,
+b {
+  font-weight: 600;
+}
