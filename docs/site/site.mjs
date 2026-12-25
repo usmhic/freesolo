@@ -1,7 +1,7 @@
 // What this site shows that isn't words or colours: the project, its guides and its code.
 export default {
   repo: 'usmhic/freesolo',
-  license: 'MIT',
+  license: 'AGPL-3.0-or-later',
   defaultLang: 'en',
   themeColor: '#10263a',
   logo: {

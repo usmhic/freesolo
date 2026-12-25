@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- FreeSolo is now licensed under the AGPL-3.0-or-later instead of MIT, with a paid commercial licence for
+  those who need to keep their changes private. Copies already obtained under MIT stay under MIT. See
+  [LICENSING.md](LICENSING.md). Contributors accept a short [agreement](CLA.md).
+- The website's maps use Leaflet directly instead of `react-leaflet`, whose licence restricts who may
+  use it.
 - `main` is now the only long-lived branch and the default. Pull requests go
   into `main`, CI and CodeQL run on pushes to `main`, Dependabot targets
   `main`, Android tester builds run on pushes to `main`, and the live demo

@@ -24,7 +24,7 @@ LABEL org.opencontainers.image.title="freesolo-api" \
       org.opencontainers.image.source="https://github.com/usmhic/freesolo" \
       org.opencontainers.image.description="FreeSolo Spring Boot API" \
       org.opencontainers.image.authors="usmhic" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="AGPL-3.0-or-later"
 
 RUN addgroup -S app && adduser -S app -G app
 

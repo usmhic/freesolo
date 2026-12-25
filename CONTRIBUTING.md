@@ -84,4 +84,8 @@ Use the pull-request template and include:
 
 Keep pull requests small enough to review. CI must pass, and reviews should resolve before merge. Never include credentials, personal data, generated build output, or local `.env` files.
 
+Before your first pull request is merged, you accept the short [contributor agreement](./CLA.md) by
+ticking its box. You keep your copyright; the agreement lets the project be offered under the
+[AGPL and a commercial licence](./LICENSING.md).
+
 For help, open an issue or GitHub Discussion.

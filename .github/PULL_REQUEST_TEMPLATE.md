@@ -27,3 +27,4 @@ Closes #
 - [ ] I updated relevant documentation (README, CONTRIBUTING, `ARCHITECTURE.md`) if behavior or setup changed
 - [ ] I updated the root `.env.example` if I changed required Compose configuration
 - [ ] I added a `CHANGELOG.md` entry under `[Unreleased]` if this is user-facing
+- [ ] I accept the [contributor agreement](../CLA.md)

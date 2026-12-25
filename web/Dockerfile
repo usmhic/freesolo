@@ -52,7 +52,7 @@ LABEL org.opencontainers.image.title="freesolo-web" \
       org.opencontainers.image.source="https://github.com/usmhic/freesolo" \
       org.opencontainers.image.description="FreeSolo web app (Next.js)" \
       org.opencontainers.image.authors="usmhic" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="AGPL-3.0-or-later"
 
 # API_URL here only serves server-side calls (lib/public-api.ts); set
 # API_INTERNAL_URL with -e to reach the API over an internal address, e.g.

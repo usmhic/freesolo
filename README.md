@@ -11,15 +11,15 @@ the city into a walk of short history missions: look closely at a real place, an
 and unlock the sourced story of what happened there. Earn stardust, climb from Nebula to Black Hole,
 and when you want company, join a small group trip with other solo travelers.
 
-The whole stack (API, web app, mobile app, game content and deployment files) is MIT-licensed and
-runs on your machine with one command. Contributions are welcome.
+The whole stack (API, web app, mobile app, game content and deployment files) is open source under the
+[AGPL](./LICENSE) and runs on your machine with one command. Contributions are welcome.
 
 [![API CI](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/api-ci.yml)
 [![Web CI](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/web-ci.yml)
 [![Mobile CI](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/mobile-ci.yml)
 [![Docker images](https://github.com/usmhic/freesolo/actions/workflows/docker.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/docker.yml)
 [![CodeQL](https://github.com/usmhic/freesolo/actions/workflows/codeql.yml/badge.svg)](https://github.com/usmhic/freesolo/actions/workflows/codeql.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](./LICENSE)
 [![Open source](https://img.shields.io/badge/open%20source-yes-brightgreen.svg)](./CONTRIBUTING.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
@@ -302,4 +302,6 @@ hosting from one server to many, with rough costs. Never commit `.env.prod`.
   branch, and releases are `vX.Y.Z` tags on it.
 - **Security:** report vulnerabilities privately as [SECURITY.md](./SECURITY.md) describes.
   CodeQL scans the Java, TypeScript and workflow code on every change.
-- **License:** [MIT](./LICENSE) © [usmhic](https://github.com/usmhic)
+- **License:** free software under the [GNU Affero General Public License v3.0 or later](./LICENSE),
+  for businesses too. To keep your changes private or build FreeSolo into a closed product, you need a
+  [commercial licence](./LICENSING.md).

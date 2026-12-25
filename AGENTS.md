@@ -9,7 +9,7 @@ Humans should also read [CONTRIBUTING.md](./CONTRIBUTING.md).
 FreeSolo is an open-source history game for the city you're in, with small
 group trips for solo travelers. Players solve levels tied to real places, earn
 stardust and climb star ranks; hosts run trips and experiences that members
-join. Maintained by usmhic, MIT licensed.
+join. Maintained by usmhic, AGPL-3.0-or-later with a commercial option (`LICENSING.md`).
 
 ## Map
 
@@ -91,6 +91,8 @@ Sign-in codes go to the API log when `RESEND_API_KEY` is empty:
 
 ## Guardrails
 
+- Never add a dependency whose licence conflicts with the AGPL or with selling a commercial licence. MIT, BSD,
+  ISC, Apache-2.0, MPL-2.0 and LGPL are fine; GPL, AGPL and non-commercial ones are not.
 - The API owns data and authentication; web and mobile go through it over HTTP.
 - No breaking changes to routes, env var names or data without a migration path and a `CHANGELOG.md` entry under "Breaking".
 - Keep secrets out of Git, logs and test fixtures; template secrets in `.env.example` stay empty.
