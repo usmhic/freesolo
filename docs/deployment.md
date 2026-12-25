@@ -119,6 +119,7 @@ browsers should load them from.
 | `api-ci.yml` | Maven tests against PostgreSQL and Compose validation |
 | `web-ci.yml` | Type check, lint, unit and example tests, production build |
 | `mobile-ci.yml` | Type check and Android and iOS JavaScript bundles |
+| `mobile-native.yml` | Unsigned native builds for Android and iOS, no credentials needed |
 | `docker.yml` | Builds both images; on pull requests it smoke-tests them (the API with the example client), and it publishes from `main` and version tags and redeploys the live demo from `main` |
 | `codeql.yml` | CodeQL code scanning for Java, TypeScript and the workflows, weekly and on every change |
 | `docs.yml` | Checks that relative links in the Markdown docs point at files that exist |
