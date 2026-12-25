@@ -1,6 +1,7 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
-import { Colors, Fonts, Spacing } from "../theme";
+import { View } from "react-native";
+import { useUi } from "../theme";
+import { Message } from "./ui";
 
 /**
  * Expo Go-safe wrapper around react-native-maps.
@@ -23,43 +24,20 @@ const NativeMapView = Maps?.default ?? null;
 
 export const MapsAvailable: boolean = !!NativeMapView;
 
-function MapPlaceholder({ style }: { style?: any }) {
-  return (
-    <View style={[styles.placeholder, style]}>
-      <Text style={styles.emoji}>🗺️</Text>
-      <Text style={styles.title}>Map unavailable here</Text>
-      <Text style={styles.body}>Maps need a development build — they don't run inside Expo Go.</Text>
-    </View>
-  );
-}
-
-export const MapView = React.forwardRef<any, any>(function MapView(props, ref) {
-  if (!NativeMapView) return <MapPlaceholder style={props.style} />;
-  return <NativeMapView ref={ref} {...props} />;
+export const MapView = React.forwardRef<any, any>(function MapView({ style, ...props }, ref) {
+  const { colors, isDark } = useUi();
+  if (!NativeMapView)
+    return (
+      <View style={[{ backgroundColor: colors.raised }, style]}>
+        <Message icon="map" title="Map unavailable here" body="Maps need a development build; Expo Go doesn't include them." />
+      </View>
+    );
+  return <NativeMapView ref={ref} userInterfaceStyle={isDark ? "dark" : "light"} style={style} {...props} />;
 });
 
 const Noop = () => null;
 
-export const Marker  = Maps?.Marker  ?? Noop;
-export const Callout = Maps?.Callout ?? Noop;
+export const Marker = Maps?.Marker ?? Noop;
 export const Polyline = Maps?.Polyline ?? Noop;
 
 export default MapView;
-
-const styles = StyleSheet.create({
-  placeholder: {
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: Colors.sand,
-    padding: Spacing.lg,
-  },
-  emoji: { fontSize: 40, marginBottom: Spacing.sm },
-  title: { fontFamily: Fonts.bodySemiBold, fontSize: 16, color: Colors.ink },
-  body:  {
-    fontFamily: Fonts.body,
-    fontSize: 13,
-    color: Colors.muted,
-    textAlign: "center",
-    marginTop: Spacing.xs,
-  },
-});

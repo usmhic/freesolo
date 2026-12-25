@@ -25,6 +25,7 @@ rebuild.
 | `APP_URL` | `http://localhost:3002` | Yes | API, web (build-time) | Public URL of the web app. Used in email links and OAuth redirects, and exposed to the browser as `NEXT_PUBLIC_APP_URL`. |
 | `API_URL` | `http://localhost:8080` | Yes | web (build-time) | Public URL of the API. The web app's `/api/**` proxy forwards to it unless `API_INTERNAL_URL` is set. |
 | `EXPO_PUBLIC_API_URL` | `http://localhost:8080` | No | mobile (build-time) | API the Expo app calls. Without it, the app uses the live API. Use a LAN address for a physical phone, `http://10.0.2.2:8080` in an Android emulator. |
+| `EXPO_PUBLIC_SITE_URL` | `https://freesolo.osas.cloud` | No | mobile (build-time) | Website that trips shared from the app open on. |
 
 ## Local ports
 

@@ -1,55 +1,63 @@
-import React from "react";
-import { View, ActivityIndicator, StyleSheet } from "react-native";
-import { NavigationContainer } from "@react-navigation/native";
 import { useFonts } from "expo-font";
-import {
-  PlusJakartaSans_700Bold,
-  PlusJakartaSans_800ExtraBold,
-} from "@expo-google-fonts/plus-jakarta-sans";
-import {
-  DMSans_300Light,
-  DMSans_400Regular,
-  DMSans_500Medium,
-  DMSans_600SemiBold,
-} from "@expo-google-fonts/dm-sans";
-import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold } from "@expo-google-fonts/plus-jakarta-sans";
+import { DarkTheme, DefaultTheme, NavigationContainer } from "@react-navigation/native";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import React, { useEffect, useMemo } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { AuthProvider } from "./src/context/AuthContext";
+import { AlertsProvider } from "./src/context/AlertsContext";
+import { AuthProvider, useAuth } from "./src/context/AuthContext";
 import AppNavigator from "./src/navigation/AppNavigator";
-import { Colors } from "./src/theme";
+import { useTabIcons } from "./src/navigation/tab-icons";
+import { useUi } from "./src/theme";
 
-export default function App() {
-  const [fontsLoaded] = useFonts({
-    PlusJakartaSans_700Bold,
-    PlusJakartaSans_800ExtraBold,
-    DMSans_300Light,
-    DMSans_400Regular,
-    DMSans_500Medium,
-    DMSans_600SemiBold,
-  });
+// The system splash stays up until the first screen can be drawn, and not a moment longer.
+void SplashScreen.preventAutoHideAsync();
 
-  if (!fontsLoaded) {
-    return (
-      <View style={styles.loading}>
-        <ActivityIndicator color={Colors.sunset} size="large" />
-      </View>
-    );
-  }
+function Root() {
+  const { loading } = useAuth();
+  const { colors, isDark } = useUi();
+  const [fontsLoaded, fontsFailed] = useFonts({ PlusJakartaSans_700Bold, PlusJakartaSans_800ExtraBold });
+  const icons = useTabIcons();
+  const ready = !loading && (fontsLoaded || !!fontsFailed) && icons !== null;
 
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+
+  const theme = useMemo(() => {
+    const base = isDark ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        primary: colors.accent,
+        background: colors.bg,
+        card: colors.surface,
+        text: colors.ink,
+        border: colors.line,
+        notification: colors.danger,
+      },
+    };
+  }, [colors, isDark]);
+
+  if (!ready) return null;
   return (
-    <GestureHandlerRootView style={styles.root}>
-      <SafeAreaProvider>
-        <AuthProvider>
-          <NavigationContainer>
-            <AppNavigator />
-          </NavigationContainer>
-        </AuthProvider>
-      </SafeAreaProvider>
-    </GestureHandlerRootView>
+    <NavigationContainer theme={theme}>
+      <AppNavigator tabIcons={icons} />
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  root:    { flex: 1 },
-  loading: { flex: 1, backgroundColor: Colors.navyDeep, alignItems: "center", justifyContent: "center" },
-});
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="auto" />
+      <AuthProvider>
+        <AlertsProvider>
+          <Root />
+        </AlertsProvider>
+      </AuthProvider>
+    </SafeAreaProvider>
+  );
+}

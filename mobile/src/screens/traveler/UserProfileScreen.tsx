@@ -1,167 +1,58 @@
-import React, { useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  Image,
-  ActivityIndicator,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Colors, Fonts, Spacing, Radius, Shadow } from "../../theme";
-import { Card, BackButton } from "../../components/UI";
-import { apiFetch } from "../../lib/api";
+import React, { useCallback } from "react";
+import { View } from "react-native";
+import { Avatar, LoadFailed, Loading, Message, Page, Pill, Section, Stars, Stat, T } from "../../components/ui";
+import { apiFetch, fetchData } from "../../lib/api";
+import type { Review, User } from "../../lib/types";
+import { useLoad } from "../../lib/use-load";
+import type { ScreenProps } from "../../navigation/types";
 
-export default function UserProfileScreen({ navigation, route }: any) {
+export default function UserProfileScreen({ route }: ScreenProps<"UserProfile">) {
   const { userId } = route.params;
-  const [profile, setProfile] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      const { data } = await apiFetch<any>(`/api/users/${userId}`);
-      setProfile(data);
-      setLoading(false);
-    })();
+  const load = useCallback(async () => {
+    const [user, reviews] = await Promise.all([
+      fetchData<User>(`/api/users/${userId}`),
+      apiFetch<Review[]>("/api/reviews", { params: { hostId: userId } }),
+    ]);
+    return { user, reviews: reviews.data ?? [] };
   }, [userId]);
+  const { data, error, reload } = useLoad(load);
 
-  if (loading) {
-    return (
-      <SafeAreaView style={styles.safe}>
-        <View style={styles.center}><ActivityIndicator color={Colors.clay} size="large" /></View>
-      </SafeAreaView>
-    );
-  }
-
-  if (!profile) {
-    return (
-      <SafeAreaView style={styles.safe}>
-        <View style={styles.header}><BackButton onPress={() => navigation.goBack()} /></View>
-        <View style={styles.center}>
-          <Text style={{ fontSize: 36, marginBottom: 8 }}>🧳</Text>
-          <Text style={styles.emptyText}>Profile not found</Text>
-        </View>
-      </SafeAreaView>
-    );
-  }
-
-  const initial = (profile.name ?? "?")[0]?.toUpperCase() ?? "?";
-  const memberSince = profile.createdAt ? new Date(profile.createdAt).getFullYear() : null;
+  if (!data) return error ? <LoadFailed error={error} onRetry={reload} /> : <Loading />;
+  const { user, reviews } = data;
+  const since = new Date(user.createdAt).getFullYear();
+  const rating = reviews.length ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length : null;
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 60 }}>
-        <View style={styles.header}>
-          <BackButton onPress={() => navigation.goBack()} />
+    <Page>
+      <View style={{ alignItems: "center", gap: 10, paddingVertical: 8 }}>
+        <Avatar name={user.name} image={user.image} size={104} />
+        <T kind="title" center>{user.name ?? "Traveler"}</T>
+        {user.status === "approved" ? <Pill icon="verified" tone="success">Verified member</Pill> : null}
+        {user.bio ? <T tone="muted" center>{user.bio}</T> : null}
+      </View>
+      <Section>
+        <View style={{ flexDirection: "row" }}>
+          <Stat value={user.countriesVisited} label={user.countriesVisited === 1 ? "Country" : "Countries"} />
+          {rating !== null ? <Stat value={rating.toFixed(1)} label="As a host" /> : null}
+          {Number.isFinite(since) ? <Stat value={since} label="Member since" /> : null}
         </View>
-
-        <View style={styles.profileHeader}>
-          {profile.image ? (
-            <Image source={{ uri: profile.image }} style={styles.avatar} />
-          ) : (
-            <View style={styles.avatarFallback}>
-              <Text style={styles.avatarInitial}>{initial}</Text>
-            </View>
-          )}
-          <Text style={styles.name}>{profile.name ?? "Traveler"}</Text>
-          {profile.role === "business" && (
-            <View style={styles.hostPill}><Text style={styles.hostPillText}>Local host</Text></View>
-          )}
-          {profile.bio ? <Text style={styles.bio}>{profile.bio}</Text> : null}
-
-          <View style={styles.statsRow}>
-            <View style={styles.statBox}>
-              <Text style={styles.statVal}>{profile.countriesVisited ?? 0}</Text>
-              <Text style={styles.statLabel}>Countries</Text>
-            </View>
-            <View style={styles.statBox}>
-              <Text style={styles.statVal}>{profile.portfolio.length}</Text>
-              <Text style={styles.statLabel}>Experiences</Text>
-            </View>
-            {memberSince ? (
-              <View style={styles.statBox}>
-                <Text style={styles.statVal}>{memberSince}</Text>
-                <Text style={styles.statLabel}>Member since</Text>
+      </Section>
+      {reviews.length > 0 ? (
+        <Section title="What travelers say">
+          {reviews.map((r) => (
+            <View key={r.id} style={{ gap: 6 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+                <Avatar name={r.author?.name} image={r.author?.image} size={32} />
+                <T kind="strong" style={{ flex: 1 }}>{r.author?.name ?? "Traveler"}</T>
+                <Stars rating={r.rating} />
               </View>
-            ) : null}
-          </View>
-        </View>
-
-        <View style={styles.body}>
-          <Text style={styles.sectionTitle}>Portfolio</Text>
-          {profile.portfolio.length === 0 ? (
-            <View style={styles.emptyPortfolio}>
-              <Text style={{ fontSize: 36, marginBottom: 8 }}>🧳</Text>
-              <Text style={styles.emptyText}>No completed experiences yet</Text>
+              <T tone="muted">{r.body}</T>
             </View>
-          ) : profile.portfolio.map((p: any) => (
-            <Card key={p.bookingId} style={styles.portfolioCard}>
-              <View style={styles.pillRow}>
-                <View style={styles.pill}>
-                  <Text style={styles.pillText}>📍 {p.experience.city}</Text>
-                </View>
-                <View style={styles.pill}>
-                  <Text style={styles.pillText}>{p.experience.emoji} {p.experience.category}</Text>
-                </View>
-              </View>
-              <Text style={styles.expTitle}>{p.experience.title}</Text>
-              <Text style={styles.expDate}>
-                {p.experience.date}{p.experience.country ? ` · ${p.experience.country}` : ""}
-              </Text>
-
-              {p.review ? (
-                <View style={styles.reviewBlock}>
-                  <Text style={styles.reviewStars}>
-                    {"★".repeat(p.review.rating)}{"☆".repeat(5 - p.review.rating)}
-                  </Text>
-                  <Text style={styles.reviewBody}>{p.review.body}</Text>
-                </View>
-              ) : null}
-
-              {p.photos.length > 0 ? (
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.photoRow}>
-                  {p.photos.map((photo: any) => (
-                    <Image key={photo.id} source={{ uri: photo.url }} style={styles.photoThumb} />
-                  ))}
-                </ScrollView>
-              ) : null}
-            </Card>
           ))}
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+        </Section>
+      ) : (
+        <Message icon="trip" title="No reviews yet" body="They appear once travelers rate a trip this person hosted." />
+      )}
+    </Page>
   );
 }
-
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.paper },
-  center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  header: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.sm },
-  profileHeader: { alignItems: "center", paddingHorizontal: Spacing.lg, paddingTop: Spacing.sm, paddingBottom: Spacing.lg },
-  avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: 3, borderColor: Colors.clay, marginBottom: 12 },
-  avatarFallback: { width: 88, height: 88, borderRadius: 44, backgroundColor: Colors.clay, alignItems: "center", justifyContent: "center", marginBottom: 12 },
-  avatarInitial: { fontFamily: Fonts.display, fontSize: 36, color: Colors.white },
-  name: { fontFamily: Fonts.display, fontSize: 24, color: Colors.ink, letterSpacing: -0.3, textAlign: "center" },
-  hostPill: { marginTop: 8, backgroundColor: Colors.sand, borderRadius: Radius.full, paddingHorizontal: 12, paddingVertical: 4 },
-  hostPillText: { fontFamily: Fonts.bodyMedium, fontSize: 11, color: Colors.clay },
-  bio: { fontFamily: Fonts.body, fontSize: 14, color: Colors.muted, textAlign: "center", marginTop: 10, lineHeight: 21, paddingHorizontal: Spacing.md },
-  statsRow: { flexDirection: "row", gap: 10, marginTop: Spacing.lg, width: "100%" },
-  statBox: { flex: 1, backgroundColor: Colors.white, borderRadius: Radius.md, padding: 14, alignItems: "center", ...Shadow.sm },
-  statVal: { fontFamily: Fonts.display, fontSize: 20, color: Colors.ink },
-  statLabel: { fontFamily: Fonts.body, fontSize: 11, color: Colors.muted, marginTop: 2 },
-  body: { paddingHorizontal: Spacing.lg },
-  sectionTitle: { fontFamily: Fonts.bodySemiBold, fontSize: 11, letterSpacing: 0.8, textTransform: "uppercase", color: Colors.muted, marginBottom: 12 },
-  emptyPortfolio: { alignItems: "center", paddingVertical: 40 },
-  emptyText: { fontFamily: Fonts.body, fontSize: 15, color: Colors.muted },
-  portfolioCard: { padding: 16, marginBottom: 12 },
-  pillRow: { flexDirection: "row", gap: 8, marginBottom: 10 },
-  pill: { backgroundColor: Colors.sand, borderRadius: Radius.full, paddingHorizontal: 12, paddingVertical: 5 },
-  pillText: { fontFamily: Fonts.bodyMedium, fontSize: 12, color: Colors.ink },
-  expTitle: { fontFamily: Fonts.bodySemiBold, fontSize: 16, color: Colors.ink },
-  expDate: { fontFamily: Fonts.body, fontSize: 12, color: Colors.muted, marginTop: 3, marginBottom: 10 },
-  reviewBlock: { borderTopWidth: 1, borderTopColor: Colors.sand, paddingTop: 10, marginTop: 4 },
-  reviewStars: { color: Colors.warning, fontSize: 13, marginBottom: 4 },
-  reviewBody: { fontFamily: Fonts.body, fontSize: 13, color: Colors.muted, lineHeight: 20 },
-  photoRow: { marginTop: 12 },
-  photoThumb: { width: 100, height: 100, borderRadius: Radius.md, marginRight: 8, backgroundColor: Colors.sand },
-});

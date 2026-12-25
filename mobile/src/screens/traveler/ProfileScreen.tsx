@@ -1,300 +1,147 @@
-import React, { useState, useCallback } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  RefreshControl,
-  ActivityIndicator,
-  Image,
-  Alert,
-  Switch,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import * as ImagePicker from "expo-image-picker";
-import { LinearGradient } from "expo-linear-gradient";
-import { Colors, Fonts, Spacing, Radius, Shadow } from "../../theme";
-import { Card, Logo } from "../../components/UI";
-import { apiFetch, uploadImage } from "../../lib/api";
+import { useNavigation } from "@react-navigation/native";
+import React, { useCallback, useState } from "react";
+import { ActivityIndicator, Alert, StyleSheet, Switch, View } from "react-native";
+import { Icon } from "../../components/Icon";
+import { ListingRow } from "../../components/ListingCard";
+import { Avatar, Button, LoadFailed, Loading, Message, Page, Pill, Refresh, Row, Section, Segments, Stat, T, Touch } from "../../components/ui";
 import { useAuth } from "../../context/AuthContext";
-import { BOOKING_STATUS, UPCOMING_STATUSES, whenLabel } from "../../lib/listing";
+import { apiFetch, fetchData, uploadPhoto } from "../../lib/api";
+import { haptics } from "../../lib/haptics";
+import { BOOKING_STATUS, isOpen } from "../../lib/listing";
+import { pickPhoto } from "../../lib/photos";
+import type { Booking } from "../../lib/types";
+import { useLoad, useReloadOnReturn } from "../../lib/use-load";
+import { Brand, useUi } from "../../theme";
 
-export default function ProfileScreen({ navigation }: any) {
+type Tab = "next" | "past";
+
+export default function ProfileScreen() {
+  const navigation = useNavigation();
   const { user, logout, refreshUser } = useAuth();
-  const [refreshing, setRefreshing] = useState(false);
-  const [tab, setTab] = useState<"upcoming" | "past">("upcoming");
-  const [bookings, setBookings] = useState<any[]>([]);
-  const [loadedBookings, setLoadedBookings] = useState(false);
+  const { colors } = useUi();
+  const [tab, setTab] = useState<Tab>("next");
+  const [uploading, setUploading] = useState(false);
+  const [emails, setEmails] = useState<boolean | null>(null);
 
-  const onRefresh = useCallback(async () => {
-    setRefreshing(true);
-    await refreshUser();
-    const { data } = await apiFetch<any[]>("/api/bookings");
-    if (data) setBookings(Array.isArray(data) ? data : []);
-    setRefreshing(false);
-    setLoadedBookings(true);
-  }, []);
-
-  React.useEffect(() => { onRefresh(); }, []);
-
-  const [marketingOptIn, setMarketingOptIn] = useState(user?.marketingOptIn ?? true);
-
-  React.useEffect(() => {
-    if (user?.marketingOptIn !== undefined) setMarketingOptIn(user.marketingOptIn);
-  }, [user?.marketingOptIn]);
-
-  const toggleMarketingOptIn = async (value: boolean) => {
-    setMarketingOptIn(value);
-    await apiFetch("/api/users/me", { method: "PATCH", body: JSON.stringify({ marketingOptIn: value }) });
-    await refreshUser();
-  };
-
-  const uploadAvatar = async () => {
-    const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (status !== "granted") return;
-    const result = await ImagePicker.launchImageLibraryAsync({ allowsEditing: true, aspect: [1, 1], quality: 0.8 });
-    if (result.canceled) return;
-    const url = await uploadImage(result.assets[0].uri, "avatar");
-    if (url) {
-      await apiFetch("/api/users/me", { method: "PATCH", body: JSON.stringify({ image: url }) });
-      await refreshUser();
-    }
-  };
-
-  const handleLogout = () => {
-    Alert.alert("Sign out", "Are you sure you want to sign out?", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Sign out", style: "destructive", onPress: async () => { await logout(); navigation.replace("Who"); } },
-    ]);
-  };
-
-  const upcoming = bookings.filter(b => UPCOMING_STATUSES.includes(b.status));
-  const past     = bookings.filter(b => !UPCOMING_STATUSES.includes(b.status));
-  const displayed = tab === "upcoming" ? upcoming : past;
+  const load = useCallback(() => fetchData<Booking[]>("/api/bookings?limit=50"), []);
+  const { data, error, refreshing, refresh, reload } = useLoad(load);
+  useReloadOnReturn(reload);
 
   if (!user) return null;
+  if (!data) return error ? <LoadFailed error={error} onRetry={reload} /> : <Loading />;
 
-  if (!loadedBookings) {
-    return (
-      <SafeAreaView style={styles.safe}>
-        <View style={styles.loadingCenter}>
-          <ActivityIndicator color={Colors.clay} size="large" />
-        </View>
-      </SafeAreaView>
-    );
-  }
+  const next = data.filter((b) => isOpen(b.status));
+  const past = data.filter((b) => !isOpen(b.status));
+  const shown = tab === "next" ? next : past;
+
+  const changePhoto = async () => {
+    const uri = await pickPhoto([1, 1]);
+    if (!uri) return;
+    setUploading(true);
+    const image = await uploadPhoto(uri, "avatar");
+    const { error: failed } = image
+      ? await apiFetch("/api/users/me", { method: "PATCH", body: JSON.stringify({ image }) })
+      : { error: "The photo didn't upload. Try again in a moment." };
+    if (failed) Alert.alert("Couldn't change your photo", failed);
+    else await refreshUser();
+    setUploading(false);
+  };
+
+  const changeEmails = async (marketingOptIn: boolean) => {
+    haptics.select();
+    setEmails(marketingOptIn);
+    const { error: failed } = await apiFetch("/api/users/me", { method: "PATCH", body: JSON.stringify({ marketingOptIn }) });
+    if (failed) Alert.alert("Couldn't save that", failed);
+    await refreshUser();
+    setEmails(null);
+  };
+
+  const confirmSignOut = () =>
+    Alert.alert("Sign out?", user.email, [
+      { text: "Cancel", style: "cancel" },
+      { text: "Sign out", style: "destructive", onPress: () => void logout() },
+    ]);
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 100 }}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.clay} />}
-      >
-        {/* Header gradient */}
-        <LinearGradient colors={[Colors.ink, "#1e1a14"]} style={styles.headerGrad}>
-          <View style={styles.headerTop}>
-            <Logo size={22} light />
-            <TouchableOpacity onPress={handleLogout} style={styles.logoutBtn}>
-              <Text style={styles.logoutText}>Sign out</Text>
-            </TouchableOpacity>
-          </View>
-
-          {/* Avatar */}
-          <TouchableOpacity onPress={uploadAvatar} style={styles.avatarWrapper} activeOpacity={0.85}>
-            {user.image ? (
-              <Image source={{ uri: user.image }} style={styles.avatar} />
-            ) : (
-              <View style={styles.avatarFallback}>
-                <Text style={styles.avatarInitial}>{(user.name ?? user.email)[0].toUpperCase()}</Text>
-              </View>
-            )}
-            <View style={styles.avatarEdit}><Text style={{ fontSize: 12 }}>📷</Text></View>
-          </TouchableOpacity>
-
-          <Text style={styles.userName}>{user.name ?? "Traveler"}</Text>
-          <Text style={styles.userEmail}>{user.email}</Text>
-
-          <View style={styles.statusRow}>
-            <View style={[styles.statusPill, user.status === "approved" ? styles.statusApproved : styles.statusPending]}>
-              <Text style={styles.statusText}>{user.status === "approved" ? "✓ Verified member" : "⏳ Pending approval"}</Text>
+    <Page
+      refreshControl={
+        <Refresh refreshing={refreshing} onRefresh={() => { void refreshUser(); void refresh(); }} />
+      }
+    >
+      <Section>
+        <View style={styles.me}>
+          <Touch accessibilityLabel="Change your photo" onPress={changePhoto} disabled={uploading} style={styles.photo}>
+            <Avatar name={user.name ?? user.email} image={user.image} size={76} />
+            <View style={styles.camera}>
+              {uploading ? <ActivityIndicator size="small" color={Brand.onSunset} /> : <Icon name="camera" size={15} color={Brand.onSunset} />}
             </View>
+          </Touch>
+          <View style={{ flex: 1, gap: 6 }}>
+            <T kind="heading" numberOfLines={2}>{user.name ?? "Traveler"}</T>
+            {user.status === "approved"
+              ? <Pill icon="verified" tone="success">Verified member</Pill>
+              : <Pill icon="clock" tone="warning">Being reviewed</Pill>}
           </View>
-        </LinearGradient>
-
-        <View style={styles.body}>
-          {/* Stats */}
-          <View style={styles.statsRow}>
-            {[
-              { label: "Bookings", value: bookings.length },
-              { label: "Countries", value: user.countriesVisited ?? 0 },
-            ].map(s => (
-              <View key={s.label} style={styles.statBox}>
-                <Text style={styles.statVal}>{s.value}</Text>
-                <Text style={styles.statLabel}>{s.label}</Text>
-              </View>
-            ))}
-          </View>
-
-          {/* Quick actions */}
-          <View style={styles.actionsRow}>
-            {[
-              { icon: "🗺️", label: "Explore map", screen: "ExploreMap" },
-              { icon: "🔔", label: "Notifications", screen: "Notifications" },
-              { icon: "🧭", label: "Host a trip", screen: "Host" },
-            ].map(a => (
-              <TouchableOpacity key={a.label} onPress={() => navigation.navigate(a.screen)} style={styles.actionBtn}>
-                <Text style={{ fontSize: 24 }}>{a.icon}</Text>
-                <Text style={styles.actionLabel}>{a.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-
-          {/* Tabs */}
-          <View style={styles.tabs}>
-            {["upcoming","past"].map(t => (
-              <TouchableOpacity key={t} onPress={() => setTab(t as any)} style={[styles.tab, tab === t && styles.tabActive]}>
-                <Text style={[styles.tabText, tab === t && styles.tabTextActive]}>
-                  {t === "upcoming" ? `Upcoming (${upcoming.length})` : `Past trips (${past.length})`}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-
-          {/* Bookings list */}
-          {displayed.length === 0 ? (
-            <View style={styles.emptyTrips}>
-              <Text style={{ fontSize: 36, marginBottom: 8 }}>{tab === "upcoming" ? "🎒" : "🌍"}</Text>
-              <Text style={styles.emptyText}>{tab === "upcoming" ? "No upcoming trips yet" : "No past trips yet"}</Text>
-              {tab === "upcoming" && (
-                <TouchableOpacity onPress={() => navigation.navigate("Explore")} style={styles.exploreBtn}>
-                  <Text style={styles.exploreBtnText}>Find an experience</Text>
-                </TouchableOpacity>
-              )}
-            </View>
-          ) : displayed.map(b => (
-            <Card key={b.id} style={styles.tripCard}>
-              <View style={styles.tripRow}>
-                <View style={styles.tripEmoji}>
-                  <Text style={{ fontSize: 22 }}>{b.experience?.emoji ?? "🌍"}</Text>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.tripTitle}>{b.experience?.title ?? "Experience"}</Text>
-                  <Text style={styles.tripMeta}>{b.experience?.city} · {whenLabel(b.experience ?? {})}</Text>
-                </View>
-                <View style={[styles.tripBadge,
-                  BOOKING_STATUS[b.status]?.tone === "green" && styles.badgeGreen,
-                  BOOKING_STATUS[b.status]?.tone === "amber" && styles.badgeAmber,
-                  BOOKING_STATUS[b.status]?.tone !== "green" && BOOKING_STATUS[b.status]?.tone !== "amber" && styles.badgeGrey,
-                ]}>
-                  <Text style={[styles.tripBadgeText,
-                    BOOKING_STATUS[b.status]?.tone === "green" && { color: Colors.success },
-                    BOOKING_STATUS[b.status]?.tone === "amber" && { color: Colors.warning },
-                    BOOKING_STATUS[b.status]?.tone === "grey" && { color: Colors.muted },
-                    BOOKING_STATUS[b.status]?.tone === "red" && { color: Colors.danger },
-                  ]}>
-                    {BOOKING_STATUS[b.status]?.label ?? b.status}
-                  </Text>
-                </View>
-              </View>
-
-              {b.experience?.city || b.experience?.category ? (
-                <View style={styles.tripPillRow}>
-                  {b.experience?.city ? (
-                    <View style={styles.tripPill}><Text style={styles.tripPillText}>📍 {b.experience.city}</Text></View>
-                  ) : null}
-                  {b.experience?.category ? (
-                    <View style={styles.tripPill}><Text style={styles.tripPillText}>{b.experience.emoji} {b.experience.category}</Text></View>
-                  ) : null}
-                </View>
-              ) : null}
-
-              {b.status === "completed" && !b.review && (
-                <TouchableOpacity
-                  style={styles.rateCta}
-                  activeOpacity={0.8}
-                  onPress={() => navigation.navigate("RateExperience", { booking: b, onDone: onRefresh })}
-                >
-                  <Text style={styles.rateCtaText}>Rate & share →</Text>
-                </TouchableOpacity>
-              )}
-            </Card>
-          ))}
-
-          {/* Preferences */}
-          <Card style={styles.prefsCard}>
-            <View style={styles.prefsRow}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.prefsTitle}>Marketing emails</Text>
-                <Text style={styles.prefsSub}>Tips, announcements & offers from FreeSolo</Text>
-              </View>
-              <Switch
-                value={marketingOptIn}
-                onValueChange={toggleMarketingOptIn}
-                trackColor={{ false: Colors.sand, true: Colors.clay }}
-                thumbColor={Colors.white}
-              />
-            </View>
-          </Card>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+        <View style={{ flexDirection: "row" }}>
+          <Stat value={next.length} label="Coming up" />
+          <Stat value={past.filter((b) => b.status === "completed").length} label="Done" />
+          <Stat value={user.countriesVisited} label={user.countriesVisited === 1 ? "Country" : "Countries"} />
+        </View>
+      </Section>
+
+      <Segments<Tab>
+        options={[{ value: "next", label: "Coming up" }, { value: "past", label: "Past" }]}
+        value={tab}
+        onChange={setTab}
+      />
+      {shown.length === 0 ? (
+        <Message
+          icon="trip"
+          title={tab === "next" ? "Nothing planned yet" : "Your story starts here"}
+          body={tab === "next" ? "Find a trip and ask to join." : "Finished trips will be kept here."}
+          action={tab === "next" ? { title: "Explore", onPress: () => navigation.navigate("Main", { screen: "Explore" }) } : undefined}
+        />
+      ) : null}
+      {shown.map((b) => (
+        <ListingRow key={b.id} listing={b.experience} onPress={() => navigation.navigate("Listing", { experienceId: b.experience.id })}>
+          <View style={styles.foot}>
+            <Pill tone={BOOKING_STATUS[b.status].tone}>{BOOKING_STATUS[b.status].label}</Pill>
+            {b.status === "completed" && !b.hasReview ? (
+              <Button title="Rate it" icon="star" variant="quiet" onPress={() => navigation.navigate("Rate", { booking: b })} style={{ minHeight: 44 }} />
+            ) : null}
+          </View>
+        </ListingRow>
+      ))}
+
+      <Section style={{ gap: 4 }}>
+        <Row icon="person" title="How others see you" onPress={() => navigation.navigate("UserProfile", { userId: user.id })} />
+        <View style={styles.setting}>
+          <Icon name="megaphone" size={22} color={colors.accent} />
+          <View style={{ flex: 1 }}>
+            <T>News by email</T>
+            <T kind="small" tone="muted">New places and tips, now and then</T>
+          </View>
+          <Switch
+            accessibilityLabel="News by email"
+            value={emails ?? user.marketingOptIn}
+            onValueChange={changeEmails}
+            trackColor={{ true: Brand.sunset }}
+          />
+        </View>
+        <Row icon="signOut" title="Sign out" note={user.email} onPress={confirmSignOut} />
+      </Section>
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.paper },
-  loadingCenter: { flex: 1, alignItems: "center", justifyContent: "center" },
-  headerGrad: { paddingBottom: 28 },
-  headerTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: Spacing.lg, paddingTop: Spacing.md, paddingBottom: Spacing.lg },
-  logoutBtn: { padding: 8 },
-  logoutText: { fontFamily: Fonts.bodyMedium, fontSize: 13, color: "rgba(247,244,238,0.5)" },
-  avatarWrapper: { alignSelf: "center", marginBottom: 12, position: "relative" },
-  avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: 3, borderColor: Colors.clay },
-  avatarFallback: { width: 88, height: 88, borderRadius: 44, backgroundColor: Colors.clay, alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: Colors.clay + "80" },
-  avatarInitial: { fontFamily: Fonts.display, fontSize: 36, color: Colors.white },
-  avatarEdit: { position: "absolute", bottom: 0, right: 0, width: 28, height: 28, backgroundColor: Colors.white, borderRadius: 14, alignItems: "center", justifyContent: "center", ...Shadow.sm },
-  userName: { fontFamily: Fonts.display, fontSize: 24, color: Colors.paper, textAlign: "center", letterSpacing: -0.3 },
-  userEmail: { fontFamily: Fonts.body, fontSize: 13, color: "rgba(247,244,238,0.45)", textAlign: "center", marginTop: 4 },
-  statusRow: { alignItems: "center", marginTop: 12 },
-  statusPill: { paddingHorizontal: 14, paddingVertical: 5, borderRadius: Radius.full },
-  statusApproved: { backgroundColor: "rgba(122,158,126,0.25)" },
-  statusPending: { backgroundColor: "rgba(196,168,130,0.2)" },
-  statusText: { fontFamily: Fonts.bodySemiBold, fontSize: 12, color: Colors.paper },
-  body: { paddingHorizontal: Spacing.lg },
-  statsRow: { flexDirection: "row", gap: 10, marginBottom: Spacing.md },
-  statBox: { flex: 1, backgroundColor: Colors.white, borderRadius: Radius.md, padding: 14, alignItems: "center", ...Shadow.sm },
-  statVal: { fontFamily: Fonts.display, fontSize: 22, color: Colors.ink },
-  statLabel: { fontFamily: Fonts.body, fontSize: 11, color: Colors.muted, marginTop: 2 },
-  actionsRow: { flexDirection: "row", gap: 10, marginBottom: Spacing.lg },
-  actionBtn: { flex: 1, backgroundColor: Colors.white, borderRadius: Radius.md, padding: 14, alignItems: "center", gap: 6, ...Shadow.sm },
-  actionLabel: { fontFamily: Fonts.body, fontSize: 11, color: Colors.ink, textAlign: "center" },
-  tabs: { flexDirection: "row", backgroundColor: Colors.sand, borderRadius: Radius.md, padding: 4, marginBottom: Spacing.md },
-  tab: { flex: 1, paddingVertical: 9, alignItems: "center", borderRadius: Radius.sm - 2 },
-  tabActive: { backgroundColor: Colors.white, ...Shadow.sm },
-  tabText: { fontFamily: Fonts.bodyMedium, fontSize: 12, color: Colors.muted },
-  tabTextActive: { color: Colors.ink },
-  emptyTrips: { alignItems: "center", paddingVertical: 40 },
-  emptyText: { fontFamily: Fonts.body, fontSize: 15, color: Colors.muted, marginBottom: 16 },
-  exploreBtn: { paddingHorizontal: 20, paddingVertical: 10, backgroundColor: Colors.ink, borderRadius: 10 },
-  exploreBtnText: { fontFamily: Fonts.bodySemiBold, fontSize: 13, color: Colors.paper },
-  tripCard: { padding: 14, marginBottom: 10 },
-  tripRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  tripEmoji: { width: 44, height: 44, backgroundColor: Colors.sand, borderRadius: 14, alignItems: "center", justifyContent: "center" },
-  tripTitle: { fontFamily: Fonts.bodyMedium, fontSize: 14, color: Colors.ink },
-  tripMeta: { fontFamily: Fonts.body, fontSize: 11, color: Colors.muted, marginTop: 2 },
-  tripPrice: { fontFamily: Fonts.bodySemiBold, fontSize: 12, color: Colors.clay, marginTop: 2 },
-  tripBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 20 },
-  badgeGreen: { backgroundColor: "#E8F5E9" }, badgeAmber: { backgroundColor: "#FFF8E1" }, badgeGrey: { backgroundColor: Colors.sand },
-  tripBadgeText: { fontFamily: Fonts.bodySemiBold, fontSize: 10 },
-  tripPillRow: { flexDirection: "row", gap: 6, flexWrap: "wrap", marginTop: 10 },
-  tripPill: { backgroundColor: Colors.sand, borderRadius: Radius.full, paddingHorizontal: 10, paddingVertical: 3 },
-  tripPillText: { fontFamily: Fonts.bodyMedium, fontSize: 11, color: Colors.ink },
-  rateCta: { marginTop: 10, alignSelf: "flex-start", backgroundColor: Colors.ink, borderRadius: Radius.full, paddingHorizontal: 14, paddingVertical: 7 },
-  rateCtaText: { fontFamily: Fonts.bodySemiBold, fontSize: 12, color: Colors.paper },
-  prefsCard: { padding: 16, marginTop: 4, marginBottom: 10 },
-  prefsRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  prefsTitle: { fontFamily: Fonts.bodyMedium, fontSize: 14, color: Colors.ink },
-  prefsSub: { fontFamily: Fonts.body, fontSize: 11, color: Colors.muted, marginTop: 2 },
+  me: { flexDirection: "row", alignItems: "center", gap: 16 },
+  photo: { width: 80, height: 80, borderRadius: 40, alignItems: "center", justifyContent: "center" },
+  camera: {
+    position: "absolute", right: 0, bottom: 0, width: 28, height: 28, borderRadius: 14,
+    alignItems: "center", justifyContent: "center", backgroundColor: Brand.sunset,
+  },
+  foot: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
+  setting: { flexDirection: "row", alignItems: "center", gap: 14, minHeight: 60 },
 });

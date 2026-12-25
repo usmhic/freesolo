@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The mobile app is rebuilt on the phone's own components: native tab bar, headers, search, sheets,
+  segments, date and time pickers, icons and haptics. It follows the phone's light or dark setting and
+  text size, has one design throughout, and asks only for location and notifications (the camera,
+  photo library and storage permissions are gone).
 - FreeSolo is now licensed under the AGPL-3.0-or-later instead of MIT, with a paid commercial licence for
   those who need to keep their changes private. Copies already obtained under MIT stay under MIT. See
   [LICENSING.md](LICENSING.md). Contributors accept a short [agreement](CLA.md).
@@ -22,6 +26,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pointed at the `main` tag.
 - README opens with the tagline "Solo-travel discovery and community" and says
   plainly that the project is open source.
+
+### Fixed
+
+- Mobile: applications could never be sent (the API needs a name, which the app didn't ask for), photo
+  uploads always failed, notifications stayed unread, the map's category filter did nothing, finished
+  bookings offered a review again, other members' profiles crashed, and shared links pointed to a page
+  that doesn't exist.
 
 ### Added
 

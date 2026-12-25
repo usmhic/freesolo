@@ -1,6 +1,6 @@
-# FreeSolo — Expo React Native App
+# FreeSolo mobile app
 
-**Expo SDK 57 · React Navigation · Push Notifications · TypeScript**
+**Expo SDK 57 · native tabs, headers and pickers · light and dark · TypeScript**
 
 The mobile client for the FreeSolo platform. Hits the Spring Boot REST API directly using a `Bearer` JWT token stored securely on-device.
 
@@ -11,7 +11,8 @@ pnpm install
 pnpm start
 ```
 
-Scan the QR code with **Expo Go** (iOS/Android).
+Scan the QR code with **Expo Go** (iOS/Android). The map needs a development build
+(`pnpm exec expo run:ios` or `run:android`); in Expo Go it shows a note instead.
 
 ## Environment
 
@@ -20,6 +21,7 @@ Set mobile build values in your shell or CI environment; the repository does not
 | Variable | Description |
 |---|---|
 | `EXPO_PUBLIC_API_URL` | Spring Boot API URL. Leave blank on simulator (auto-detected). Set to your machine's LAN IP (e.g. `http://192.168.1.x:8080`) on a physical device, or your production URL in releases. |
+| `EXPO_PUBLIC_SITE_URL` | Website a shared trip opens on. Defaults to the live site. |
 
 > **Physical device tip:** set `EXPO_PUBLIC_API_URL` to your machine's local IP, not `localhost`.
 
@@ -28,16 +30,26 @@ Set mobile build values in your shell or CI environment; the repository does not
 - [ ] Spring Boot API running (see `api/README.md`)
 - [ ] `EXPO_PUBLIC_API_URL` set if on a physical device
 
-## Tech stack
+## Native first
 
-| Feature | Library |
+Whatever the phone already does well, the app leaves to the phone. Reach for the platform's component
+before drawing one; the shared pieces in `src/components/ui.tsx` cover the rest.
+
+| What | How |
 |---|---|
-| Navigation | `@react-navigation/native` + native-stack + bottom-tabs |
-| Auth | JWT stored in `expo-secure-store` — issued by the Spring Boot API |
-| Push notifications | `expo-notifications` |
-| Image upload | `expo-image-picker` → `POST /api/uploads` |
-| Fonts | Playfair Display + DM Sans via `expo-font` |
-| Gradients | `expo-linear-gradient` |
+| Tab bar | `createNativeBottomTabNavigator`: UITabBar on iOS, Material 3 navigation on Android |
+| Headers, back gestures, sheets, search | `@react-navigation/native-stack` (large titles, `headerSearchBarOptions`, `formSheet`) |
+| Segments, date and time | `@expo/ui`: SwiftUI on iOS, Jetpack Compose on Android |
+| Icons | `expo-symbols`: SF Symbols on iOS, Material Symbols on Android, named once in `components/Icon.tsx` |
+| Maps | `react-native-maps` |
+| Questions and errors | `Alert`, never a custom dialog |
+| Photos | `expo-image-picker`, which needs no permission, then `POST /api/upload` |
+| Touch | Ripple on Android, fade on iOS (`Touch`), haptics from `lib/haptics.ts` |
+| Push | `expo-notifications` |
+| Session | JWT in `expo-secure-store` |
+
+Colours come from `useUi()`, which follows the phone's light or dark setting. Body text uses the system
+font so that it follows the reader's text size; Plus Jakarta Sans is for titles only.
 
 ## Authentication
 
@@ -47,61 +59,35 @@ Against a local API without an email key, the sign-in code is in the API log: `d
 
 ## Screens
 
-### Auth flow
-| Screen | Description |
+| Where | Screens |
 |---|---|
-| `SplashScreen` | Animated logo |
-| `WhoScreen` | Traveler vs Business selector |
-| `HowItWorksScreen` | Onboarding |
-| `TravelerEntryScreen` | OTP / Google / Apple sign-in entry |
-| `ApplyScreen` | Host application form |
-| `SignInScreen` | OTP email sign-in |
-
-### Traveler tabs
-| Screen | Description |
-|---|---|
-| `FeedScreen` | Experience cards with search and category filters |
-| `ExploreMapScreen` | Map with GPS and venue markers |
-| `CreateExperienceScreen` | Host creates an experience |
-| `NotificationsScreen` | Push notifications with unread badge |
-| `ProfileScreen` | Avatar, bookings, sign-out |
-
-### Modal screens
-| Screen | Description |
-|---|---|
-| `ExperienceDetailScreen` | Detail: map, reviews, host card, CTA |
-| `BookingScreen` | Seat selector, guest note, what the venue charges |
-| `ConfirmedScreen` | Animated booking confirmation |
-
-### Business flow
-| Screen | Description |
-|---|---|
-| `BusinessOnboardingScreen` | Venue registration |
-| `BusinessDashboardScreen` | Bookings and listing stats |
+| Signed out | `WelcomeScreen` (four cards), `ApplyScreen`, `AppliedScreen`, `SignInScreen` (code, Google, Apple) |
+| Explore tab | `FeedScreen`, with `CityScreen` as a sheet |
+| Map tab | `MapScreen` |
+| Host tab | `HostScreen`, then `HostRequestsScreen`, `CreateListingScreen`, `VenueDashboardScreen`, `VenueFormScreen` |
+| Alerts tab | `AlertsScreen`; the unread count is the tab's badge |
+| Profile tab | `ProfileScreen`, then `UserProfileScreen`, `RateScreen` |
+| A listing | `ListingScreen`, `BookingScreen` (sheet), `ConfirmedScreen`, `GroupChatScreen` |
 
 ## Project structure
 
 ```
 mobile/
-├── App.tsx                          Root — AuthProvider + Navigation
+├── App.tsx                 Splash, fonts, providers, navigation theme
 └── src/
-    ├── theme/index.ts               Design tokens (colors, fonts, spacing)
-    ├── components/                  Shared UI (Button, Card, Field, Chip…)
-    ├── context/AuthContext.tsx      useAuth() hook — session, login, logout
-    ├── lib/
-    │   ├── api.ts                   apiFetch() with auto Bearer token injection
-    │   └── notifications.ts         Expo push token registration
-    ├── navigation/AppNavigator.tsx  Stack + Bottom Tab navigator
-    └── screens/
-        ├── auth/
-        ├── traveler/
-        └── business/
+    ├── theme/              Colours (light and dark), fonts, spacing
+    ├── components/         ui.tsx (buttons, fields, rows…), Icon, ListingCard, Map, DateField
+    ├── context/            useAuth() for the session, useAlerts() for notifications
+    ├── lib/                API client, types, dates, haptics, photos, loading
+    ├── navigation/         Routes (types.ts), tabs and stacks (AppNavigator.tsx)
+    └── screens/            auth, traveler, host, business
 ```
 
 ## Booking flow
 
-1. User taps "Reserve my seat" → `POST /api/experiences/{id}/book` → returns the booking
-2. The app shows `ConfirmedScreen`; the booking sits as **pending**
+1. The traveler taps "Reserve my seat" or "Ask to join": `POST /api/experiences/{id}/book`
+2. The app shows `ConfirmedScreen`; the booking is **requested** until the host says yes when the host picks the group, and
+   **pending** otherwise
 3. Once the experience reaches its minimum group size, the API confirms every pending booking
    at once and sends a push notification
 

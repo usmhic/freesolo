@@ -17,6 +17,9 @@ function resolveApiUrl(): string {
 
 export const API_URL = resolveApiUrl().replace(/\/+$/, "");
 
+/** The website, where a shared trip opens for anyone. */
+export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL || "https://freesolo.osas.cloud").replace(/\/+$/, "");
+
 const SESSION_KEY = "freesolo_session_token";
 
 export const getToken   = (): Promise<string | null> => SecureStore.getItemAsync(SESSION_KEY);
@@ -52,6 +55,13 @@ export async function apiFetch<T = unknown>(
   } catch {
     return { data: null, error: "Network error — check your connection", status: 0 };
   }
+}
+
+/** Same as `apiFetch`, for `useLoad`: gives the data back or throws the message. */
+export async function fetchData<T>(path: string): Promise<T> {
+  const { data, error } = await apiFetch<T>(path);
+  if (error || data === null) throw new Error(error ?? "Something went wrong");
+  return data;
 }
 
 type AuthResult = { error: string | null };
@@ -97,32 +107,38 @@ export async function signOut() {
   await clearToken();
 }
 
-export async function uploadFile(uri: string, type = "general"): Promise<{ url: string; key: string } | null> {
-  const token = await getToken();
-  const formData = new FormData();
-  const filename  = uri.split("/").pop() ?? "upload.jpg";
-  const ext       = filename.split(".").pop()?.toLowerCase() ?? "jpg";
-  const mimeType  = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+type UploadType = "avatar" | "experience" | "event-photo";
 
-  formData.append("file", { uri, name: filename, type: mimeType } as unknown as Blob);
-  formData.append("type", type);
+/**
+ * Sends a photo to POST /api/upload and gives back its address. An event photo
+ * also names the listing and booking it belongs to, which puts it in the
+ * group's gallery.
+ */
+export async function uploadPhoto(
+  uri: string,
+  type: UploadType,
+  belongsTo: { experienceId?: string; bookingId?: string } = {},
+): Promise<string | null> {
+  const token = await getToken();
+  const name = uri.split("/").pop() ?? "upload.jpg";
+  const ext = name.split(".").pop()?.toLowerCase();
+  const mimeType = ext === "png" ? "image/png" : ext === "webp" ? "image/webp" : "image/jpeg";
+
+  const form = new FormData();
+  form.append("file", { uri, name, type: mimeType } as unknown as Blob);
+  form.append("type", type);
+  for (const [key, value] of Object.entries(belongsTo)) form.append(key, value);
 
   try {
-    const res  = await fetch(`${API_URL}/api/upload`, {
+    const res = await fetch(`${API_URL}/api/upload`, {
       method: "POST",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
-      body: formData,
+      body: form,
     });
-    const json = await res.json() as Record<string, unknown>;
-    const data = json.data as Record<string, unknown> | undefined;
-    if (!data?.url || !data?.key) return null;
-    return { url: data.url as string, key: data.key as string };
+    if (!res.ok) return null;
+    const { url } = (await res.json()) as { url?: string };
+    return url ?? null;
   } catch {
     return null;
   }
-}
-
-export async function uploadImage(uri: string, type = "general"): Promise<string | null> {
-  const result = await uploadFile(uri, type);
-  return result?.url ?? null;
 }

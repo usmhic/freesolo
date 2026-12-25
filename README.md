@@ -118,7 +118,7 @@ explains how to add a city or a mission.
 |---|---|
 | Web | The game (Play, missions, My sky, ranking), group trip pages with route maps, a route planner and a Fumadocs help center |
 | Admin | Applications, businesses, experiences, bookings, reviews, users, media, email campaigns and the Swagger reference |
-| Mobile | Expo app with the trip and experience feed, routes, hosting and join requests, maps, notifications and camera uploads |
+| Mobile | Expo app built on native iOS and Android components, in light and dark: trip and experience feed, routes, hosting and join requests, group chat, maps and notifications |
 | API | Spring Boot REST API, the only owner of auth, business rules and the PostgreSQL schema |
 | Storage | MinIO (S3-compatible) for every uploaded photo and document |
 

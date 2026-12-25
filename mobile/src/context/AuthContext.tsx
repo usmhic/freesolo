@@ -8,19 +8,7 @@ import {
   clearToken,
 } from "../lib/api";
 import { registerForPushNotifications } from "../lib/notifications";
-
-export interface User {
-  id: string;
-  email: string;
-  name?: string;
-  image?: string;
-  phone?: string;
-  role: string;
-  status: string;
-  bio?: string;
-  countriesVisited?: number;
-  marketingOptIn?: boolean;
-}
+import type { User } from "../lib/types";
 
 interface AuthCtx {
   user: User | null;
@@ -40,8 +28,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
-    const { data } = await apiFetch<User>("/api/users/me");
-    if (data) setUser(data as User);
+    const { data, status } = await apiFetch<User>("/api/users/me");
+    if (data) setUser(data);
+    // The session expired or was revoked: ask for a new one instead of failing on every screen.
+    if (status === 401) {
+      await clearToken();
+      setUser(null);
+    }
   }, []);
 
   useEffect(() => {
@@ -60,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { error } = await apiVerifyOtp(email, code);
     if (error) return { error };
     await refreshUser();
-    await registerForPushNotifications();
+    void registerForPushNotifications();
     return { error: null };
   };
 
@@ -68,7 +61,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { error } = await apiSignInWithSocial(provider);
     if (error) return { error };
     await refreshUser();
-    await registerForPushNotifications();
+    void registerForPushNotifications();
     return { error: null };
   };
 

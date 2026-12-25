@@ -41,7 +41,7 @@ export async function registerForPushNotifications(): Promise<string | null> {
       name: "FreeSolo",
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],
-      lightColor: "#C4A882",
+      lightColor: "#FF6D1D",
     });
   }
 

@@ -1,164 +1,175 @@
-import React, { useEffect, useState } from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { Colors, Fonts, Spacing, Radius, Shadow } from "../theme";
-import { apiFetch } from "../lib/api";
-
-// Shared
-import SplashScreen from "../screens/shared/SplashScreen";
-import WhoScreen from "../screens/shared/WhoScreen";
-// Auth
-import HowItWorksScreen from "../screens/auth/HowItWorksScreen";
-import TravelerEntryScreen from "../screens/auth/TravelerEntryScreen";
-import ApplyScreen from "../screens/auth/ApplyScreen";
+import { createNativeBottomTabNavigator } from "@react-navigation/bottom-tabs/unstable";
+import { useNavigation } from "@react-navigation/native";
+import { createNativeStackNavigator, type NativeStackNavigationOptions } from "@react-navigation/native-stack";
+import * as Notifications from "expo-notifications";
+import React, { type ComponentType, useEffect, useRef } from "react";
+import { Platform } from "react-native";
+import { IconButton } from "../components/ui";
+import { useAlerts } from "../context/AlertsContext";
+import { useAuth } from "../context/AuthContext";
 import AppliedScreen from "../screens/auth/AppliedScreen";
+import ApplyScreen from "../screens/auth/ApplyScreen";
 import SignInScreen from "../screens/auth/SignInScreen";
-// Business
-import BusinessOnboardingScreen from "../screens/business/BusinessOnboardingScreen";
-import BusinessDashboardScreen from "../screens/business/BusinessDashboardScreen";
-// Host
-import HostDashboardScreen from "../screens/host/HostDashboardScreen";
+import WelcomeScreen from "../screens/auth/WelcomeScreen";
+import VenueDashboardScreen from "../screens/business/VenueDashboardScreen";
+import VenueFormScreen from "../screens/business/VenueFormScreen";
+import CreateListingScreen from "../screens/host/CreateListingScreen";
+import HostScreen from "../screens/host/HostScreen";
 import HostRequestsScreen from "../screens/host/HostRequestsScreen";
-// Traveler
-import FeedScreen from "../screens/traveler/FeedScreen";
-import ExperienceDetailScreen from "../screens/traveler/ExperienceDetailScreen";
+import AlertsScreen from "../screens/traveler/AlertsScreen";
 import BookingScreen from "../screens/traveler/BookingScreen";
+import CityScreen from "../screens/traveler/CityScreen";
 import ConfirmedScreen from "../screens/traveler/ConfirmedScreen";
-import CreateExperienceScreen from "../screens/traveler/CreateExperienceScreen";
-import ProfileScreen from "../screens/traveler/ProfileScreen";
-import NotificationsScreen from "../screens/traveler/NotificationsScreen";
-import ExploreMapScreen from "../screens/traveler/ExploreMapScreen";
-import TravelPlanScreen from "../screens/traveler/TravelPlanScreen";
-import UserProfileScreen from "../screens/traveler/UserProfileScreen";
-import RateExperienceScreen from "../screens/traveler/RateExperienceScreen";
+import FeedScreen from "../screens/traveler/FeedScreen";
 import GroupChatScreen from "../screens/traveler/GroupChatScreen";
+import ListingScreen from "../screens/traveler/ListingScreen";
+import MapScreen from "../screens/traveler/MapScreen";
+import ProfileScreen from "../screens/traveler/ProfileScreen";
+import RateScreen from "../screens/traveler/RateScreen";
+import UserProfileScreen from "../screens/traveler/UserProfileScreen";
+import { Brand, Fonts, useUi } from "../theme";
+import type { TabIcons } from "./tab-icons";
+import type { RootParams, TabParams } from "./types";
 
-const Stack = createNativeStackNavigator();
-const Tab   = createBottomTabNavigator();
+const Stack = createNativeStackNavigator<RootParams>();
+const Tab = createNativeBottomTabNavigator<TabParams>();
 
-// ── Tab icon with optional badge ──────────────────────────────────────────────
-function TabIcon({ emoji, focused, badge }: { emoji: string; focused: boolean; badge?: number }) {
-  return (
-    <View style={{ alignItems: "center" }}>
-      <Text style={{ fontSize: 22, opacity: focused ? 1 : 0.38 }}>{emoji}</Text>
-      {badge && badge > 0 ? (
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{badge > 9 ? "9+" : badge}</Text>
-        </View>
-      ) : null}
-    </View>
-  );
+/** Native headers in the brand's colours. The system draws the back button, titles and search. */
+function useHeaderOptions(): NativeStackNavigationOptions {
+  const { colors } = useUi();
+  return {
+    headerStyle: { backgroundColor: colors.bg },
+    headerLargeStyle: { backgroundColor: colors.bg },
+    headerTintColor: colors.accent,
+    headerShadowVisible: false,
+    headerLargeTitleShadowVisible: false,
+    headerTitleStyle: { color: colors.ink },
+    headerLargeTitleStyle: { color: colors.ink, fontFamily: Fonts.title },
+    headerBackButtonDisplayMode: "minimal",
+    contentStyle: { backgroundColor: colors.bg },
+  };
 }
 
-// ── Explore wrapper — forwards trip-plan params (city, filter) to FeedScreen ──
-function ExploreWrapper({ navigation, route }: any) {
-  const { city = "Lisbon", filter } = route?.params ?? {};
-  return <FeedScreen navigation={navigation} route={{ params: { city, filter } }} />;
+// ── Tabs ──────────────────────────────────────────────────────────────────────
+/** One tab: a single screen under a native header with a large title. */
+function tab(name: string, Screen: ComponentType<any>, options: NativeStackNavigationOptions) {
+  const TabStack = createNativeStackNavigator();
+  return function TabScreen() {
+    return (
+      <TabStack.Navigator screenOptions={useHeaderOptions()}>
+        <TabStack.Screen name={name} component={Screen} options={{ headerLargeTitle: true, ...options }} />
+      </TabStack.Navigator>
+    );
+  };
 }
 
-// ── Bottom tab navigator ──────────────────────────────────────────────────────
-function TravelerTabs() {
-  const [unread, setUnread] = useState(0);
+const ExploreTab = tab("Feed", FeedScreen, { title: "Explore" });
+const MapTab = tab("ExploreMap", MapScreen, { title: "Map", headerLargeTitle: false });
+const HostTab = tab("Hosting", HostScreen, { title: "Host" });
+const AlertsTab = tab("AlertList", AlertsScreen, { title: "Alerts" });
+const ProfileTab = tab("Me", ProfileScreen, { title: "Profile" });
+
+/** Tapping a push notification opens the listing it is about. */
+function useOpenedNotification() {
+  const navigation = useNavigation();
+  const response = Notifications.useLastNotificationResponse();
+  const handled = useRef<string | null>(null);
 
   useEffect(() => {
-    const poll = async () => {
-      const { data } = await apiFetch<any[]>("/api/notifications");
-      if (Array.isArray(data)) setUnread(data.filter((n: any) => !n.read).length);
-    };
-    poll();
-    const interval = setInterval(poll, 30_000);
-    return () => clearInterval(interval);
-  }, []);
+    if (!response || response.notification.request.identifier === handled.current) return;
+    handled.current = response.notification.request.identifier;
+    const { experienceId } = response.notification.request.content.data ?? {};
+    if (typeof experienceId === "string") navigation.navigate("Listing", { experienceId });
+    else navigation.navigate("Main", { screen: "Alerts" });
+  }, [response, navigation]);
+}
 
+function Tabs({ icons }: { icons: TabIcons }) {
+  const { colors } = useUi();
+  const { unread } = useAlerts();
+  useOpenedNotification();
   return (
     <Tab.Navigator
-      id={undefined}
       screenOptions={{
         headerShown: false,
-        tabBarStyle: styles.tabBar,
-        tabBarActiveTintColor: Colors.ink,
-        tabBarInactiveTintColor: Colors.muted,
-        tabBarLabelStyle: styles.tabLabel,
+        tabBarActiveTintColor: colors.accent,
+        tabBarInactiveTintColor: colors.muted,
+        tabBarActiveIndicatorColor: colors.accentSoft,
+        tabBarLabelVisibilityMode: "labeled",
+        // iOS 26 gives the bar its own glass; a colour of ours would hide it.
+        tabBarStyle: Platform.OS === "android" ? { backgroundColor: colors.surface } : undefined,
+        tabBarMinimizeBehavior: "onScrollDown",
       }}
     >
+      <Tab.Screen name="Explore" component={ExploreTab} options={{ tabBarIcon: icons.Explore }} />
+      <Tab.Screen name="Map" component={MapTab} options={{ tabBarIcon: icons.Map }} />
+      <Tab.Screen name="Host" component={HostTab} options={{ tabBarIcon: icons.Host }} />
       <Tab.Screen
-        name="Explore"
-        component={ExploreWrapper}
-        options={{ title: "Explore", tabBarIcon: (({ focused }: { focused: boolean }) => <TabIcon emoji="🌍" focused={focused} />) as any }}
+        name="Alerts"
+        component={AlertsTab}
+        options={{
+          tabBarIcon: icons.Alerts,
+          tabBarBadge: unread > 0 ? (unread > 9 ? "9+" : unread) : undefined,
+          tabBarBadgeStyle: { backgroundColor: Brand.sunset, color: Brand.onSunset },
+        }}
       />
-      <Tab.Screen
-        name="Map"
-        component={ExploreMapScreen}
-        options={{ title: "Map", tabBarIcon: ({ focused }: { focused: boolean }) => <TabIcon emoji="🗺️" focused={focused} /> }}
-      />
-      <Tab.Screen
-        name="Host"
-        component={HostDashboardScreen}
-        options={{ title: "Host", tabBarIcon: ({ focused }: { focused: boolean }) => <TabIcon emoji="＋" focused={focused} /> }}
-      />
-      <Tab.Screen
-        name="Notifs"
-        component={NotificationsScreen}
-        options={{ title: "Alerts", tabBarIcon: ({ focused }: { focused: boolean }) => <TabIcon emoji="🔔" focused={focused} badge={unread} /> }}
-      />
-      <Tab.Screen
-        name="Me"
-        component={ProfileScreen}
-        options={{ title: "Profile", tabBarIcon: ({ focused }: { focused: boolean }) => <TabIcon emoji="👤" focused={focused} /> }}
-      />
+      <Tab.Screen name="Profile" component={ProfileTab} options={{ tabBarIcon: icons.Profile }} />
     </Tab.Navigator>
   );
 }
 
-// ── Root stack ────────────────────────────────────────────────────────────────
-export default function AppNavigator() {
+// ── Root ──────────────────────────────────────────────────────────────────────
+/** Forms slide up as native sheets, with a close button that says they can be left. */
+const sheet = ({ navigation }: { navigation: { goBack: () => void } }): NativeStackNavigationOptions => ({
+  presentation: "modal",
+  headerLeft: () => <IconButton icon="close" label="Close" onPress={() => navigation.goBack()} />,
+});
+
+export default function AppNavigator({ tabIcons }: { tabIcons: TabIcons }) {
+  const { isAuthenticated } = useAuth();
+  const headerOptions = useHeaderOptions();
+
+  // Signing in or out swaps the screens, so nothing private stays behind to go back to.
   return (
-    <Stack.Navigator id={undefined} screenOptions={{ headerShown: false, animation: "fade_from_bottom" }}>
-      <Stack.Screen name="Splash"              component={SplashScreen} />
-      <Stack.Screen name="Who"                 component={WhoScreen} />
-      <Stack.Screen name="HowItWorks"          component={HowItWorksScreen} />
-      <Stack.Screen name="TravelerEntry"       component={TravelerEntryScreen} />
-      <Stack.Screen name="Apply"               component={ApplyScreen} />
-      <Stack.Screen name="Applied"             component={AppliedScreen} />
-      <Stack.Screen name="SignIn"              component={SignInScreen} />
-      <Stack.Screen name="BusinessOnboarding"  component={BusinessOnboardingScreen} />
-      <Stack.Screen name="BusinessDashboard"   component={BusinessDashboardScreen} />
-      {/* Post sign-in trip setup */}
-      <Stack.Screen name="TravelPlan"          component={TravelPlanScreen} />
-      {/* Authenticated app (bottom tabs) */}
-      <Stack.Screen name="Main"                component={TravelerTabs} />
-      {/* Modal-style screens */}
-      <Stack.Screen name="ExperienceDetail"    component={ExperienceDetailScreen}   options={{ animation: "slide_from_right" }} />
-      <Stack.Screen name="Booking"             component={BookingScreen}            options={{ animation: "slide_from_bottom" }} />
-      <Stack.Screen name="Confirmed"           component={ConfirmedScreen}          options={{ animation: "fade" }} />
-      <Stack.Screen name="CreateExperience"    component={CreateExperienceScreen} />
-      <Stack.Screen name="GroupChat"           component={GroupChatScreen}          options={{ animation: "slide_from_right" }} />
-      <Stack.Screen name="HostRequests"        component={HostRequestsScreen}       options={{ animation: "slide_from_right" }} />
-      <Stack.Screen name="Notifications"       component={NotificationsScreen} />
-      <Stack.Screen name="ExploreMap"          component={ExploreMapScreen}         options={{ animation: "slide_from_bottom" }} />
-      <Stack.Screen name="UserProfile"         component={UserProfileScreen}        options={{ animation: "slide_from_right" }} />
-      <Stack.Screen name="RateExperience"      component={RateExperienceScreen}     options={{ animation: "slide_from_bottom" }} />
+    <Stack.Navigator screenOptions={headerOptions}>
+      {isAuthenticated ? (
+        <>
+          <Stack.Screen name="Main" options={{ headerShown: false }}>
+            {() => <Tabs icons={tabIcons} />}
+          </Stack.Screen>
+          <Stack.Screen name="Listing" component={ListingScreen} options={{ title: "" }} />
+          <Stack.Screen name="UserProfile" component={UserProfileScreen} options={{ title: "" }} />
+          <Stack.Screen name="GroupChat" component={GroupChatScreen} options={{ title: "Group chat" }} />
+          <Stack.Screen name="HostRequests" component={HostRequestsScreen} options={{ title: "Your group" }} />
+          <Stack.Screen name="VenueDashboard" component={VenueDashboardScreen} options={{ title: "Your venue" }} />
+          <Stack.Screen
+            name="City"
+            component={CityScreen}
+            options={{
+              title: "Where to?",
+              presentation: "formSheet",
+              sheetAllowedDetents: [0.6, 1],
+              sheetGrabberVisible: true,
+            }}
+          />
+          <Stack.Screen name="Booking" component={BookingScreen} options={sheet} />
+          <Stack.Screen name="CreateListing" component={CreateListingScreen} options={sheet} />
+          <Stack.Screen name="Rate" component={RateScreen} options={sheet} />
+          <Stack.Screen name="VenueForm" component={VenueFormScreen} options={sheet} />
+          <Stack.Screen
+            name="Confirmed"
+            component={ConfirmedScreen}
+            options={{ presentation: "fullScreenModal", headerShown: false, gestureEnabled: false }}
+          />
+        </>
+      ) : (
+        <>
+          <Stack.Screen name="Welcome" component={WelcomeScreen} options={{ headerShown: false }} />
+          <Stack.Screen name="SignIn" component={SignInScreen} options={{ title: "Sign in" }} />
+          <Stack.Screen name="Apply" component={ApplyScreen} options={{ title: "Apply to join" }} />
+          <Stack.Screen name="Applied" component={AppliedScreen} options={{ headerShown: false, gestureEnabled: false }} />
+        </>
+      )}
     </Stack.Navigator>
   );
 }
-
-const styles = StyleSheet.create({
-  tabBar: {
-    backgroundColor: Colors.white,
-    borderTopWidth: 1,
-    borderTopColor: Colors.sand,
-    height: 84,
-    paddingBottom: 20,
-    paddingTop: 10,
-    ...Shadow.sm,
-  },
-  tabLabel: { fontFamily: Fonts.bodyMedium, fontSize: 10, marginTop: 2 },
-  badge: {
-    position: "absolute", top: -4, right: -10,
-    backgroundColor: Colors.danger,
-    borderRadius: Radius.full, minWidth: 16, height: 16,
-    alignItems: "center", justifyContent: "center", paddingHorizontal: 3,
-  },
-  badgeText: { color: Colors.white, fontSize: 9, fontFamily: Fonts.bodySemiBold },
-});

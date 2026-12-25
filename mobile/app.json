@@ -5,17 +5,13 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "icon": "./assets/app-icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "scheme": "freesolo",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.freesolo.app",
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "FreeSolo uses your location to show nearby experiences.",
-        "NSLocationAlwaysUsageDescription": "FreeSolo uses your location to find experiences near you.",
-        "NSCameraUsageDescription": "FreeSolo needs camera access to take photos for your application and profile.",
-        "NSPhotoLibraryUsageDescription": "FreeSolo needs photo library access to upload images.",
-        "NSMicrophoneUsageDescription": "FreeSolo may need microphone access for video uploads."
+        "NSLocationWhenInUseUsageDescription": "FreeSolo uses your location to show nearby experiences."
       }
     },
     "android": {
@@ -27,20 +23,16 @@
       "package": "com.osascloud.freesolo",
       "permissions": [
         "android.permission.ACCESS_FINE_LOCATION",
-        "android.permission.ACCESS_COARSE_LOCATION",
-        "android.permission.CAMERA",
-        "android.permission.READ_EXTERNAL_STORAGE",
-        "android.permission.WRITE_EXTERNAL_STORAGE",
-        "android.permission.RECEIVE_BOOT_COMPLETED",
-        "android.permission.VIBRATE",
-        "android.permission.RECORD_AUDIO"
+        "android.permission.ACCESS_COARSE_LOCATION"
       ]
     },
     "plugins": [
       [
         "expo-image-picker",
         {
-          "photosPermission": "FreeSolo needs your photos to upload travel images."
+          "photosPermission": "FreeSolo opens your photos so you can choose a picture for your profile, trip or review.",
+          "cameraPermission": false,
+          "microphonePermission": false
         }
       ],
       [
@@ -53,13 +45,12 @@
         "expo-notifications",
         {
           "icon": "./assets/notification-icon.png",
-          "color": "#C4A882"
+          "color": "#FF6D1D"
         }
       ],
       "expo-secure-store",
       "expo-font",
       "expo-web-browser",
-      "expo-sharing",
       [
         "expo-splash-screen",
         {
@@ -68,7 +59,6 @@
           "backgroundColor": "#243A46"
         }
       ],
-      "expo-maps",
       "expo-status-bar"
     ],
     "extra": {

@@ -2,7 +2,8 @@
 // experience or a multi-day trip. The API stores list fields (itinerary,
 // included, tags) as JSON strings, and dates as the host typed them.
 
-export type ListingKind = "experience" | "trip";
+import type { IconName } from "../components/Icon";
+import type { BookingStatus } from "./types";
 
 export interface ItineraryDay {
   title: string;
@@ -54,16 +55,62 @@ export function whenLabel(l: { kind?: string; date?: string; endDate?: string | 
   return [fmt(l.date), l.time].filter(Boolean).join(" · ");
 }
 
-export const BOOKING_STATUS: Record<string, { label: string; tone: "green" | "amber" | "grey" | "red" }> = {
-  requested: { label: "Awaiting host", tone: "amber" },
-  pending:   { label: "Pending",       tone: "amber" },
-  confirmed: { label: "✓ Confirmed",   tone: "green" },
-  completed: { label: "Done",          tone: "grey" },
-  cancelled: { label: "Cancelled",     tone: "red" },
-  declined:  { label: "Not this time", tone: "grey" },
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** DD/MM/YYYY and HH:MM, the way the API stores what a host picked. */
+export const toApiDate = (d: Date) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+export const toApiTime = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+export const formatDay = (d: Date) => d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+export const formatTime = (d: Date) => d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+
+/** "now", "5 min", "3 h", then the date. */
+export function timeAgo(iso: string): string {
+  const then = new Date(iso);
+  const minutes = Math.floor((Date.now() - then.getTime()) / 60_000);
+  if (Number.isNaN(minutes)) return "";
+  if (minutes < 1) return "now";
+  if (minutes < 60) return `${minutes} min`;
+  if (minutes < 24 * 60) return `${Math.floor(minutes / 60)} h`;
+  return then.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+
+type Group = { filledSeats: number; minSeats: number; maxSeats: number };
+
+/** Where the group stands, in a few words; `low` when only a seat or two is left. */
+export function groupStatus(l: Group): { label: string; low: boolean } {
+  const left = l.maxSeats - l.filledSeats;
+  const missing = l.minSeats - l.filledSeats;
+  if (left <= 0) return { label: "Full", low: false };
+  if (missing > 0) return { label: `${missing} more to confirm`, low: false };
+  if (left <= 2) return { label: `Only ${left} left`, low: true };
+  return { label: "Confirmed", low: false };
+}
+
+export const BOOKING_STATUS: Record<BookingStatus, { label: string; tone: "success" | "warning" | "neutral" | "danger" }> = {
+  requested: { label: "Awaiting host", tone: "warning" },
+  pending: { label: "Seat held", tone: "warning" },
+  confirmed: { label: "Confirmed", tone: "success" },
+  completed: { label: "Done", tone: "neutral" },
+  cancelled: { label: "Cancelled", tone: "danger" },
+  declined: { label: "Not this time", tone: "neutral" },
 };
 
-export const UPCOMING_STATUSES = ["requested", "pending", "confirmed"];
+export const isOpen = (status: BookingStatus) => ["requested", "pending", "confirmed"].includes(status);
+
+/** What the feed can be narrowed to; `id` is what the API matches a category with. */
+export const TOPICS = [
+  { id: "Art", icon: "art" },
+  { id: "Food", icon: "food" },
+  { id: "Outdoor", icon: "outdoor" },
+  { id: "Music", icon: "music" },
+  { id: "Photo", icon: "camera" },
+  { id: "History", icon: "history" },
+  { id: "Wellness", icon: "wellness" },
+  { id: "Learning", icon: "learn" },
+] as const satisfies readonly { id: string; icon: IconName }[];
+
+export type Topic = (typeof TOPICS)[number]["id"];
 
 /** A route a host attached from their journey plan (see the web planner). */
 export interface TripRoute {

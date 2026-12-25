@@ -1,98 +1,73 @@
+import { useColorScheme } from "react-native";
+
 // Brand tokens, shared with the web app (web/app/global.css): slate navy for
 // structure and text, sunset orange for the primary action, on warm paper.
-// The older names (clay, terra, sand, muted) are kept as aliases so every
-// screen picks up the brand without renaming each style.
-export const Colors = {
-  // Brand
-  navy:    "#233846",
-  navyDeep:"#16242F",
-  sunset:  "#FF6D1D",
-  sunsetStrong: "#E85A0C",
-  sunsetSoft:   "#FFEADD",
-  line:    "#E6E0D6",
-  // Core palette
-  ink:     "#16232E",
-  paper:   "#F8F6F2",
-  sand:    "#EFEBE4",
-  clay:    "#FF6D1D",
-  terra:   "#E85A0C",
-  sage:    "#3F7A5A",
-  sky:     "#2F6F8F",
-  white:   "#FFFFFF",
-  muted:   "#55626C",
-  // Semantic
-  danger:  "#DC2626",
-  success: "#2D7D46",
-  warning: "#D97706",
-  // Surfaces
+const light = {
+  bg: "#F8F6F2",
+  /** Cards and fields, on top of `bg`. */
   surface: "#FFFFFF",
-  surfaceAlt: "#FBFAF7",
+  /** Quiet fills: unselected chips, secondary buttons. */
+  raised: "#ECE7DE",
+  line: "#E2DCD1",
+  ink: "#16232E",
+  muted: "#55626C",
+  /** The brand colour as text and icons. */
+  accent: "#B8430A",
+  accentSoft: "#FFEADD",
+  success: "#256B3B",
+  successSoft: "#E3F1E6",
+  warning: "#8A4B00",
+  warningSoft: "#FFF1D6",
+  danger: "#B42318",
+  dangerSoft: "#FDECEA",
+};
+
+export type Colors = typeof light;
+
+/** The same brand at night: deep navy ground, colours lifted so text stays readable. */
+const dark: Colors = {
+  bg: "#0E1720",
+  surface: "#18242F",
+  raised: "#263542",
+  line: "#2C3B48",
+  ink: "#F4F1EB",
+  muted: "#A9B4BD",
+  accent: "#FF9A5F",
+  accentSoft: "#3B2418",
+  success: "#8FD6A3",
+  successSoft: "#17301F",
+  warning: "#F5C06A",
+  warningSoft: "#38290F",
+  danger: "#FFB4A9",
+  dangerSoft: "#45201C",
+};
+
+/** Colours that stay the same in light and dark mode. */
+export const Brand = {
+  navy: "#233846",
+  navyDeep: "#16242F",
+  /** Fill of the primary action, always under `onSunset`. */
+  sunset: "#FF6D1D",
+  onSunset: "#16232E",
+  white: "#FFFFFF",
 } as const;
 
+/** Titles use the brand's typeface; everything else uses the phone's own. */
 export const Fonts = {
-  display:     "PlusJakartaSans_800ExtraBold",
-  displayItalic:"PlusJakartaSans_700Bold",
-  body:        "DMSans_400Regular",
-  bodyMedium:  "DMSans_500Medium",
-  bodySemiBold:"DMSans_600SemiBold",
-  bodyLight:   "DMSans_300Light",
+  title: "PlusJakartaSans_800ExtraBold",
+  heading: "PlusJakartaSans_700Bold",
 } as const;
 
-export const Spacing = {
-  xxs: 2,
-  xs:  4,
-  sm:  8,
-  md:  16,
-  lg:  24,
-  xl:  32,
-  xxl: 48,
-  xxxl:64,
-} as const;
+export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 
-export const Radius = {
-  xs:  6,
-  sm:  10,
-  md:  14,
-  lg:  20,
-  xl:  28,
-  xxl: 36,
-  full:999,
-} as const;
+export const Radius = { sm: 10, md: 14, lg: 20, full: 999 } as const;
 
-export const Shadow = {
-  xs: {
-    shadowColor: "#16232E",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 4,
-    elevation: 1,
-  },
-  sm: {
-    shadowColor: "#16232E",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.07,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  md: {
-    shadowColor: "#16232E",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.10,
-    shadowRadius: 16,
-    elevation: 4,
-  },
-  lg: {
-    shadowColor: "#16232E",
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.14,
-    shadowRadius: 24,
-    elevation: 8,
-  },
-  xl: {
-    shadowColor: "#16232E",
-    shadowOffset: { width: 0, height: 16 },
-    shadowOpacity: 0.18,
-    shadowRadius: 40,
-    elevation: 16,
-  },
-} as const;
+const themes = {
+  light: { colors: light, isDark: false },
+  dark: { colors: dark, isDark: true },
+};
+
+/** Colours that follow the phone's light or dark setting. */
+export function useUi() {
+  return themes[useColorScheme() === "dark" ? "dark" : "light"];
+}

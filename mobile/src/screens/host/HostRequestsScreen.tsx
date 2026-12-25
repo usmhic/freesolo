@@ -1,174 +1,90 @@
-import React, { useCallback, useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  TouchableOpacity,
-  RefreshControl,
-  ActivityIndicator,
-  Image,
-  Alert,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Colors, Fonts, Spacing, Radius, Shadow } from "../../theme";
-import { Card } from "../../components/UI";
-import { apiFetch } from "../../lib/api";
+import React, { type ReactNode, useCallback, useLayoutEffect, useState } from "react";
+import { Alert, View } from "react-native";
+import { Avatar, Button, IconButton, LoadFailed, Loading, Notice, Page, Pill, Refresh, Row, Section, T, Touch } from "../../components/ui";
+import { apiFetch, fetchData } from "../../lib/api";
+import { haptics } from "../../lib/haptics";
+import { BOOKING_STATUS } from "../../lib/listing";
+import type { JoinRequest } from "../../lib/types";
+import { useLoad, useReloadOnReturn } from "../../lib/use-load";
+import type { ScreenProps } from "../../navigation/types";
 
-interface JoinRequest {
-  id: string;
-  status: string;
-  seats: number;
-  message: string | null;
-  createdAt: string;
-  traveler: {
-    id: string; name: string | null; image: string | null; bio: string | null;
-    countriesVisited: number; memberSince: string;
-  };
-}
-
-export default function HostRequestsScreen({ navigation, route }: any) {
-  const { experienceId, title } = route.params;
-  const [rows, setRows] = useState<JoinRequest[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-  const [busy, setBusy] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    const { data, error } = await apiFetch<JoinRequest[]>(`/api/hosting/listings/${experienceId}/requests`);
-    if (error) Alert.alert("Couldn't load requests", error);
-    setRows(Array.isArray(data) ? data : []);
-    setLoading(false);
-    setRefreshing(false);
-  }, [experienceId]);
-
-  useEffect(() => { load(); }, [load]);
-
-  const decide = async (row: JoinRequest, action: "approve" | "decline") => {
-    setBusy(row.id);
-    const { error } = await apiFetch(`/api/hosting/requests/${row.id}/${action}`, { method: "POST", body: "{}" });
-    setBusy(null);
-    if (error) { Alert.alert("Something went wrong", error); return; }
-    load();
-  };
-
-  const confirmDecline = (row: JoinRequest) =>
-    Alert.alert("Decline request?", `${row.traveler.name ?? "This traveler"} will be told the group has been filled another way.`, [
-      { text: "Cancel", style: "cancel" },
-      { text: "Decline", style: "destructive", onPress: () => decide(row, "decline") },
-    ]);
-
-  const requests = rows.filter(r => r.status === "requested");
-  const group = rows.filter(r => r.status !== "requested");
-
-  const Person = ({ r, children }: { r: JoinRequest; children?: React.ReactNode }) => {
-    const since = new Date(r.traveler.memberSince);
-    return (
-      <Card style={styles.card}>
-        <TouchableOpacity style={styles.personRow} activeOpacity={0.7}
-          onPress={() => navigation.navigate("UserProfile", { userId: r.traveler.id })}>
-          {r.traveler.image ? (
-            <Image source={{ uri: r.traveler.image }} style={styles.avatar} />
-          ) : (
-            <View style={styles.avatarFallback}>
-              <Text style={styles.avatarInitial}>{(r.traveler.name ?? "T")[0].toUpperCase()}</Text>
-            </View>
-          )}
-          <View style={{ flex: 1 }}>
-            <Text style={styles.name}>{r.traveler.name ?? "FreeSolo member"}</Text>
-            <Text style={styles.meta}>
-              ✓ verified · {r.traveler.countriesVisited} countries
-              {!isNaN(since.getTime()) ? ` · member since ${since.toLocaleDateString(undefined, { month: "short", year: "numeric" })}` : ""}
-            </Text>
-          </View>
-          {r.status !== "requested" && (
-            <Text style={[styles.status, r.status === "confirmed" && { color: Colors.success }]}>
-              {r.status === "confirmed" ? "✓ Confirmed" : "Holding seat"}
-            </Text>
-          )}
-        </TouchableOpacity>
-        {r.traveler.bio ? <Text style={styles.bio}>{r.traveler.bio}</Text> : null}
-        {r.message ? <Text style={styles.message}>“{r.message}”</Text> : null}
-        {children}
-      </Card>
-    );
-  };
-
+function Traveler({ request, onOpen, children }: { request: JoinRequest; onOpen: () => void; children?: ReactNode }) {
+  const { traveler, message, status, seats } = request;
+  const countries = traveler.countriesVisited === 1 ? "1 country" : `${traveler.countriesVisited} countries`;
   return (
-    <SafeAreaView style={styles.safe}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-          <Text style={{ fontSize: 18 }}>←</Text>
-        </TouchableOpacity>
-        <Text style={styles.headerTitle} numberOfLines={1}>{title ?? "Your group"}</Text>
-        <TouchableOpacity onPress={() => navigation.navigate("GroupChat", { experienceId, title })} style={styles.viewBtn}>
-          <Text style={styles.viewText}>💬 Chat</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigation.navigate("ExperienceDetail", { experienceId })} style={styles.viewBtn}>
-          <Text style={styles.viewText}>View</Text>
-        </TouchableOpacity>
-      </View>
-
-      {loading ? (
-        <View style={styles.center}><ActivityIndicator color={Colors.clay} size="large" /></View>
-      ) : (
-        <ScrollView
-          contentContainerStyle={styles.scroll}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load(); }} tintColor={Colors.clay} />}
-        >
-          <Text style={styles.sectionTitle}>Asking to join ({requests.length})</Text>
-          {requests.length === 0 ? (
-            <Text style={styles.empty}>No one waiting right now. You'll get a notification when someone asks.</Text>
-          ) : requests.map(r => (
-            <Person key={r.id} r={r}>
-              <View style={styles.actions}>
-                <TouchableOpacity style={[styles.btn, styles.btnGhost]} disabled={busy === r.id} onPress={() => confirmDecline(r)}>
-                  <Text style={styles.btnGhostText}>Decline</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={[styles.btn, styles.btnPrimary]} disabled={busy === r.id} onPress={() => decide(r, "approve")}>
-                  {busy === r.id
-                    ? <ActivityIndicator color={Colors.paper} />
-                    : <Text style={styles.btnPrimaryText}>Welcome aboard</Text>}
-                </TouchableOpacity>
-              </View>
-            </Person>
-          ))}
-
-          <Text style={[styles.sectionTitle, { marginTop: Spacing.lg }]}>The group ({group.length})</Text>
-          {group.length === 0
-            ? <Text style={styles.empty}>Nobody has a seat yet.</Text>
-            : group.map(r => <Person key={r.id} r={r} />)}
-        </ScrollView>
-      )}
-    </SafeAreaView>
+    <Section>
+      <Touch onPress={onOpen} style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, borderRadius: 10 }}>
+        <Avatar name={traveler.name} image={traveler.image} size={48} />
+        <View style={{ flex: 1 }}>
+          <T kind="strong">{traveler.name ?? "FreeSolo member"}</T>
+          <T kind="small" tone="muted">
+            {countries} · since {new Date(traveler.memberSince).getFullYear()}{seats > 1 ? ` · ${seats} seats` : ""}
+          </T>
+        </View>
+        {status !== "requested" ? <Pill tone={BOOKING_STATUS[status].tone} style={{ alignSelf: "center" }}>{BOOKING_STATUS[status].label}</Pill> : null}
+      </Touch>
+      {message ? <T>“{message}”</T> : traveler.bio ? <T tone="muted">{traveler.bio}</T> : null}
+      {children}
+    </Section>
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.paper },
-  center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  header: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm },
-  backBtn: { width: 40, height: 40, backgroundColor: Colors.white, borderRadius: Radius.sm, alignItems: "center", justifyContent: "center", ...Shadow.sm },
-  headerTitle: { flex: 1, fontFamily: Fonts.bodyMedium, fontSize: 15, color: Colors.ink },
-  viewBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.full, borderWidth: 1.5, borderColor: Colors.sand },
-  viewText: { fontFamily: Fonts.bodyMedium, fontSize: 12, color: Colors.ink },
-  scroll: { paddingHorizontal: Spacing.lg, paddingBottom: 60 },
-  sectionTitle: { fontFamily: Fonts.bodySemiBold, fontSize: 11, letterSpacing: 0.8, textTransform: "uppercase", color: Colors.muted, marginBottom: 10, marginTop: Spacing.sm },
-  empty: { fontFamily: Fonts.body, fontSize: 13, color: Colors.muted, lineHeight: 19 },
-  card: { padding: 14, marginBottom: 10 },
-  personRow: { flexDirection: "row", alignItems: "center", gap: 12 },
-  avatar: { width: 44, height: 44, borderRadius: 22 },
-  avatarFallback: { width: 44, height: 44, borderRadius: 22, backgroundColor: Colors.clay, alignItems: "center", justifyContent: "center" },
-  avatarInitial: { fontFamily: Fonts.display, fontSize: 18, color: Colors.white },
-  name: { fontFamily: Fonts.bodyMedium, fontSize: 14, color: Colors.ink },
-  meta: { fontFamily: Fonts.body, fontSize: 11, color: Colors.muted, marginTop: 2 },
-  status: { fontFamily: Fonts.bodySemiBold, fontSize: 11, color: Colors.warning },
-  bio: { fontFamily: Fonts.body, fontSize: 13, color: Colors.ink, marginTop: 10, lineHeight: 19 },
-  message: { fontFamily: Fonts.displayItalic, fontSize: 14, color: Colors.ink, marginTop: 10, lineHeight: 20 },
-  actions: { flexDirection: "row", gap: 10, marginTop: 14 },
-  btn: { flex: 1, height: 44, borderRadius: Radius.md, alignItems: "center", justifyContent: "center" },
-  btnPrimary: { backgroundColor: Colors.ink },
-  btnPrimaryText: { fontFamily: Fonts.bodySemiBold, fontSize: 14, color: Colors.paper },
-  btnGhost: { borderWidth: 1.5, borderColor: Colors.sand },
-  btnGhostText: { fontFamily: Fonts.bodyMedium, fontSize: 14, color: Colors.ink },
-});
+export default function HostRequestsScreen({ navigation, route }: ScreenProps<"HostRequests">) {
+  const { experienceId, title } = route.params;
+  const [busy, setBusy] = useState<string | null>(null);
+  const load = useCallback(() => fetchData<JoinRequest[]>(`/api/hosting/listings/${experienceId}/requests`), [experienceId]);
+  const { data, error, refreshing, refresh, reload } = useLoad(load);
+  useReloadOnReturn(reload);
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      title: title ?? "Your group",
+      headerRight: () => (
+        <IconButton icon="chat" label="Group chat" onPress={() => navigation.navigate("GroupChat", { experienceId, title })} />
+      ),
+    });
+  }, [navigation, experienceId, title]);
+
+  if (!data) return error ? <LoadFailed error={error} onRetry={reload} /> : <Loading />;
+
+  const decide = async (request: JoinRequest, action: "approve" | "decline") => {
+    setBusy(request.id);
+    const { error: failed } = await apiFetch(`/api/hosting/requests/${request.id}/${action}`, { method: "POST", body: "{}" });
+    if (failed) {
+      haptics.error();
+      Alert.alert("That didn't work", failed);
+    } else haptics.success();
+    await reload();
+    setBusy(null);
+  };
+
+  const decline = (request: JoinRequest) =>
+    Alert.alert("Decline this request?", `${request.traveler.name ?? "This traveler"} will be told the group was filled another way.`, [
+      { text: "Cancel", style: "cancel" },
+      { text: "Decline", style: "destructive", onPress: () => void decide(request, "decline") },
+    ]);
+
+  const waiting = data.filter((r) => r.status === "requested");
+  const group = data.filter((r) => r.status !== "requested");
+  const open = (r: JoinRequest) => () => navigation.navigate("UserProfile", { userId: r.traveler.id });
+
+  return (
+    <Page refreshControl={<Refresh refreshing={refreshing} onRefresh={refresh} />}>
+      <T kind="heading">{waiting.length > 0 ? `${waiting.length} asking to join` : "Nobody is waiting"}</T>
+      {waiting.length === 0 ? <Notice icon="bell">You'll get an alert when someone asks.</Notice> : null}
+      {waiting.map((r) => (
+        <Traveler key={r.id} request={r} onOpen={open(r)}>
+          <View style={{ flexDirection: "row", gap: 10 }}>
+            <Button title="Decline" variant="quiet" disabled={busy === r.id} onPress={() => decline(r)} style={{ flex: 1 }} />
+            <Button title="Welcome" icon="check" busy={busy === r.id} onPress={() => void decide(r, "approve")} style={{ flex: 1 }} />
+          </View>
+        </Traveler>
+      ))}
+      <T kind="heading" style={{ marginTop: 8 }}>{group.length > 0 ? `${group.length} in the group` : "The group is empty"}</T>
+      {group.map((r) => <Traveler key={r.id} request={r} onOpen={open(r)} />)}
+      <Section>
+        <Row icon="trip" title="See the page travelers see" onPress={() => navigation.navigate("Listing", { experienceId })} />
+      </Section>
+    </Page>
+  );
+}

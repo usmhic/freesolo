@@ -1,175 +1,126 @@
 import React, { useState } from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Colors, Fonts, Spacing, Radius, Shadow } from "../../theme";
-import { Field, Button, Divider } from "../../components/UI";
+import { Alert, StyleSheet, View } from "react-native";
+import { Button, Field, Page, T } from "../../components/ui";
 import { useAuth } from "../../context/AuthContext";
+import { haptics } from "../../lib/haptics";
+import type { ScreenProps } from "../../navigation/types";
+import { Spacing, useUi } from "../../theme";
 
-const OTP_LENGTH = 6;
+const CODE_LENGTH = 6;
+type Busy = "send" | "verify" | "google" | "apple" | null;
 
-export default function SignInScreen({ navigation }: any) {
+/** Signing in swaps the whole app over by itself: see AppNavigator. */
+export default function SignInScreen({ navigation }: ScreenProps<"SignIn">) {
   const { requestOtp, verifyOtp, signInWithSocial } = useAuth();
-  const [step, setStep] = useState<"email" | "otp">("email");
+  const { colors } = useUi();
+  const [sent, setSent] = useState(false);
   const [email, setEmail] = useState("");
-  const [otp, setOtp] = useState("");
-  const [sending, setSending] = useState(false);
-  const [verifying, setVerifying] = useState(false);
-  const [social, setSocial] = useState<"google" | "apple" | null>(null);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState<Busy>(null);
 
-  const handleSendCode = async () => {
-    if (!email) return;
-    setSending(true);
-    const { error } = await requestOtp(email);
-    setSending(false);
+  const run = async (what: Exclude<Busy, null>, title: string, task: () => Promise<{ error: string | null }>) => {
+    setBusy(what);
+    const { error } = await task();
+    setBusy(null);
     if (error) {
-      Alert.alert("Couldn't send the code", error);
-      return;
+      haptics.error();
+      Alert.alert(title, error);
     }
-    setOtp("");
-    setStep("otp");
+    return !error;
   };
 
-  const handleVerify = async () => {
-    if (otp.length !== OTP_LENGTH) return;
-    setVerifying(true);
-    const { error } = await verifyOtp(email, otp);
-    setVerifying(false);
-    if (error) {
-      Alert.alert("That code didn't work", error);
-      return;
+  const send = async () => {
+    if (await run("send", "Couldn't send the code", () => requestOtp(email.trim()))) {
+      setCode("");
+      setSent(true);
     }
-    navigation.replace("TravelPlan");
   };
 
-  const handleSocial = async (provider: "google" | "apple") => {
-    setSocial(provider);
-    const { error } = await signInWithSocial(provider);
-    setSocial(null);
-    if (error) {
-      Alert.alert(`Couldn't continue with ${provider === "google" ? "Google" : "Apple"}`, error);
-      return;
-    }
-    navigation.replace("TravelPlan");
+  const verify = async (value: string) => {
+    if (await run("verify", "That code didn't work", () => verifyOtp(email.trim(), value))) haptics.success();
+    else setCode("");
   };
+
+  const enterCode = (text: string) => {
+    const digits = text.replace(/\D/g, "").slice(0, CODE_LENGTH);
+    setCode(digits);
+    // The last digit is the decision; a button would only repeat it.
+    if (digits.length === CODE_LENGTH && !busy) void verify(digits);
+  };
+
+  if (sent)
+    return (
+      <Page>
+        <T kind="title">Check your email</T>
+        <T tone="muted">
+          We sent a {CODE_LENGTH}-digit code to {email.trim()}. It works for 5 minutes.
+        </T>
+        <Field
+          label="Code"
+          value={code}
+          onChangeText={enterCode}
+          autoFocus
+          editable={busy !== "verify"}
+          keyboardType="number-pad"
+          autoComplete="one-time-code"
+          textContentType="oneTimeCode"
+          maxLength={CODE_LENGTH}
+          style={styles.code}
+        />
+        <Button title="Sign in" busy={busy === "verify"} disabled={code.length !== CODE_LENGTH} onPress={() => verify(code)} />
+        <Button title="Use a different email" variant="quiet" onPress={() => setSent(false)} />
+      </Page>
+    );
 
   return (
-    <SafeAreaView style={styles.safe}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-            <Text style={styles.backArrow}>←</Text>
-          </TouchableOpacity>
+    <Page>
+      <T kind="title">Welcome back</T>
+      <T tone="muted">No password here: we email you a code.</T>
+      <Field
+        label="Email"
+        placeholder="you@example.com"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoComplete="email"
+        textContentType="emailAddress"
+        returnKeyType="send"
+        onSubmitEditing={() => email.includes("@") && send()}
+      />
+      <Button title="Email me a code" busy={busy === "send"} disabled={!email.includes("@")} onPress={send} />
 
-          <Text style={styles.tag}>Welcome back</Text>
-          <Text style={styles.heading}>Sign in to{"\n"}FreeSolo</Text>
+      <View style={styles.or}>
+        <View style={[styles.line, { backgroundColor: colors.line }]} />
+        <T kind="small" tone="muted">or</T>
+        <View style={[styles.line, { backgroundColor: colors.line }]} />
+      </View>
 
-          {step === "email" && (
-            <>
-              <Field
-                label="Email"
-                placeholder="you@example.com"
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-              <Button
-                label={sending ? "Sending code…" : "Send sign-in code"}
-                onPress={handleSendCode}
-                loading={sending}
-                disabled={!email}
-              />
-            </>
-          )}
-
-          {step === "otp" && (
-            <>
-              <Text style={styles.helper}>
-                We sent a {OTP_LENGTH}-digit code to {email}. It expires in 5 minutes.
-              </Text>
-              <Field
-                label={`${OTP_LENGTH}-digit code`}
-                placeholder="••••••"
-                value={otp}
-                onChangeText={(t) => setOtp(t.replace(/\D/g, "").slice(0, OTP_LENGTH))}
-                keyboardType="numeric"
-              />
-              <Button
-                label={verifying ? "Verifying…" : "Verify and sign in"}
-                onPress={handleVerify}
-                loading={verifying}
-                disabled={otp.length !== OTP_LENGTH}
-              />
-              <TouchableOpacity
-                onPress={() => { setStep("email"); setOtp(""); }}
-                style={styles.linkBtn}
-              >
-                <Text style={styles.linkText}>Use a different email</Text>
-              </TouchableOpacity>
-            </>
-          )}
-
-          <Divider label="or continue with" />
-
-          <Button
-            label={social === "google" ? "Redirecting…" : "Continue with Google"}
-            variant="google"
-            icon="G"
-            loading={social === "google"}
-            disabled={social !== null}
-            onPress={() => handleSocial("google")}
-          />
-          <Button
-            label={social === "apple" ? "Redirecting…" : "Continue with Apple"}
-            variant="google"
-            icon=""
-            loading={social === "apple"}
-            disabled={social !== null}
-            onPress={() => handleSocial("apple")}
-          />
-
-          <TouchableOpacity onPress={() => navigation.navigate("Apply")} style={styles.footer}>
-            <Text style={styles.footerText}>
-              Not on FreeSolo yet?{" "}
-              <Text style={styles.footerLink}>Apply to join</Text>
-            </Text>
-          </TouchableOpacity>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+      <Button
+        title="Continue with Apple"
+        variant="quiet"
+        busy={busy === "apple"}
+        disabled={busy !== null}
+        onPress={() => run("apple", "Couldn't continue with Apple", () => signInWithSocial("apple"))}
+      />
+      <Button
+        title="Continue with Google"
+        variant="quiet"
+        busy={busy === "google"}
+        disabled={busy !== null}
+        onPress={() => run("google", "Couldn't continue with Google", () => signInWithSocial("google"))}
+      />
+      <T kind="small" tone="accent" center accessibilityRole="link" onPress={() => navigation.replace("Apply")} style={styles.link}>
+        Not a member yet? Apply to join
+      </T>
+    </Page>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.paper },
-  scroll: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.md, paddingBottom: 60 },
-  backBtn: {
-    width: 40, height: 40, backgroundColor: Colors.white,
-    borderRadius: Radius.sm, alignItems: "center", justifyContent: "center",
-    marginBottom: Spacing.xl, ...Shadow.sm,
-  },
-  backArrow: { fontSize: 18, color: Colors.ink },
-  tag: {
-    fontFamily: Fonts.bodySemiBold, fontSize: 11, letterSpacing: 1,
-    textTransform: "uppercase", color: Colors.clay, marginBottom: 8,
-  },
-  heading: {
-    fontFamily: Fonts.display, fontSize: 32, color: Colors.ink,
-    lineHeight: 40, letterSpacing: -0.5, marginBottom: Spacing.xl,
-  },
-  helper: { fontFamily: Fonts.body, fontSize: 13, color: Colors.muted, marginBottom: Spacing.md, lineHeight: 19 },
-  linkBtn: { alignItems: "center", marginTop: -Spacing.xs, marginBottom: Spacing.sm },
-  linkText: { fontFamily: Fonts.body, fontSize: 12, color: Colors.muted, textDecorationLine: "underline" },
-  footer: { alignItems: "center", marginTop: Spacing.md },
-  footerText: { fontFamily: Fonts.body, fontSize: 13, color: Colors.muted },
-  footerLink: { fontFamily: Fonts.bodySemiBold, color: Colors.ink, textDecorationLine: "underline" },
+  code: { fontSize: 28, letterSpacing: 10, textAlign: "center", minHeight: 64, fontVariant: ["tabular-nums"] },
+  or: { flexDirection: "row", alignItems: "center", gap: 12, marginVertical: Spacing.xs },
+  line: { flex: 1, height: StyleSheet.hairlineWidth },
+  link: { paddingVertical: 12, fontWeight: "600" },
 });
