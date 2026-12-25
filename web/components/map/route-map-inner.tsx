@@ -2,8 +2,7 @@
 
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
-import { useEffect, useMemo, useRef } from "react";
-import { MapContainer, Marker, Polyline, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 
 export interface MapStop {
@@ -65,51 +64,7 @@ function fitTo(map: L.Map, stops: MapStop[], line?: [number, number][] | null, m
   else map.fitBounds(L.latLngBounds(pts), { padding: [48, 48], maxZoom });
 }
 
-function FitBounds({ stops, line, maxZoom }: { stops: MapStop[]; line?: [number, number][] | null; maxZoom?: number }) {
-  const map = useMap();
-  // Refit only when the set of stops changes, not on every re-render.
-  const key = stops.map((s) => `${s.lat.toFixed(4)},${s.lng.toFixed(4)}`).join("|");
-  useEffect(() => {
-    fitTo(map, stops, line, maxZoom);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, map]);
-  return null;
-}
-
-function ClickHandler({ onMapClick }: { onMapClick?: (lat: number, lng: number) => void }) {
-  useMapEvents({
-    click(e) {
-      onMapClick?.(e.latlng.lat, e.latlng.lng);
-    },
-  });
-  return null;
-}
-
-/**
- * Keeps Leaflet's size in sync with its container (panels, sheets) and, when
- * the map was hidden and becomes visible (the phone Map tab), frames the route.
- */
-function ResizeWatcher({ stops, line, maxZoom }: { stops: MapStop[]; line?: [number, number][] | null; maxZoom?: number }) {
-  const map = useMap();
-  const latest = useRef({ stops, line, maxZoom });
-  useEffect(() => {
-    latest.current = { stops, line, maxZoom };
-  });
-  useEffect(() => {
-    const el = map.getContainer();
-    let wasHidden = el.clientWidth === 0 || el.clientHeight === 0;
-    const ro = new ResizeObserver(() => {
-      map.invalidateSize();
-      const hidden = el.clientWidth === 0 || el.clientHeight === 0;
-      if (wasHidden && !hidden) fitTo(map, latest.current.stops, latest.current.line, latest.current.maxZoom);
-      wasHidden = hidden;
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [map]);
-  return null;
-}
-
+/** A route on a Leaflet map. Leaflet draws outside React, so each effect below keeps one layer in step with the props. */
 export default function RouteMapInner({
   stops,
   line,
@@ -123,6 +78,45 @@ export default function RouteMapInner({
 }: RouteMapProps) {
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
+  const [map, setMap] = useState<L.Map | null>(null);
+  const markers = useRef<L.Marker[]>([]);
+  // The newest props, for handlers and effects that must not run again on every render.
+  const latest = useRef({ stops, line, activeIndex, onMapClick, onStopClick, fitMaxZoom });
+  useEffect(() => {
+    latest.current = { stops, line, activeIndex, onMapClick, onStopClick, fitMaxZoom };
+  });
+
+  // Creates the map when its element appears and removes it with the element.
+  const container = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!el) return;
+      const created = L.map(el, {
+        center: [39.5, -8.0],
+        zoom: 6,
+        scrollWheelZoom: interactive,
+        dragging: interactive,
+        zoomControl: interactive,
+      });
+      created.on("click", (e) => latest.current.onMapClick?.(e.latlng.lat, e.latlng.lng));
+      setMap(created);
+      return () => {
+        created.remove();
+        setMap(null);
+      };
+    },
+    [interactive]
+  );
+
+  useEffect(() => {
+    if (!map) return;
+    const tiles = L.tileLayer(dark ? TILES.dark : TILES.light, {
+      attribution: ATTRIBUTION,
+      subdomains: "abcd",
+      maxZoom: 19,
+    }).addTo(map);
+    return () => void tiles.remove();
+  }, [map, dark]);
+
   const positions = useMemo(
     () =>
       line && line.length > 1
@@ -130,48 +124,72 @@ export default function RouteMapInner({
         : stops.map((s) => [s.lat, s.lng] as [number, number]),
     [line, stops]
   );
-  const center: [number, number] = stops[0] ? [stops[0].lat, stops[0].lng] : [39.5, -8.0];
+  useEffect(() => {
+    if (!map || positions.length < 2) return;
+    const outline = L.polyline(positions, { color: "#ffffff", weight: 9, opacity: 0.9 }).addTo(map);
+    const route = L.polyline(positions, {
+      color: "#FF6D1D",
+      weight: 5,
+      opacity: 1,
+      dashArray: estimated ? "2 10" : undefined,
+      lineCap: "round",
+    }).addTo(map);
+    return () => {
+      outline.remove();
+      route.remove();
+    };
+  }, [map, positions, estimated]);
+
+  // Markers are rebuilt only when a stop is added, moved or renamed.
+  const markersKey = JSON.stringify(stops.map((s) => [s.name, s.lat, s.lng]));
+  useEffect(() => {
+    if (!map) return;
+    const created = latest.current.stops.map((s, i) => {
+      // Text, not HTML: people name their own stops.
+      const name = document.createElement("span");
+      name.textContent = s.name;
+      return L.marker([s.lat, s.lng], { icon: stopIcon(i + 1, latest.current.activeIndex === i) })
+        .bindTooltip(name, { direction: "top", offset: [0, -14] })
+        .on("click", () => latest.current.onStopClick?.(i))
+        .addTo(map);
+    });
+    markers.current = created;
+    return () => created.forEach((marker) => marker.remove());
+  }, [map, markersKey]);
+  useEffect(() => {
+    markers.current.forEach((marker, i) => marker.setIcon(stopIcon(i + 1, activeIndex === i)));
+  }, [activeIndex]);
+
+  // Frames the route when the set of stops changes, not on every render.
+  const placesKey = stops.map((s) => `${s.lat.toFixed(4)},${s.lng.toFixed(4)}`).join("|");
+  useEffect(() => {
+    if (map) fitTo(map, latest.current.stops, latest.current.line, latest.current.fitMaxZoom);
+  }, [map, placesKey]);
+
+  // Keeps Leaflet's size in sync with its container (panels, sheets) and, when
+  // the map was hidden and becomes visible (the phone Map tab), frames the route.
+  useEffect(() => {
+    if (!map) return;
+    const el = map.getContainer();
+    let wasHidden = el.clientWidth === 0 || el.clientHeight === 0;
+    const ro = new ResizeObserver(() => {
+      map.invalidateSize();
+      const hidden = el.clientWidth === 0 || el.clientHeight === 0;
+      if (wasHidden && !hidden) fitTo(map, latest.current.stops, latest.current.line, latest.current.fitMaxZoom);
+      wasHidden = hidden;
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [map]);
 
   return (
-    <MapContainer
-      center={center}
-      zoom={stops.length ? 9 : 6}
-      scrollWheelZoom={interactive}
-      dragging={interactive}
-      zoomControl={interactive}
-      // `isolate` keeps Leaflet's internal z-indexes (400+) from painting over the sticky header.
+    // The outer element carries the classes that change: Leaflet adds its own to the inner one.
+    // `isolate` keeps Leaflet's internal z-indexes (400+) from painting over the sticky header.
+    <div
       className={["isolate", className, dark && FILTER_DARK_TILES ? "map-tiles-dark" : ""].filter(Boolean).join(" ")}
       style={{ height: "100%", width: "100%" }}
     >
-      <TileLayer
-        key={resolvedTheme}
-        url={dark ? TILES.dark : TILES.light}
-        attribution={ATTRIBUTION}
-        subdomains="abcd"
-        maxZoom={19}
-      />
-      {positions.length > 1 && (
-        <>
-          <Polyline positions={positions} pathOptions={{ color: "#ffffff", weight: 9, opacity: 0.9 }} />
-          <Polyline
-            positions={positions}
-            pathOptions={{ color: "#FF6D1D", weight: 5, opacity: 1, dashArray: estimated ? "2 10" : undefined, lineCap: "round" }}
-          />
-        </>
-      )}
-      {stops.map((s, i) => (
-        <Marker
-          key={`${i}-${s.lat}-${s.lng}`}
-          position={[s.lat, s.lng]}
-          icon={stopIcon(i + 1, activeIndex === i)}
-          eventHandlers={onStopClick ? { click: () => onStopClick(i) } : undefined}
-        >
-          <Tooltip direction="top" offset={[0, -14]}>{s.name}</Tooltip>
-        </Marker>
-      ))}
-      <FitBounds stops={stops} line={line} maxZoom={fitMaxZoom} />
-      <ClickHandler onMapClick={onMapClick} />
-      <ResizeWatcher stops={stops} line={line} maxZoom={fitMaxZoom} />
-    </MapContainer>
+      <div ref={container} style={{ height: "100%", width: "100%" }} />
+    </div>
   );
 }
