@@ -27,6 +27,6 @@ export default {
         await page.waitForTimeout(500);
       },
     },
-    { name: 'phone-sky', device: 'phone', path: () => '/sky' },
+    { name: 'phone-passport', device: 'phone', path: () => '/passport' },
   ],
 };

@@ -41,7 +41,7 @@ public interface LessonProgressRepository extends JpaRepository<LessonProgress, 
     @Query("select count(distinct p.userId) from LessonProgress p where p.solvedAt >= :since")
     long players(@Param("since") LocalDateTime since);
 
-    /** All-time stardust for these players, so the ranking can show each one's star rank. */
+    /** All-time miles (stardust) for these players, so the ranking can show each one's travel rank. */
     @Query("select p.userId as userId, sum(p.stardust) as stardust, count(p) as solved, count(distinct p.cityId) as cities "
             + "from LessonProgress p where p.userId in :ids group by p.userId")
     List<Total> allTime(@Param("ids") Collection<String> ids);

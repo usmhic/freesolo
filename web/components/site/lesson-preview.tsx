@@ -1,5 +1,6 @@
 import { Check, Lightbulb, MapPin, Sparkles } from "lucide-react";
-import { StarOrb } from "@/components/play/star-badge";
+import { RankBadge } from "@/components/play/rank-badge";
+import { MILES_ICON } from "@/lib/play";
 import type { Dict } from "@/lib/i18n/dictionaries/en";
 
 /** A static preview of a mission for the landing page (markup, not a screenshot). */
@@ -10,7 +11,7 @@ export function LessonPreview({ t }: { t: Dict["home"] }) {
       <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface shadow-2xl">
         <div className="flex items-center justify-between border-b border-line px-5 py-3 text-xs">
           <span className="font-semibold text-ink-soft">{t.previewCity}</span>
-          <span className="inline-flex items-center gap-1.5 font-semibold text-ink"><StarOrb rankKey="protostar" size={18} /> ✨ 250</span>
+          <span className="inline-flex items-center gap-1.5 font-semibold text-ink"><RankBadge rankKey="wanderer" size={18} /> {MILES_ICON} 250</span>
         </div>
         <div className="relative h-44 overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -18,7 +19,7 @@ export function LessonPreview({ t }: { t: Dict["home"] }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
           <div className="absolute start-4 top-3 flex gap-2 text-[11px] font-semibold">
             <span className="rounded-full bg-sunset px-2.5 py-1 text-white">1886</span>
-            <span className="rounded-full bg-black/40 px-2.5 py-1 text-white backdrop-blur">✨ 100</span>
+            <span className="rounded-full bg-black/40 px-2.5 py-1 text-white backdrop-blur">{MILES_ICON} 100</span>
           </div>
           <div className="absolute inset-x-4 bottom-3 text-white">
             <p className="font-display text-xl font-extrabold leading-tight drop-shadow">{t.previewTitle}</p>

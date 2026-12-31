@@ -8,7 +8,7 @@ export async function SiteFooter() {
     {
       title: t.play,
       links: [
-        ["/play", t.playCity], ["/sky", t.sky], ["/ranking", t.ranking], ["/trips", t.trips], ["/planner", t.planner],
+        ["/play", t.playCity], ["/passport", t.passport], ["/ranking", t.ranking], ["/trips", t.trips], ["/planner", t.planner],
       ],
     },
     { title: t.membership, links: [["/apply", t.apply], ["/apply/status", t.status], ["/sign-in", t.signIn]] },

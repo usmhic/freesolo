@@ -20,7 +20,7 @@ mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch();
 
-async function shot(name, path, { mobile = false, auth = false, lang } = {}) {
+async function shot(name, path, { mobile = false, auth = false, lang, before } = {}) {
   if (auth && !token) return console.log("skip", name, "(no TOKEN)");
   const context = await browser.newContext({
     viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
@@ -29,6 +29,7 @@ async function shot(name, path, { mobile = false, auth = false, lang } = {}) {
     hasTouch: mobile,
     colorScheme: "light",
     locale: "en-US",
+    reducedMotion: "reduce",
   });
   const cookies = [];
   if (auth) cookies.push({ name: "freesolo-token", value: token, url: base });
@@ -37,6 +38,7 @@ async function shot(name, path, { mobile = false, auth = false, lang } = {}) {
   const page = await context.newPage();
   await page.goto(base + path, { waitUntil: "networkidle" }).catch(() => {});
   await page.waitForTimeout(1500);
+  if (before) await before(page);
   await page.screenshot({ path: `${out}/${name}.png` });
   console.log("saved", name);
   await context.close();
@@ -49,6 +51,16 @@ await shot("play", "/play");
 await shot("play-city", "/play/tangier", { auth: true });
 await shot("play-lesson", "/play/lessons/tangier-grand-socco", { auth: true });
 await shot("play-lesson-mobile", "/play/lessons/tangier-grand-socco", { auth: true, mobile: true });
+await shot("play-solved", "/play/lessons/tangier-grand-socco", {
+  before: async (page) => {
+    await page.locator("main input").first().fill("9 April 1947");
+    await page.locator("main button[type=submit]").first().click();
+    await page.waitForTimeout(2000);
+  },
+});
+await shot("passport", "/passport", { auth: true });
+await shot("passport-mobile", "/passport", { auth: true, mobile: true });
+await shot("ranking", "/ranking");
 await shot("trips", "/trips");
 await shot("trips-mobile", "/trips", { mobile: true });
 if (trip) await shot("trip", `/trips/${trip}`);

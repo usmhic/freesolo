@@ -8,8 +8,8 @@
 
 FreeSolo is an open-source app for people who travel alone. Tell it where you're going and it turns
 the city into a walk of short history missions: look closely at a real place, answer the challenge,
-and unlock the sourced story of what happened there. Earn stardust, climb from Nebula to Black Hole,
-and when you want company, join a small group trip with other solo travelers.
+and unlock the sourced story of what happened there. Earn miles, collect a stamp in your passport
+for every place, climb from Day Tripper to Cartographer, and when you want company, join a small group trip with other solo travelers.
 
 The whole stack (API, web app, mobile app, game content and deployment files) is open source under the
 [AGPL](./LICENSE) and runs on your machine with one command. Contributions are welcome.
@@ -64,6 +64,14 @@ The whole stack (API, web app, mobile app, game content and deployment files) is
     <td align="center"><sub>A mission, solved on the spot</sub></td>
   </tr>
   <tr>
+    <td><img src="./docs/images/screenshots/play-solved.webp" alt="A solved mission: a new passport stamp and a new travel rank" /></td>
+    <td><img src="./docs/images/screenshots/passport.webp" alt="My passport: travel rank, miles and a page of stamps for each city" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Solved: a new stamp and a new rank</sub></td>
+    <td align="center"><sub>My passport, city by city</sub></td>
+  </tr>
+  <tr>
     <td><img src="./docs/images/screenshots/trips.webp" alt="Group trips list" /></td>
     <td><img src="./docs/images/screenshots/admin.webp" alt="Admin dashboard" /></td>
   </tr>
@@ -76,18 +84,20 @@ The whole stack (API, web app, mobile app, game content and deployment files) is
 <p align="center">
   <img src="./docs/images/screenshots/landing-mobile.webp" alt="Landing page on a phone" width="24%" />
   <img src="./docs/images/screenshots/play-lesson-mobile.webp" alt="A mission on a phone" width="24%" />
+  <img src="./docs/images/screenshots/passport-mobile.webp" alt="My passport on a phone" width="24%" />
   <img src="./docs/images/screenshots/trips-mobile.webp" alt="Group trips on a phone" width="24%" />
   <br />
   <sub>On a phone</sub>
 </p>
 
 <details>
-<summary>More screenshots: Arabic, a trip page, admin listings and the help center</summary>
+<summary>More screenshots: Arabic, a trip page, the ranking, admin listings and the help center</summary>
 
 | | |
 |---|---|
 | ![Landing page in Arabic, right to left](./docs/images/screenshots/landing-ar.webp) | ![A group trip page](./docs/images/screenshots/trip.webp) |
-| ![Admin experiences list](./docs/images/screenshots/admin-experiences.webp) | ![Help center](./docs/images/screenshots/help.webp) |
+| ![Global ranking](./docs/images/screenshots/ranking.webp) | ![Admin experiences list](./docs/images/screenshots/admin-experiences.webp) |
+| ![Help center](./docs/images/screenshots/help.webp) | |
 
 </details>
 
@@ -103,7 +113,8 @@ retake them.
 2. **Get your journey.** The city's missions, ordered into a walk and split across your days.
 3. **Solve on the spot.** Type what you found or snap a photo. Answers are matched, and with AI
    checking switched on, your own words, other languages and photos count too.
-4. **Learn and light a star.** The sourced story unlocks, you earn stardust, and your sky fills up.
+4. **Learn and get stamped.** The sourced story unlocks, you earn miles, and your passport gets a
+   stamp. Stamp every mission in a city and you're a local there.
 
 Playable now: Tangier, Porto, Córdoba, Rotterdam and Salzburg. The first missions in every city
 are free with no account, and city packs unlock the rest (free during the pilot). Play in English,
@@ -116,7 +127,7 @@ explains how to add a city or a mission.
 
 | Part | Highlights |
 |---|---|
-| Web | The game (Play, missions, My sky, ranking), group trip pages with route maps, a route planner and a Fumadocs help center |
+| Web | The game (Play, missions, My passport, ranking), group trip pages with route maps, a route planner and a Fumadocs help center |
 | Admin | Applications, businesses, experiences, bookings, reviews, users, media, email campaigns and the Swagger reference |
 | Mobile | Expo app built on native iOS and Android components, in light and dark: trip and experience feed, routes, hosting and join requests, group chat, maps and notifications |
 | API | Spring Boot REST API, the only owner of auth, business rules and the PostgreSQL schema |

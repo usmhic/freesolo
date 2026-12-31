@@ -7,7 +7,7 @@ import { api } from "@/lib/browser-api";
 import { useI18n } from "@/lib/i18n/client";
 import { readGuest, serverGuest, solvedIn, subscribeGuest, cityGradient, type CitySummary } from "@/lib/play";
 import { CityCard } from "./city-card";
-import { RankChip } from "./star-badge";
+import { RankChip } from "./rank-badge";
 import { usePlayer } from "./use-player";
 import { SectionHeading } from "@/components/site/section-heading";
 
@@ -38,7 +38,7 @@ export function PlayGallery({ signedIn }: { signedIn: boolean }) {
         eyebrow={t.play.eyebrow}
         title={<>{t.play.titleA} <span className="text-sunset">{t.play.titleB}</span></>}
         lead={t.play.lead}
-        action={rank && <RankChip rankKey={rank.key} stardust={player.stardust} />}
+        action={rank && <RankChip rankKey={rank.key} miles={player.stardust} />}
       />
 
       {current && (

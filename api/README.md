@@ -103,14 +103,14 @@ Require a valid JWT. See controllers for the full list. The group-trip flow:
 | `POST` | `/api/routing/directions` | Route through `[lng, lat]` stops for a travel mode (public, 20/min per client); `estimated: true` when no OpenRouteService key is set |
 | `GET`/`POST` | `/api/plans` | The member's saved journey plans; the API computes the route on save |
 | `GET`/`PUT`/`DELETE` | `/api/plans/{id}` | One plan (owner only) |
-| `GET` | `/api/play/ranks` | The star ladder, Nebula to Black Hole (public) |
+| `GET` | `/api/play/ranks` | The travel ranks, Day Tripper to Cartographer (public) |
 | `GET` | `/api/play/cities`, `/api/play/cities/{id}` | Playable cities and their levels; never the answers or stories (public) |
 | `POST` | `/api/play/cities/{id}/unlock` | Unlock a city pack (signed in; free during the pilot) |
 | `GET` | `/api/play/lessons/{id}` | A level's challenge and hints, plus its story once the player has solved it (public for free levels) |
-| `POST` | `/api/play/lessons/{id}/attempts` | Check an answer or photo; returns the story and stardust when correct (15/min per client) |
+| `POST` | `/api/play/lessons/{id}/attempts` | Check an answer or photo; returns the story and the miles earned (`stardustEarned`) when correct (15/min per client) |
 | `POST` | `/api/play/journeys` | Order a city's levels into a walk split over the trip's days (public) |
-| `GET` | `/api/play/me` | The player's stardust, rank, solved levels and unlocked cities |
-| `GET` | `/api/play/leaderboard?period=all\|week` | Global ranking: top 50 by stardust, plus your own position when signed in (public) |
+| `GET` | `/api/play/me` | The player's miles (`stardust`), travel rank, solved levels and unlocked cities |
+| `GET` | `/api/play/leaderboard?period=all\|week` | Global ranking: top 50 by miles, plus your own position when signed in (public) |
 | `PUT`/`DELETE` | `/api/hosting/listings/{id}/route` | Show one of your plans' routes on a listing you host |
 | `GET` | `/api/experiences/{id}/chat` | Group chat, oldest first. Poll with `after=<newest createdAt>`; replies overlap by a minute, so dedupe by `id` |
 | `POST` | `/api/experiences/{id}/chat` | Post to the group chat (host and travelers holding a seat) |

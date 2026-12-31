@@ -9,11 +9,12 @@ import {
   MapPinned,
   ScrollText,
   Sparkles,
+  Stamp,
   Users,
 } from "lucide-react";
 import { ListingCard } from "@/components/listing-card";
 import { CityCard } from "@/components/play/city-card";
-import { StarOrb } from "@/components/play/star-badge";
+import { RankBadge } from "@/components/play/rank-badge";
 import { LessonPreview } from "@/components/site/lesson-preview";
 import { fill } from "@/lib/i18n/config";
 import { getDictionary, getLang } from "@/lib/i18n/server";
@@ -27,7 +28,7 @@ export const revalidate = 60;
 
 const STEP_ICONS = [MapPinned, Footprints, Camera, Sparkles];
 const WHY_ICONS = [MapPinned, Library, BookOpenCheck, Users];
-const RANK_KEYS = ["nebula", "protostar", "white-dwarf", "red-giant", "blue-giant", "supernova", "black-hole"] as const;
+const RANK_KEYS = ["day-tripper", "wanderer", "backpacker", "pathfinder", "trailblazer", "globetrotter", "cartographer"] as const;
 
 export default async function HomePage() {
   const lang = await getLang();
@@ -120,23 +121,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Star ladder ──────────────────────────────────────────────────── */}
+      {/* ── Travel ranks ──────────────────────────────────────────────────── */}
       <section className="bg-navy py-14 text-white sm:py-24 dark:bg-navy-deep">
         <div className="container-page">
           <SectionHeading eyebrow={t.rankEyebrow} title={t.rankTitle} lead={t.rankLead} dark />
           <ol className="-mx-4 mt-8 flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:mx-0 sm:mt-12 sm:gap-4 sm:px-0 lg:grid lg:grid-cols-7 lg:overflow-visible">
             {RANK_KEYS.map((key, i) => (
               <li key={key} className="flex min-w-32 snap-start flex-col items-center rounded-3xl border border-white/10 bg-white/5 px-3 py-6 text-center">
-                <StarOrb rankKey={key} size={44 + i * 4} />
+                <RankBadge rankKey={key} size={44 + i * 4} />
                 <span className="mt-4 font-display font-bold">{dict.ranks[key].name}</span>
                 <span className="mt-1 text-xs text-white/60">{fill(t.rankN, { n: i + 1 })}</span>
               </li>
             ))}
           </ol>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/play" className="btn-primary px-6 py-3">{t.firstStardust} <ArrowRight className="size-4" /></Link>
-            <Link href="/sky" className="btn border border-white/30 px-6 py-3 text-white hover:bg-white/10">
-              <Sparkles className="size-4" /> {t.seeSky}
+            <Link href="/play" className="btn-primary px-6 py-3">{t.firstMiles} <ArrowRight className="size-4" /></Link>
+            <Link href="/passport" className="btn border border-white/30 px-6 py-3 text-white hover:bg-white/10">
+              <Stamp className="size-4" /> {t.seePassport}
             </Link>
           </div>
         </div>

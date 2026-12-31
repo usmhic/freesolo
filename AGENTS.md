@@ -8,7 +8,7 @@ Humans should also read [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 FreeSolo is an open-source history game for the city you're in, with small
 group trips for solo travelers. Players solve levels tied to real places, earn
-stardust and climb star ranks; hosts run trips and experiences that members
+miles (the API field is still `stardust`), collect passport stamps and climb travel ranks; hosts run trips and experiences that members
 join. Maintained by usmhic, AGPL-3.0-or-later with a commercial option (`LICENSING.md`).
 
 ## Map

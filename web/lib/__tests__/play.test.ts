@@ -2,17 +2,17 @@ import { describe, expect, it } from "vitest";
 import { guestStardust, rankFor, rankProgress, solvedIn, thumb, type Rank } from "@/lib/play";
 
 const ranks: Rank[] = [
-  { key: "nebula", name: "Nebula", minStardust: 0, nextAt: 300, nextName: "Star" },
-  { key: "star", name: "Star", minStardust: 300, nextAt: 1000, nextName: "Black Hole" },
-  { key: "black-hole", name: "Black Hole", minStardust: 1000, nextAt: null, nextName: null },
+  { key: "day-tripper", name: "Day Tripper", minStardust: 0, nextAt: 300, nextName: "Backpacker" },
+  { key: "backpacker", name: "Backpacker", minStardust: 300, nextAt: 1000, nextName: "Cartographer" },
+  { key: "cartographer", name: "Cartographer", minStardust: 1000, nextAt: null, nextName: null },
 ];
 
 describe("ranks", () => {
   it("finds the highest rank reached", () => {
-    expect(rankFor(0, ranks)?.key).toBe("nebula");
-    expect(rankFor(299, ranks)?.key).toBe("nebula");
-    expect(rankFor(300, ranks)?.key).toBe("star");
-    expect(rankFor(5000, ranks)?.key).toBe("black-hole");
+    expect(rankFor(0, ranks)?.key).toBe("day-tripper");
+    expect(rankFor(299, ranks)?.key).toBe("day-tripper");
+    expect(rankFor(300, ranks)?.key).toBe("backpacker");
+    expect(rankFor(5000, ranks)?.key).toBe("cartographer");
     expect(rankFor(10, [])).toBeNull();
   });
 

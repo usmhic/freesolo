@@ -8,7 +8,7 @@ know you've got it before moving on.
 Budget an afternoon. You need Docker with Compose v2, Node 24 and a terminal.
 Java 21 and Maven help in levels 5 and 6 but aren't required before then.
 
-Score yourself as you go: each level is worth stardust, just like the game. ✨
+Score yourself as you go: each level is worth miles, just like the game. ✈️
 
 | Level | You'll learn | ✨ |
 | --- | --- | --- |

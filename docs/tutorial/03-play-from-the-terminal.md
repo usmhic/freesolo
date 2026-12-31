@@ -19,7 +19,7 @@ curl -s -X POST http://localhost:8080/api/play/lessons/porto-sao-bento/attempts 
   -d '{"answer": "Ceuta", "hintsUsed": 0}'
 ```
 
-You get `"correct": true`, the story behind the tiles, and stardust. Try a
+You get `"correct": true`, the story behind the tiles, and the miles you earned (`stardustEarned`). Try a
 wrong answer, then try it in French by adding `?lang=fr` to the URL.
 
 > 🕵️ Cheat code: every accepted answer lives in the repository, in

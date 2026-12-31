@@ -42,7 +42,7 @@ export default {
             ],
             [
               'db',
-              'For a signed-in player, the stardust is saved. A guest’s stays in the browser.',
+              'For a signed-in player, the miles are saved. A guest’s stay in the browser.',
             ],
           ],
         },

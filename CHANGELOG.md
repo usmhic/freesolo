@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The game has a travel theme. Points are **miles** (✈️), and the seven ranks are Day Tripper,
+  Wanderer, Backpacker, Pathfinder, Trailblazer, Globetrotter and Cartographer, in all four
+  languages, with the same thresholds as before. "My sky" is now **My passport** at `/passport`: a
+  page per city with a stamp for every solved mission (`/sky` redirects there). Rank keys in
+  `GET /api/play/ranks` and in rank objects change to the new names (`day-tripper` … `cartographer`);
+  the JSON fields `stardust`, `minStardust` and `stardustEarned` keep their names.
+- Solving a mission drops a stamp with its year, and each city shows how many stamps are left
+  before you're a local there.
+
 - The mobile app is rebuilt on the phone's own components: native tab bar, headers, search, sheets,
   segments, date and time pickers, icons and haptics. It follows the phone's light or dark setting and
   text size, has one design throughout, and asks only for location and notifications (the camera,
@@ -29,6 +38,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A request body the API can't read, such as an attempt without `hintsUsed`, now answers 400
+  instead of 500.
 - Mobile: applications could never be sent (the API needs a name, which the app didn't ask for), photo
   uploads always failed, notifications stayed unread, the map's category filter did nothing, finished
   bookings offered a review again, other members' profiles crashed, and shared links pointed to a page

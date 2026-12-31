@@ -25,7 +25,7 @@ public final class ModuleCatalog {
             new Module("planning", DomainSchemas.PLANNING,
                     "Members' saved journey plans: stops, travel mode, and computed routes", List.of("identity")),
             new Module("play", DomainSchemas.PLAY,
-                    "City history game: lesson progress, stardust, star ranks, and unlocked city packs", List.of("identity"))
+                    "City history game: lesson progress, miles (stored as stardust), travel ranks, and unlocked city packs", List.of("identity"))
     );
 
     private ModuleCatalog() {

@@ -18,7 +18,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
- * The global ranking: players ordered by the stardust they've earned, all
+ * The global ranking: players ordered by the miles (stardust) they've earned, all
  * time or over the last seven days. Only signed-in players are ranked.
  */
 @Service
@@ -63,7 +63,7 @@ public class LeaderboardService {
         String name = shortName(Optional.ofNullable(users.get(t.getUserId())).map(User::getName).orElse(null));
         int lifetime = allTime.getOrDefault(t.getUserId(), t.getStardust()).intValue();
         return new Standing(position, name, name.substring(0, 1).toUpperCase(Locale.ROOT), (int) t.getStardust(),
-                (int) t.getSolved(), (int) t.getCities(), StarRanks.rankFor(lifetime), t.getUserId().equals(me));
+                (int) t.getSolved(), (int) t.getCities(), TravelRanks.rankFor(lifetime), t.getUserId().equals(me));
     }
 
     /** "Hana Okafor" → "Hana O."; no name → "Traveller". */

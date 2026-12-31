@@ -12,7 +12,7 @@ import { ThemeToggle } from "./theme-toggle";
 
 const NAV = [
   { href: "/play", key: "play" },
-  { href: "/sky", key: "sky" },
+  { href: "/passport", key: "passport" },
   { href: "/ranking", key: "ranking" },
   { href: "/trips", key: "trips" },
   { href: "/planner", key: "planner" },

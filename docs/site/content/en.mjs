@@ -10,7 +10,7 @@ export default {
     title: 'Every street has a story. Play it.',
     lead: 'FreeSolo turns the city you’re visiting into short history missions. This one is in Tangier, and the photo clears when you solve it.',
     wrong: 'Not that one. Try again, or ask for a hint.',
-    won: 'In the game, that’s 100 stardust and the first star in your sky.',
+    won: 'In the game, that’s 100 miles and the first stamp in your passport.',
     cta: 'See the rest of the trip',
     photo: 'Photo:',
     photos: 'Photos:',
@@ -39,7 +39,7 @@ export default {
         'Read what happened',
         'Your own words count, in four languages. Then the story opens, with its sources.',
       ],
-      ['Light a star', 'Each mission earns stardust, and your star grows with it.'],
+      ['Get a stamp', 'Each mission earns miles and a stamp in your passport. Stamp a whole city and you’re a local.'],
     ],
   },
   cities: {
@@ -75,8 +75,8 @@ export default {
     ],
   },
   ranks: {
-    title: 'You start as a nebula',
-    text: 'Stardust adds up from every city. Ranks are earned by playing. They can’t be bought.',
+    title: 'You start as a day tripper',
+    text: 'Miles add up from every city. Ranks are earned by playing. They can’t be bought.',
   },
   market: {
     title: 'More people are leaving on their own',

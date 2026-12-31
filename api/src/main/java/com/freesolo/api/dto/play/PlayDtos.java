@@ -57,7 +57,7 @@ public final class PlayDtos {
 
     // ── Responses ────────────────────────────────────────────────────────────
 
-    /** A star rank. {@code next} is null at the top rank. */
+    /** A travel rank. {@code next} is null at the top rank. */
     public record Rank(String key, String name, int minStardust, Integer nextAt, String nextName) {}
 
     public record CitySummary(String id, String name, String country, String emoji, String tagline, String intro,

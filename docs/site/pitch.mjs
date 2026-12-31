@@ -1,7 +1,10 @@
 // FreeSolo's pitch, laid out like a trip: the opening is a real mission to solve, then a road winds
-// through the screens, the cities stand side by side, and the sky fills with ranks.
+// through the screens, the cities stand side by side, and the travel ranks climb.
 import { cities, credit, mission, src, words } from './theme.mjs';
 import { figures, list, step } from './parts.mjs';
+
+// The travel ranks' icons, in ladder order, as the game shows them (web/lib/play.ts).
+const RANK_ICONS = ['🎟️', '🥾', '🎒', '🧭', '⛰️', '🌍', '🗺️'];
 
 export const pitch = (ctx) => {
   const { site, c, t, code, escape } = ctx;
@@ -42,8 +45,8 @@ export const pitch = (ctx) => {
 <section class="who wrap" id="who"><h2>${c.cases.title}</h2>
 <div class="stubs">${c.cases.items.map(({ who, title, points }) => `<article><h3>${who}</h3><p>${title}</p>${list(points)}</article>`).join('')}</div></section>
 
-<section class="sky"><div class="wrap"><header class="head"><h2>${c.ranks.title}</h2><p>${c.ranks.text}</p></header>
-<ol>${ranks.map(({ name, blurb }, i) => `<li style="--i:${i}"><span></span><h3>${name}</h3><p>${blurb}</p></li>`).join('')}</ol></div></section>
+<section class="ranks"><div class="wrap"><header class="head"><h2>${c.ranks.title}</h2><p>${c.ranks.text}</p></header>
+<ol>${ranks.map(({ name, blurb }, i) => `<li style="--i:${i}"><span aria-hidden="true">${RANK_ICONS[i] ?? ''}</span><h3>${name}</h3><p>${blurb}</p></li>`).join('')}</ol></div></section>
 
 <section class="market wrap"><h2>${c.market.title}</h2><dl>${figures(ctx)}</dl></section>
 

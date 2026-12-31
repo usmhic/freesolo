@@ -115,14 +115,14 @@ class PlayServiceTest {
 
     @Test
     void ranksClimbWithStardust() {
-        assertThat(StarRanks.rankFor(0).key()).isEqualTo("nebula");
-        assertThat(StarRanks.rankFor(150).key()).isEqualTo("protostar");
-        assertThat(StarRanks.rankFor(150).nextName()).isEqualTo("White Dwarf");
-        assertThat(StarRanks.rankFor(9000).key()).isEqualTo("black-hole");
-        assertThat(StarRanks.rankFor(9000).nextAt()).isNull();
-        assertThat(StarRanks.stardustFor(150, 0)).isEqualTo(150);
-        assertThat(StarRanks.stardustFor(150, 1)).isEqualTo(120);
-        assertThat(StarRanks.stardustFor(150, 5)).isEqualTo(75);
+        assertThat(TravelRanks.rankFor(0).key()).isEqualTo("day-tripper");
+        assertThat(TravelRanks.rankFor(150).key()).isEqualTo("wanderer");
+        assertThat(TravelRanks.rankFor(150).nextName()).isEqualTo("Backpacker");
+        assertThat(TravelRanks.rankFor(9000).key()).isEqualTo("cartographer");
+        assertThat(TravelRanks.rankFor(9000).nextAt()).isNull();
+        assertThat(TravelRanks.stardustFor(150, 0)).isEqualTo(150);
+        assertThat(TravelRanks.stardustFor(150, 1)).isEqualTo(120);
+        assertThat(TravelRanks.stardustFor(150, 5)).isEqualTo(75);
     }
 
     @Test
