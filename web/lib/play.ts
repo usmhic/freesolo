@@ -1,5 +1,5 @@
 /**
- * The city history game: API types, rank styling, and progress kept in the
+ * The city history game: API types, travel-rank styling, and progress kept in the
  * browser for players who aren't signed in.
  */
 import type { RouteResult } from "@/components/planner/types";
@@ -37,15 +37,21 @@ export interface Leaderboard { period: "all" | "week"; players: number; top: Sta
 
 export interface JourneyView { city: CitySummary; startDate: string | null; days: { day: number; lessons: LessonCard[] }[]; route: RouteResult | null }
 
-/** How each rank looks. Names and blurbs are in the dictionaries; thresholds come from the API. */
-export const RANK_STYLE: Record<string, { orb: string; glow: string }> = {
-  nebula: { orb: "radial-gradient(circle at 35% 35%, #F3C4FF, #9B6BFF 45%, #3B2A6B 80%)", glow: "#9B6BFF" },
-  protostar: { orb: "radial-gradient(circle at 35% 35%, #FFF2C6, #FFB547 50%, #8A4A12 85%)", glow: "#FFB547" },
-  "white-dwarf": { orb: "radial-gradient(circle at 35% 35%, #FFFFFF, #DCE8FF 55%, #8EA6D1 90%)", glow: "#DCE8FF" },
-  "red-giant": { orb: "radial-gradient(circle at 35% 35%, #FFD0B8, #FF5A36 50%, #7A1E10 90%)", glow: "#FF5A36" },
-  "blue-giant": { orb: "radial-gradient(circle at 35% 35%, #E0F4FF, #3FA9FF 50%, #123B7A 90%)", glow: "#3FA9FF" },
-  supernova: { orb: "radial-gradient(circle at 50% 50%, #FFFFFF 5%, #FFD36B 25%, #FF6D1D 55%, #6B1A00 90%)", glow: "#FF6D1D" },
-  "black-hole": { orb: "radial-gradient(circle at 50% 50%, #000 38%, #FF6D1D 46%, #FFB547 52%, #1B1030 70%)", glow: "#FF8A3D" },
+/** The icon shown next to miles, the game's points. */
+export const MILES_ICON = "✈️";
+
+/**
+ * How each travel rank looks: a badge colour and an icon. Names and blurbs are
+ * in the dictionaries; thresholds come from the API.
+ */
+export const RANK_STYLE: Record<string, { bg: string; glow: string; icon: string }> = {
+  "day-tripper": { bg: "linear-gradient(135deg, #9FD8C8, #3E9C86)", glow: "#3E9C86", icon: "🎟️" },
+  wanderer: { bg: "linear-gradient(135deg, #FFE08A, #E9A21A)", glow: "#E9A21A", icon: "🥾" },
+  backpacker: { bg: "linear-gradient(135deg, #FFC3A0, #E86A33)", glow: "#E86A33", icon: "🎒" },
+  pathfinder: { bg: "linear-gradient(135deg, #A9D4FF, #2F7FD1)", glow: "#2F7FD1", icon: "🧭" },
+  trailblazer: { bg: "linear-gradient(135deg, #FF9F8A, #C4352B)", glow: "#C4352B", icon: "⛰️" },
+  globetrotter: { bg: "linear-gradient(135deg, #B7A8FF, #5B3FD1)", glow: "#5B3FD1", icon: "🌍" },
+  cartographer: { bg: "linear-gradient(135deg, #FFD36B, #FF6D1D 55%, #1C3040)", glow: "#FF6D1D", icon: "🗺️" },
 };
 
 // ── Guest progress (signed-out players) ──────────────────────────────────────

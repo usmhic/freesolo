@@ -82,7 +82,7 @@ export default {
     ],
   ],
   // The walkthrough's screenshots, by name in shots/<language>/.
-  steps: ['phone-play', 'phone-city', 'phone-mission', 'phone-story', 'phone-sky'],
+  steps: ['phone-play', 'phone-city', 'phone-mission', 'phone-story', 'phone-passport'],
   // The system, left to right.
   nodes: [
     { id: 'browser', column: 0, name: 'Browser' },

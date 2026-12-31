@@ -188,6 +188,14 @@ html[lang="ar"] body * {
   transform: scaleX(-1);
 }
 
+/* A passport stamp landing: drops in big and tilted, then settles. */
+@keyframes stamp-in {
+  0% { transform: scale(2.2) rotate(-24deg); opacity: 0; }
+  60% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-10deg); opacity: 1; }
+}
+.animate-stamp-in { animation: stamp-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-6px); }

@@ -1,4 +1,4 @@
-// What the pitch borrows from the game itself: a mission, the cities and the star ranks. They are
+// What the pitch borrows from the game itself: a mission, the cities and the travel ranks. They are
 // read from the app's own files, so the site never promises a place the game doesn't have.
 import { readFileSync, readdirSync } from 'node:fs';
 import { cp, mkdir } from 'node:fs/promises';

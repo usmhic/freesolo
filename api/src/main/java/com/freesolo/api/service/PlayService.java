@@ -34,7 +34,7 @@ public class PlayService {
     private final CityUnlockRepository unlockRepository;
 
     public List<Rank> ranks() {
-        return StarRanks.all();
+        return TravelRanks.all();
     }
 
     public List<CitySummary> cities(String userId, String lang) {
@@ -77,7 +77,7 @@ public class PlayService {
         }
 
         boolean already = before.solved().contains(lessonId);
-        int earned = already ? 0 : StarRanks.stardustFor(l.points(), hints);
+        int earned = already ? 0 : TravelRanks.stardustFor(l.points(), hints);
         if (userId != null && !already) {
             try {
                 progressRepository.saveAndFlush(LessonProgress.builder()
@@ -106,7 +106,7 @@ public class PlayService {
     public PlayerView player(String userId) {
         List<LessonProgress> solved = progressRepository.findByUserIdOrderBySolvedAtDesc(userId);
         int stardust = solved.stream().mapToInt(LessonProgress::getStardust).sum();
-        return new PlayerView(stardust, StarRanks.rankFor(stardust),
+        return new PlayerView(stardust, TravelRanks.rankFor(stardust),
                 solved.stream().map(LessonProgress::getLessonId).toList(),
                 unlockRepository.findByUserId(userId).stream().map(CityUnlock::getCityId).toList());
     }

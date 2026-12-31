@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight, BookOpen, Camera, Check, Lightbulb, Loader2, Lock, MapPin, Sparkles, Trophy, X,
+  ArrowRight, BookOpen, Camera, Lightbulb, Loader2, Lock, MapPin, Sparkles, Stamp, Trophy, X,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { api, ClientApiError } from "@/lib/browser-api";
 import { useI18n } from "@/lib/i18n/client";
 import { RouteMap } from "@/components/map/route-map";
-import { rankFor, recordGuestSolve, type AttemptResult, type CityView, type LessonView, type Rank } from "@/lib/play";
-import { StarOrb, useRankText } from "./star-badge";
+import { MILES_ICON, rankFor, recordGuestSolve, type AttemptResult, type CityView, type LessonView, type Rank } from "@/lib/play";
+import { RankBadge, useRankText } from "./rank-badge";
 import { PlacePhoto } from "./place-photo";
 import { StoryCard } from "./story-card";
 import { usePlayer } from "./use-player";
@@ -163,7 +163,7 @@ export function LessonScreen({ lessonId, signedIn }: { lessonId: string; signedI
             )}
             <div className="absolute start-4 top-4 flex flex-wrap gap-2 text-xs font-semibold">
               <span className="rounded-full bg-sunset px-2.5 py-1 text-white">{l.era}</span>
-              <span className="rounded-full bg-black/40 px-2.5 py-1 text-white backdrop-blur">✨ {l.points}</span>
+              <span className="rounded-full bg-black/40 px-2.5 py-1 text-white backdrop-blur">{MILES_ICON} {l.points}</span>
               <span className="rounded-full bg-black/40 px-2.5 py-1 text-white backdrop-blur">{fill(t.common.min, { n: l.minutes })}</span>
               {solvedBefore && !won && <span className="rounded-full bg-sage px-2.5 py-1 text-white">{t.mission.solved}</span>}
             </div>
@@ -237,8 +237,12 @@ export function LessonScreen({ lessonId, signedIn }: { lessonId: string; signedI
             <div className="card overflow-hidden">
               <div className="relative bg-navy p-6 text-white dark:bg-navy-deep">
                 <div className="flex items-center gap-4">
-                  <span className="flex size-14 items-center justify-center rounded-full bg-sunset text-white shadow-lg shadow-sunset/40">
-                    <Check className="size-7" />
+                  <span
+                    aria-hidden
+                    className="animate-stamp-in flex size-16 shrink-0 flex-col items-center justify-center rounded-full border-[3px] border-double border-sunset bg-white/5 text-sunset"
+                  >
+                    <span className="text-xl leading-none">{city?.city.emoji ?? "🧭"}</span>
+                    <span className="mt-0.5 font-display text-xs font-extrabold leading-none">{l.era}</span>
                   </span>
                   <div>
                     <p className="font-display text-2xl font-extrabold">{result!.feedback}</p>
@@ -252,7 +256,7 @@ export function LessonScreen({ lessonId, signedIn }: { lessonId: string; signedI
                 </div>
                 {rankUp && (
                   <div className="mt-5 flex items-center gap-3 rounded-2xl bg-white/10 p-3">
-                    <StarOrb rankKey={rankUp.key} size={40} />
+                    <RankBadge rankKey={rankUp.key} size={40} />
                     <p className="text-sm"><span className="font-bold">{fill(t.mission.rankUp, { rank: rankText(rankUp.key).name })}</span> {t.mission.rankUpLead}</p>
                   </div>
                 )}
@@ -281,7 +285,7 @@ export function LessonScreen({ lessonId, signedIn }: { lessonId: string; signedI
                   ) : (
                     <Link href={`/play/${lesson.cityId}`} className="btn-primary flex-1">{fill(t.mission.backTo, { city: lesson.cityName })}</Link>
                   )}
-                  <Link href="/sky" className="btn-outline flex-1"><Sparkles className="size-4" /> {t.mission.seeSky}</Link>
+                  <Link href="/passport" className="btn-outline flex-1"><Stamp className="size-4" /> {t.mission.seePassport}</Link>
                 </div>
                 {signedIn && result!.stardustEarned > 0 && (
                   <Link href="/ranking" className="flex items-center justify-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-sunset">

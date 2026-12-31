@@ -56,7 +56,7 @@ Some fields are shared by all languages:
 | `id` | Starts with the city id, e.g. `porto-clerigos`. Never change it once live: progress is stored by id. |
 | `lat`, `lng` | Where the player stands. Used for the map and walking routes. |
 | `minutes` | Rough time on site. |
-| `points` | Stardust for solving it: 50–500 in tens. Each hint used lowers it by 20%, down to half. |
+| `points` | Miles for solving it: 50–500 in tens. Each hint used lowers it by 20%, down to half. |
 | `free` | `true` for the first missions of a city that anyone can play. |
 | `sources` | At least one link backing up the story. |
 | `photo` | Optional; see below. Without one the card uses the city colours. |

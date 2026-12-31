@@ -43,7 +43,7 @@ class LeaderboardServiceTest {
     }
 
     @Test
-    void ranksPlayersWithShortNamesStarRanksAndMyOwnRow() {
+    void ranksPlayersWithShortNamesTravelRanksAndMyOwnRow() {
         when(progress.ranking(any(), any())).thenReturn(List.of(new T("hana", 1200, 9, 2), new T("tomas", 300, 3, 1)));
         when(progress.totalFor(eq("anon"), any())).thenReturn(List.of(new T("anon", 100, 1, 1)));
         when(progress.allTime(any())).thenReturn(List.of(new T("hana", 1200, 9, 2), new T("tomas", 300, 3, 1), new T("anon", 100, 1, 1)));
@@ -54,7 +54,7 @@ class LeaderboardServiceTest {
 
         assertThat(board.top()).extracting(s -> s.name()).containsExactly("Hana O.", "Tomás");
         assertThat(board.top().get(0).position()).isEqualTo(1);
-        assertThat(board.top().get(0).rank().key()).isEqualTo("red-giant");
+        assertThat(board.top().get(0).rank().key()).isEqualTo("pathfinder");
         assertThat(board.me().position()).isEqualTo(3);
         assertThat(board.me().name()).isEqualTo("Traveller");
         assertThat(board.me().me()).isTrue();

@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { Check, Lock } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "@/lib/i18n/client";
-import type { LessonCard } from "@/lib/play";
+import { MILES_ICON, type LessonCard } from "@/lib/play";
 import { PlacePhoto } from "./place-photo";
 
 const ROW = 96; // px per level; fixed so the trail can be drawn through the node centres
@@ -95,7 +95,7 @@ export function LevelPath({
                 </span>
                 <span className="mt-0.5 flex items-center gap-2 text-sm text-ink-soft">
                   <span className="truncate">{l.place}</span>
-                  <span className={cn("shrink-0 text-xs font-bold", l.solved ? "text-ink-soft/60 line-through" : "text-sunset")}>✨ {l.points}</span>
+                  <span className={cn("shrink-0 text-xs font-bold", l.solved ? "text-ink-soft/60 line-through" : "text-sunset")}>{MILES_ICON} {l.points}</span>
                 </span>
               </span>
             </Link>

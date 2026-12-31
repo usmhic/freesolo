@@ -6,8 +6,8 @@ import { ArrowRight, Loader2, Trophy } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { api } from "@/lib/browser-api";
 import { useI18n } from "@/lib/i18n/client";
-import type { Leaderboard, Standing } from "@/lib/play";
-import { StarOrb, useRankText } from "./star-badge";
+import { MILES_ICON, type Leaderboard, type Standing } from "@/lib/play";
+import { RankBadge, useRankText } from "./rank-badge";
 import { SectionHeading } from "@/components/site/section-heading";
 
 const PERIODS = ["all", "week"] as const;
@@ -103,12 +103,12 @@ function PodiumStep({ s, height }: { s: Standing; height: string }) {
   return (
     <li className="flex flex-col items-center text-center">
       <span className="relative">
-        <StarOrb rankKey={s.rank.key} size={s.position === 1 ? 76 : 60} />
+        <RankBadge rankKey={s.rank.key} size={s.position === 1 ? 76 : 60} />
         <span className={cn("absolute inset-0 flex items-center justify-center font-display text-xl font-extrabold drop-shadow", initialColour(s))}>{s.initial}</span>
         <span className="absolute -end-2 -top-2 text-2xl">{MEDALS[s.position - 1]}</span>
       </span>
       <span className={cn("mt-2 max-w-full truncate font-display font-bold", s.me && "text-sunset")}>{s.me ? t.common.you : s.name}</span>
-      <span className="text-sm font-semibold text-sunset">✨ {num(s.stardust)}</span>
+      <span className="text-sm font-semibold text-sunset">{MILES_ICON} {num(s.stardust)}</span>
       <span className="text-[11px] text-ink-soft">{rankText(s.rank.key).name}</span>
       <span className={cn("mt-2 flex w-full items-start justify-center rounded-t-2xl bg-gradient-to-b from-navy to-navy-deep pt-2 font-display text-2xl font-extrabold text-white/90", height)}>
         {s.position}
@@ -124,7 +124,7 @@ function Row({ s }: { s: Standing }) {
     <li className={cn("flex items-center gap-3 px-4 py-3", s.me && "bg-sunset-soft")}>
       <span className="w-7 text-center font-display font-bold text-ink-soft">{s.position}</span>
       <span className="relative">
-        <StarOrb rankKey={s.rank.key} size={36} />
+        <RankBadge rankKey={s.rank.key} size={36} />
         <span className={cn("absolute inset-0 flex items-center justify-center text-sm font-bold drop-shadow", initialColour(s))}>{s.initial}</span>
       </span>
       <span className="min-w-0 flex-1">
@@ -134,7 +134,7 @@ function Row({ s }: { s: Standing }) {
         </span>
         <span className="block text-xs text-ink-soft">{fill(s.cities === 1 ? t.ranking.rowOne : t.ranking.row, { rank: rankText(s.rank.key).name, solved: s.solved, cities: s.cities })}</span>
       </span>
-      <span className="font-display font-bold text-sunset">✨ {num(s.stardust)}</span>
+      <span className="font-display font-bold text-sunset">{MILES_ICON} {num(s.stardust)}</span>
     </li>
   );
 }

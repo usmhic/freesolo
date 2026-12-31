@@ -10,7 +10,7 @@ export default {
     title: 'Cada calle tiene una historia. Juégala.',
     lead: 'FreeSolo convierte la ciudad que visitas en misiones cortas de historia. Esta es de Tánger, y la foto se aclara cuando la resuelves.',
     wrong: 'Esa no es. Prueba otra vez o pide una pista.',
-    won: 'En el juego son 100 de polvo de estrellas y la primera estrella de tu cielo.',
+    won: 'En el juego son 100 millas y el primer sello de tu pasaporte.',
     cta: 'Ver el resto del viaje',
     photo: 'Foto:',
     photos: 'Fotos:',
@@ -39,7 +39,7 @@ export default {
         'Lee qué pasó',
         'Valen tus propias palabras, en cuatro idiomas. Después se abre la historia, con sus fuentes.',
       ],
-      ['Enciende una estrella', 'Cada misión da polvo de estrellas, y tu estrella crece con él.'],
+      ['Consigue un sello', 'Cada misión da millas y un sello en tu pasaporte. Sella una ciudad entera y ya eres de allí.'],
     ],
   },
   cities: {
@@ -75,8 +75,8 @@ export default {
     ],
   },
   ranks: {
-    title: 'Se empieza siendo nebulosa',
-    text: 'El polvo de estrellas se suma de ciudad en ciudad. Los rangos se ganan jugando. No se compran.',
+    title: 'Se empieza como excursionista',
+    text: 'Las millas se suman de ciudad en ciudad. Los rangos se ganan jugando. No se compran.',
   },
   market: {
     title: 'Cada vez más gente se va sola',

@@ -10,7 +10,7 @@ export default {
     title: 'Chaque rue a une histoire. Jouez-la.',
     lead: 'FreeSolo transforme la ville que vous visitez en courtes missions d’histoire. Celle-ci est à Tanger, et la photo devient nette quand vous trouvez.',
     wrong: 'Ce n’est pas ça. Réessayez, ou demandez un indice.',
-    won: 'Dans le jeu, cela vaut 100 poussières d’étoiles et la première étoile de votre ciel.',
+    won: 'Dans le jeu, cela vaut 100 miles et le premier tampon de votre passeport.',
     cta: 'Voir la suite du voyage',
     photo: 'Photo :',
     photos: 'Photos :',
@@ -40,8 +40,8 @@ export default {
         'Vos propres mots comptent, en quatre langues. Puis l’histoire s’ouvre, avec ses sources.',
       ],
       [
-        'Allumez une étoile',
-        'Chaque mission rapporte de la poussière d’étoiles, et votre étoile grandit avec elle.',
+        'Récoltez un tampon',
+        'Chaque mission rapporte des miles et un tampon dans votre passeport. Tamponnez toute une ville et vous voilà du coin.',
       ],
     ],
   },
@@ -78,8 +78,8 @@ export default {
     ],
   },
   ranks: {
-    title: 'On commence nébuleuse',
-    text: 'La poussière d’étoiles s’additionne de ville en ville. Les rangs se gagnent en jouant. Ils ne s’achètent pas.',
+    title: 'On commence excursionniste',
+    text: 'Les miles s’additionnent de ville en ville. Les rangs se gagnent en jouant. Ils ne s’achètent pas.',
   },
   market: {
     title: 'De plus en plus de gens partent seuls',

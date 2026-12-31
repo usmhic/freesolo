@@ -10,7 +10,7 @@ import { useI18n } from "@/lib/i18n/client";
 import { cityGradient, readGuest, serverGuest, subscribeGuest, type JourneyView, type LessonCard } from "@/lib/play";
 import { LevelPath } from "./level-path";
 import { PlacePhoto } from "./place-photo";
-import { RankChip } from "./star-badge";
+import { RankChip } from "./rank-badge";
 import { usePlayer } from "./use-player";
 import { BackLink } from "@/components/site/back-link";
 
@@ -176,16 +176,24 @@ export function CityHub({ cityId, signedIn }: { cityId: string; signedIn: boolea
                 {solved === 0 ? t.city.start : fill(t.city.continue, { n: numbers.get(next.id) ?? 1 })} <ArrowRight className="size-4" />
               </Link>
             ) : complete ? (
-              <Link href="/sky" className="btn bg-white px-6 py-3 text-[15px] text-navy"><Trophy className="size-4" /> {t.city.complete}</Link>
+              <Link href="/passport" className="btn bg-white px-6 py-3 text-[15px] text-navy"><Trophy className="size-4" /> {t.city.complete}</Link>
             ) : locked.length > 0 ? (
               <a href="#pack" className="btn bg-white px-6 py-3 text-[15px] text-navy shadow-lg hover:bg-white/90">
                 <Lock className="size-4" /> {fill(t.city.unlockMore, { n: locked.length })}
               </a>
             ) : null}
-            <span className="rounded-full bg-black/25 px-3.5 py-2 text-sm font-semibold backdrop-blur">
-              {fill(t.city.solvedToWin, { solved, total: all.length, points: num(all.filter((l) => !l.solved).reduce((n, l) => n + l.points, 0)) })}
-            </span>
+            {!complete && (
+              <span className="rounded-full bg-black/25 px-3.5 py-2 text-sm font-semibold backdrop-blur">
+                {fill(t.city.solvedToWin, { solved, total: all.length, points: num(all.filter((l) => !l.solved).reduce((n, l) => n + l.points, 0)) })}
+              </span>
+            )}
           </div>
+          <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-white/90">
+            <span aria-hidden>🛂</span>
+            {complete
+              ? fill(t.city.isLocal, { city: city.name })
+              : fill(all.length - solved === 1 ? t.city.toLocalOne : t.city.toLocal, { n: all.length - solved, city: city.name })}
+          </p>
         </div>
       </section>
 
@@ -209,7 +217,7 @@ export function CityHub({ cityId, signedIn }: { cityId: string; signedIn: boolea
             </span>
           </label>
           <div className="flex items-center justify-between gap-2 border-t border-line pt-3 sm:ms-auto sm:border-0 sm:pt-0">
-            {rank && <RankChip rankKey={rank.key} stardust={player.stardust} />}
+            {rank && <RankChip rankKey={rank.key} miles={player.stardust} />}
             <button type="button" onClick={() => setShowMap((v) => !v)} className="btn-outline h-10 px-4 py-0 lg:hidden" aria-expanded={showMap}>
               <MapIcon className="size-4" /> {showMap ? t.city.hideMap : t.city.map}
             </button>

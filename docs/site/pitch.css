@@ -341,61 +341,65 @@
   border-top: 1px solid var(--line);
 }
 
-.sky {
+.ranks {
   padding-block: clamp(80px, 9vw, 140px);
   background: var(--deep);
   color: #fff;
 }
-.sky .head p {
+.ranks .head p {
   color: var(--on-brand-soft);
 }
-.sky ol {
+.ranks ol {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 20px;
   align-items: end;
 }
-.sky li {
+.ranks li {
   padding-bottom: calc((6 - var(--i)) * 0px);
 }
-.sky li span {
-  display: block;
+.ranks li span {
+  display: grid;
+  place-items: center;
   width: calc(26px + var(--i) * 15px);
   aspect-ratio: 1;
   margin-bottom: 20px;
   border-radius: 50%;
-  background: var(--star);
+  background: var(--badge);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7);
+  font-size: calc(13px + var(--i) * 7px);
+  line-height: 1;
 }
-.page-pitch .sky h3 {
+.page-pitch .ranks h3 {
   font-size: 1.12rem;
 }
-.sky li p {
+.ranks li p {
   margin-top: 6px;
   min-height: 7.4em;
   color: var(--on-brand-soft);
   font-size: 0.95rem;
   line-height: 1.45;
 }
-.sky li:nth-child(1) {
-  --star: #a472f2;
+.ranks li:nth-child(1) {
+  --badge: linear-gradient(135deg, #9fd8c8, #3e9c86);
 }
-.sky li:nth-child(2) {
-  --star: #ffc04d;
+.ranks li:nth-child(2) {
+  --badge: linear-gradient(135deg, #ffe08a, #e9a21a);
 }
-.sky li:nth-child(3) {
-  --star: #f4f7ff;
+.ranks li:nth-child(3) {
+  --badge: linear-gradient(135deg, #ffc3a0, #e86a33);
 }
-.sky li:nth-child(4) {
-  --star: #f0674d;
+.ranks li:nth-child(4) {
+  --badge: linear-gradient(135deg, #a9d4ff, #2f7fd1);
 }
-.sky li:nth-child(5) {
-  --star: #64b5f6;
+.ranks li:nth-child(5) {
+  --badge: linear-gradient(135deg, #ff9f8a, #c4352b);
 }
-.sky li:nth-child(6) {
-  --star: radial-gradient(circle, #fff 12%, #ffb35c 34%, #ff7a30 58%, #b52d3c);
+.ranks li:nth-child(6) {
+  --badge: linear-gradient(135deg, #b7a8ff, #5b3fd1);
 }
-.sky li:nth-child(7) {
-  --star: radial-gradient(circle, #000 52%, #fff 55%, #ff9a4a 62%, #ff7a30 68%, #3b1604);
+.ranks li:nth-child(7) {
+  --badge: linear-gradient(135deg, #ffd36b, #ff6d1d 55%, #1c3040);
 }
 
 .market {
@@ -506,25 +510,25 @@
 }
 
 @media (max-width: 1000px) {
-  .sky ol {
+  .ranks ol {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .sky li {
+  .ranks li {
     display: grid;
     grid-template-columns: 116px minmax(0, 1fr);
     column-gap: 20px;
     align-items: center;
   }
-  .sky li span {
+  .ranks li span {
     grid-row: span 2;
     margin: 0;
     justify-self: center;
   }
-  .sky li h3 {
+  .ranks li h3 {
     align-self: end;
   }
-  .sky li p {
+  .ranks li p {
     min-height: 0;
     margin-top: 2px;
     align-self: start;

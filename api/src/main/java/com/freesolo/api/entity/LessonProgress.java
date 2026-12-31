@@ -7,7 +7,7 @@ import org.hibernate.annotations.UuidGenerator;
 
 import java.time.LocalDateTime;
 
-/** A lesson a player has solved, and the stardust it earned them. */
+/** A lesson a player has solved, and the miles it earned them (column {@code stardust}). */
 @Entity
 @Table(name = "fs_lesson_progress", schema = DomainSchemas.PLAY)
 @Getter
