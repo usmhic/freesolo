@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Platform } from "react-native";
 import { ICONS } from "../components/Icon";
 
-const TABS = { Explore: "search", Map: "map", Host: "host", Alerts: "bell", Profile: "person" } as const;
+const TABS = { Play: "trip", Explore: "search", Host: "host", Alerts: "bell", Profile: "person" } as const;
 
 type Tab = keyof typeof TABS;
 export type TabIcons = Partial<Record<Tab, NativeBottomTabIcon>>;

@@ -7,8 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- The phone app has the city game. A new **Play** tab (the first tab) shows your travel rank and
+  miles and every city as a photo card. Each city opens a trail of numbered missions; a mission shows
+  the place's photo blurred until you solve it, hints that cost miles, and a passport stamp with the
+  story and its sources when you get it right. **Passport** shows a page of stamps per city. The
+  screens use `/api/play` with no API change. The map moves from its own tab to a button on Explore.
+- Five new missions, in all four languages: the Caves of Hercules (Tangier), the rabelo boats
+  (Porto), the Markthal ceiling (Rotterdam), the Residenz Fountain (Salzburg) and the Cristo de los
+  Faroles (Córdoba). There are now 38.
+
 ### Changed
 
+- Less reading on the website. The home page drops the "why it works" block, and the hero, steps,
+  ranks, hosting and closing lines, the game's how-to and the city pack are cut to a few words each,
+  in all four languages. City pages show the long introduction only on larger screens.
 - Trips and experiences without an uploaded cover show a real photo of their city from the game's
   Wikimedia Commons library, credited on the photo, instead of an emoji on a gradient. Listings in
   cities the game doesn't cover keep the gradient, so no city is shown with another city's photo.

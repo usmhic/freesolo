@@ -3,7 +3,7 @@ export default {
   meta: {
     title: 'Un juego de historia para quien viaja solo',
     description:
-      'FreeSolo convierte una ciudad en misiones cortas de historia que se resuelven en el lugar. Cinco ciudades, 33 misiones, cuatro idiomas y cada dato con su fuente.',
+      'FreeSolo convierte una ciudad en misiones cortas de historia que se resuelven en el lugar. Cinco ciudades, 38 misiones, cuatro idiomas y cada dato con su fuente.',
     tagline: 'Un juego de historia para la ciudad en la que estás.',
   },
   hero: {
@@ -110,7 +110,7 @@ export default {
     done: [
       'Lo que ya funciona',
       [
-        '33 misiones en Tánger, Oporto, Córdoba, Róterdam y Salzburgo',
+        '38 misiones en Tánger, Oporto, Córdoba, Róterdam y Salzburgo',
         'Francés, inglés, árabe y español',
         'Viajes en grupo con solicitudes, anfitriones y chat',
         'Una web, y una aplicación para iOS y Android que funciona pero aún no está en las tiendas',

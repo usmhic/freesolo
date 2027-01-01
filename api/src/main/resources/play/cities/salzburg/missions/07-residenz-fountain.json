@@ -1,0 +1,119 @@
+{
+  "id": "salzburg-residenz-fountain",
+  "lat": 47.7987,
+  "lng": 13.0465,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "4",
+    "four",
+    "vier",
+    "quatre",
+    "cuatro",
+    "أربعة",
+    "اربعة",
+    "أربع"
+  ],
+  "rubric": "Correct if the player says four (horses), in any language.",
+  "sources": [
+    {
+      "label": "Residenz Fountain — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Residenz_Fountain"
+    },
+    {
+      "label": "Residenzplatz — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Residenzplatz"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Horses in the fountain",
+      "place": "Residenz Fountain, Residenzplatz",
+      "era": "1656–1661",
+      "hook": "Stand in the middle of Residenzplatz, by the big marble fountain. Look at the rock at its base.",
+      "challenge": "How many horses leap out of the fountain?",
+      "hints": [
+        "Walk all the way round it.",
+        "Count each horse head once."
+      ],
+      "story": "The Residenz Fountain was carved between 1656 and 1661 by Tommaso di Garona for the prince-archbishops. It's been the centrepiece of the square ever since. Water horses burst from the rock while giants hold up the basin, with a Triton blowing water on top.",
+      "facts": [
+        {
+          "value": "1656–1661",
+          "label": "carved"
+        },
+        {
+          "value": "Baroque",
+          "label": "style"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Des chevaux dans la fontaine",
+      "place": "Fontaine de la Résidence, Residenzplatz",
+      "era": "1656–1661",
+      "hook": "Placez-vous au milieu de la Residenzplatz, près de la grande fontaine de marbre. Regardez le rocher à sa base.",
+      "challenge": "Combien de chevaux jaillissent de la fontaine ?",
+      "hints": [
+        "Faites-en tout le tour.",
+        "Comptez chaque tête de cheval une fois."
+      ],
+      "story": "La fontaine de la Résidence fut sculptée entre 1656 et 1661 par Tommaso di Garona pour les princes-archevêques. Elle trône au centre de la place depuis. Des chevaux marins jaillissent du rocher, des géants portent la vasque, et un triton crache l'eau au sommet.",
+      "facts": [
+        {
+          "value": "1656–1661",
+          "label": "sculptée"
+        },
+        {
+          "value": "Baroque",
+          "label": "style"
+        }
+      ]
+    },
+    "es": {
+      "title": "Caballos en la fuente",
+      "place": "Fuente de la Residencia, Residenzplatz",
+      "era": "1656–1661",
+      "hook": "Ponte en el centro de la Residenzplatz, junto a la gran fuente de mármol. Mira la roca de su base.",
+      "challenge": "¿Cuántos caballos saltan de la fuente?",
+      "hints": [
+        "Dale la vuelta completa.",
+        "Cuenta cada cabeza de caballo una vez."
+      ],
+      "story": "La fuente de la Residencia la talló Tommaso di Garona entre 1656 y 1661 para los príncipes arzobispos. Desde entonces preside la plaza. Caballos de agua brotan de la roca, unos gigantes sostienen la taza y un tritón echa agua en lo alto.",
+      "facts": [
+        {
+          "value": "1656–1661",
+          "label": "tallada"
+        },
+        {
+          "value": "Barroco",
+          "label": "estilo"
+        }
+      ]
+    },
+    "ar": {
+      "title": "خيول في النافورة",
+      "place": "نافورة القصر، ساحة ريزيدنتس",
+      "era": "1656–1661",
+      "hook": "قف في وسط ساحة ريزيدنتس قرب النافورة الرخامية الكبيرة. انظر إلى الصخرة عند قاعدتها.",
+      "challenge": "كم حصاناً يقفز من النافورة؟",
+      "hints": [
+        "دُر حولها كاملة.",
+        "عُدّ رأس كل حصان مرة واحدة."
+      ],
+      "story": "نحت توماسو دي غارونا نافورة القصر بين 1656 و1661 للأمراء رؤساء الأساقفة. وهي منذ ذلك الحين قلب الساحة. تنطلق خيول مائية من الصخر، ويحمل عمالقة الحوض، وفي القمة تريتون ينفث الماء.",
+      "facts": [
+        {
+          "value": "1656–1661",
+          "label": "نُحتت"
+        },
+        {
+          "value": "باروك",
+          "label": "الطراز"
+        }
+      ]
+    }
+  }
+}

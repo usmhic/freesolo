@@ -1,0 +1,124 @@
+{
+  "id": "porto-rabelo",
+  "lat": 41.1375,
+  "lng": -8.613,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "barrels",
+    "barrel",
+    "casks",
+    "cask",
+    "wine barrels",
+    "port barrels",
+    "tonneaux",
+    "tonneau",
+    "fûts",
+    "barriles",
+    "barril",
+    "toneles",
+    "pipas",
+    "barris",
+    "tonéis",
+    "براميل",
+    "برميل"
+  ],
+  "rubric": "Correct if the player says barrels or casks (of port wine), in any language.",
+  "sources": [
+    {
+      "label": "Rabelo boat — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Rabelo_boat"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Boats that carried the wine",
+      "place": "Rabelo boats, Cais de Gaia",
+      "era": "1700s–1900s",
+      "hook": "Cross the bridge to the Gaia side and look at the flat wooden boats moored by the wine lodges.",
+      "challenge": "What are the boats carrying on deck?",
+      "hints": [
+        "It's what port wine travels in.",
+        "Round, wooden, and stacked in rows."
+      ],
+      "story": "Rabelo boats brought port wine down the Douro from the vineyards upriver to the lodges here in Gaia. Their flat bottoms and long steering oar got them through the river's rapids. Railways, roads and dams ended the trade, but each June the wine houses still race them.",
+      "facts": [
+        {
+          "value": "Douro",
+          "label": "the river they sailed"
+        },
+        {
+          "value": "Gaia",
+          "label": "where the wine aged"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Les bateaux du vin",
+      "place": "Bateaux rabelo, quai de Gaia",
+      "era": "XVIIIe–XXe s.",
+      "hook": "Traversez le pont côté Gaia et regardez les bateaux de bois plats amarrés devant les caves.",
+      "challenge": "Que transportent les bateaux sur leur pont ?",
+      "hints": [
+        "C'est dans ça que voyage le porto.",
+        "Rond, en bois, empilé en rangées."
+      ],
+      "story": "Les rabelos descendaient le porto du Douro, des vignes en amont jusqu'aux caves de Gaia. Leur fond plat et leur long aviron-gouvernail franchissaient les rapides du fleuve. Trains, routes et barrages ont mis fin au commerce, mais chaque mois de juin les maisons de porto les font encore courir.",
+      "facts": [
+        {
+          "value": "Douro",
+          "label": "leur fleuve"
+        },
+        {
+          "value": "Gaia",
+          "label": "où le vin vieillissait"
+        }
+      ]
+    },
+    "es": {
+      "title": "Los barcos del vino",
+      "place": "Barcos rabelo, muelle de Gaia",
+      "era": "Siglos XVIII–XX",
+      "hook": "Cruza el puente hacia Gaia y mira los barcos planos de madera amarrados frente a las bodegas.",
+      "challenge": "¿Qué llevan los barcos en cubierta?",
+      "hints": [
+        "Es en lo que viaja el oporto.",
+        "Redondos, de madera y apilados en filas."
+      ],
+      "story": "Los rabelos bajaban el vino de Oporto por el Duero, desde los viñedos río arriba hasta las bodegas de Gaia. Su fondo plano y su largo remo timón pasaban los rápidos del río. El tren, las carreteras y las presas acabaron con el comercio, pero cada junio las bodegas aún los hacen competir.",
+      "facts": [
+        {
+          "value": "Duero",
+          "label": "su río"
+        },
+        {
+          "value": "Gaia",
+          "label": "donde envejecía el vino"
+        }
+      ]
+    },
+    "ar": {
+      "title": "قوارب النبيذ",
+      "place": "قوارب رابيلو، رصيف غايا",
+      "era": "القرن 18–20",
+      "hook": "اعبر الجسر إلى جهة غايا وانظر إلى القوارب الخشبية المسطحة الراسية أمام المخازن.",
+      "challenge": "ماذا تحمل القوارب على سطحها؟",
+      "hints": [
+        "هو ما يُنقل فيه نبيذ بورتو.",
+        "مستدير، من الخشب، ومرصوص في صفوف."
+      ],
+      "story": "كانت قوارب رابيلو تنقل نبيذ بورتو عبر نهر الدورو من الكروم أعلى النهر إلى المخازن هنا في غايا. وكان قاعها المسطح ومجدافها الطويل يعبران منحدرات النهر. أنهت القطارات والطرق والسدود هذه التجارة، لكن بيوت النبيذ ما زالت تتسابق بها كل شهر يونيو.",
+      "facts": [
+        {
+          "value": "الدورو",
+          "label": "نهرها"
+        },
+        {
+          "value": "غايا",
+          "label": "حيث يُعتَّق النبيذ"
+        }
+      ]
+    }
+  }
+}

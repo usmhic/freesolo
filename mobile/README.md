@@ -62,8 +62,8 @@ Against a local API without an email key, the sign-in code is in the API log: `d
 | Where | Screens |
 |---|---|
 | Signed out | `WelcomeScreen` (four cards), `ApplyScreen`, `AppliedScreen`, `SignInScreen` (code, Google, Apple) |
-| Explore tab | `FeedScreen`, with `CityScreen` as a sheet |
-| Map tab | `MapScreen` |
+| Play tab | `PlayScreen` (your rank and the cities), then `PlayCityScreen` (the mission trail), `MissionScreen` and `PassportScreen` |
+| Explore tab | `FeedScreen`, with `CityScreen` as a sheet and `MapScreen` behind the map button |
 | Host tab | `HostScreen`, then `HostRequestsScreen`, `CreateListingScreen`, `VenueDashboardScreen`, `VenueFormScreen` |
 | Alerts tab | `AlertsScreen`; the unread count is the tab's badge |
 | Profile tab | `ProfileScreen`, then `UserProfileScreen`, `RateScreen` |
