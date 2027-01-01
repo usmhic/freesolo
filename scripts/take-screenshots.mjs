@@ -66,5 +66,6 @@ await shot("trips-mobile", "/trips", { mobile: true });
 if (trip) await shot("trip", `/trips/${trip}`);
 await shot("admin", "/admin", { auth: true });
 await shot("admin-experiences", "/admin/experiences", { auth: true });
+await shot("admin-mobile", "/admin", { auth: true, mobile: true });
 await shot("help", "/docs");
 await browser.close();

@@ -64,7 +64,7 @@ export default async function AdminUsersPage({
               key={r}
               href={r === "all" ? "/admin/users" : `/admin/users?role=${r}`}
               className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors",
+                "inline-flex min-h-9 items-center rounded-full px-3 py-1 text-xs font-medium capitalize transition-colors lg:min-h-0",
                 roleFilter === r
                   ? "bg-fd-primary text-fd-primary-foreground"
                   : "bg-fd-secondary text-fd-secondary-foreground hover:bg-fd-accent"

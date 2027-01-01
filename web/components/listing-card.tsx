@@ -4,31 +4,48 @@ import { CalendarDays, MapPin, Route, ShieldCheck, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { coverGradient, money, parseRoute, tripDays, whenLabel, type Listing } from "@/lib/listings";
 import { formatDistance } from "@/lib/routing";
+import { cityPhotoFor } from "@/lib/stock-photos";
 
-/** Photo when the host uploaded one; otherwise a brand gradient with the listing's emoji. */
+/**
+ * The host's own photo when there is one. Otherwise a real photo of the city
+ * from the game's Wikimedia Commons library, credited as its licence asks,
+ * and for cities the game doesn't cover, a brand gradient with the emoji.
+ */
 export function ListingCover({
   listing,
   className,
   emojiClassName,
   priority,
+  credit = true,
 }: {
-  listing: Pick<Listing, "id" | "title" | "emoji" | "coverImage">;
+  listing: Pick<Listing, "id" | "title" | "emoji" | "coverImage" | "city">;
   className?: string;
   emojiClassName?: string;
   priority?: boolean;
+  /** Show the photo credit as plain text in a corner (pages that link it themselves pass false). */
+  credit?: boolean;
 }) {
+  const stock = listing.coverImage ? null : cityPhotoFor(listing);
+  const src = listing.coverImage ?? stock?.url;
   return (
     <div className={cn("relative overflow-hidden", className)} style={{ background: coverGradient(listing.id) }}>
-      {listing.coverImage ? (
-        <Image
-          src={listing.coverImage}
-          alt={listing.title}
-          fill
-          unoptimized
-          priority={priority}
-          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover"
-        />
+      {src ? (
+        <>
+          <Image
+            src={src}
+            alt={stock ? `${listing.city}` : listing.title}
+            fill
+            unoptimized
+            priority={priority}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+          {stock && credit && (
+            <span className="absolute bottom-1.5 end-2 z-10 max-w-[70%] truncate rounded bg-black/35 px-1.5 py-0.5 text-[10px] text-white/90">
+              📷 {stock.author} · {stock.license}
+            </span>
+          )}
+        </>
       ) : (
         <>
           <svg aria-hidden className="absolute inset-0 size-full opacity-[0.16]" preserveAspectRatio="none" viewBox="0 0 400 250">

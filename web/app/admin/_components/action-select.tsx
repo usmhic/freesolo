@@ -39,7 +39,7 @@ export function ActionSelect({
         disabled={isPending}
         onChange={(e) => handleChange(e.target.value)}
         className={cn(
-          "rounded-lg border border-fd-border bg-fd-background px-2 py-1 text-xs font-medium capitalize outline-none ring-fd-ring focus:ring-2 disabled:opacity-50",
+          "min-h-9 rounded-lg border border-fd-border bg-fd-background px-2 py-1 text-xs font-medium capitalize outline-none lg:min-h-0 ring-fd-ring focus:ring-2 disabled:opacity-50",
           className
         )}
       >

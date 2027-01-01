@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Trips and experiences without an uploaded cover show a real photo of their city from the game's
+  Wikimedia Commons library, credited on the photo, instead of an emoji on a gradient. Listings in
+  cities the game doesn't cover keep the gradient, so no city is shown with another city's photo.
+- The web app works at every width from phones to wide screens. The admin has a phone layout with
+  a menu drawer, and its tables scroll sideways instead of squeezing. The site header switches to
+  its menu below 1280 px so the links never overlap, and the phone menu now shows the current page,
+  links to the dashboard for hosts and admins, and closes with Escape. Buttons, filters and map zoom
+  controls are finger-sized on touch screens.
 - The game has a travel theme. Points are **miles** (✈️), and the seven ranks are Day Tripper,
   Wanderer, Backpacker, Pathfinder, Trailblazer, Globetrotter and Cartographer, in all four
   languages, with the same thresholds as before. "My sky" is now **My passport** at `/passport`: a
