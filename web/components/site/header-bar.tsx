@@ -38,8 +38,12 @@ export function HeaderBar({ user }: { user: HeaderUser }) {
   }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuPath(null);
+    window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -64,14 +68,14 @@ export function HeaderBar({ user }: { user: HeaderUser }) {
           <FreeSoloLogo />
         </Link>
 
-        <nav aria-label={t.nav.main} className="ms-6 hidden items-center gap-1 lg:flex">
+        <nav aria-label={t.nav.main} className="ms-4 hidden items-center gap-0.5 xl:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-current={active(item.href) ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm font-medium transition",
+                "whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition 2xl:px-3.5",
                 active(item.href) ? "bg-fd-muted text-ink" : "text-ink-soft hover:text-ink"
               )}
             >
@@ -80,16 +84,16 @@ export function HeaderBar({ user }: { user: HeaderUser }) {
           ))}
         </nav>
 
-        <div className="ms-auto hidden items-center gap-2 lg:flex">
+        <div className="ms-auto hidden items-center gap-2 xl:flex">
           <LanguageSwitcher />
           <ThemeToggle />
           {user ? (
             <>
-              <Link href="/planner" className="btn-ghost btn-sm">
-                <Route className="size-4" /> {t.nav.myPlans}
+              <Link href="/planner" className="btn-ghost btn-sm whitespace-nowrap" aria-label={t.nav.myPlans} title={t.nav.myPlans}>
+                <Route className="size-4" /> <span className="hidden 2xl:inline">{t.nav.myPlans}</span>
               </Link>
               {(user.role === "admin" || user.role === "business") && (
-                <Link href="/admin" className="btn-ghost btn-sm">{t.nav.dashboard}</Link>
+                <Link href="/admin" className="btn-ghost btn-sm whitespace-nowrap">{t.nav.dashboard}</Link>
               )}
               <span
                 title={user.email}
@@ -103,15 +107,15 @@ export function HeaderBar({ user }: { user: HeaderUser }) {
             </>
           ) : (
             <>
-              <Link href="/sign-in" className="btn-ghost btn-sm">{t.common.signIn}</Link>
-              <Link href="/apply" className="btn-primary btn-sm">
+              <Link href="/sign-in" className="btn-ghost btn-sm whitespace-nowrap">{t.common.signIn}</Link>
+              <Link href="/apply" className="btn-primary btn-sm whitespace-nowrap">
                 {t.nav.join} <ArrowRight className="size-4" />
               </Link>
             </>
           )}
         </div>
 
-        <div className="ms-auto flex items-center gap-1 lg:hidden">
+        <div className="ms-auto flex items-center gap-1 xl:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -130,14 +134,18 @@ export function HeaderBar({ user }: { user: HeaderUser }) {
       <div
         id="mobile-nav"
         hidden={!open}
-        className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-paper lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain bg-paper xl:hidden"
       >
         <nav aria-label={t.nav.main} className="container-page flex flex-col gap-1 py-6">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center justify-between rounded-2xl px-4 py-4 font-display text-xl font-bold text-ink hover:bg-fd-muted"
+              aria-current={active(item.href) ? "page" : undefined}
+              className={cn(
+                "flex items-center justify-between rounded-2xl px-4 py-4 font-display text-xl font-bold text-ink hover:bg-fd-muted",
+                active(item.href) && "bg-fd-muted text-sunset"
+              )}
             >
               {t.nav[item.key]}
               <ArrowRight className="size-5 text-ink-soft" />
@@ -149,6 +157,9 @@ export function HeaderBar({ user }: { user: HeaderUser }) {
               <>
                 <p className="px-4 text-sm text-ink-soft">{t.nav.signedInAs.replace("{email}", user.email)}</p>
                 <Link href="/planner" className="btn-outline w-full"><Map className="size-4" /> {t.nav.myPlans}</Link>
+                {(user.role === "admin" || user.role === "business") && (
+                  <Link href="/admin" className="btn-outline w-full">{t.nav.dashboard}</Link>
+                )}
                 <button type="button" onClick={signOut} className="btn-ghost w-full">
                   <LogOut className="size-4" /> {t.nav.signOut}
                 </button>

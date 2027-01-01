@@ -42,7 +42,7 @@ export function ActionButton({
         onClick={handleClick}
         disabled={isPending}
         className={cn(
-          "inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-50",
+          "inline-flex min-h-9 items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium transition-colors disabled:opacity-50 lg:min-h-0",
           VARIANTS[variant],
           className
         )}

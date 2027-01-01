@@ -82,10 +82,11 @@ The whole stack (API, web app, mobile app, game content and deployment files) is
 </table>
 
 <p align="center">
-  <img src="./docs/images/screenshots/landing-mobile.webp" alt="Landing page on a phone" width="24%" />
-  <img src="./docs/images/screenshots/play-lesson-mobile.webp" alt="A mission on a phone" width="24%" />
-  <img src="./docs/images/screenshots/passport-mobile.webp" alt="My passport on a phone" width="24%" />
-  <img src="./docs/images/screenshots/trips-mobile.webp" alt="Group trips on a phone" width="24%" />
+  <img src="./docs/images/screenshots/landing-mobile.webp" alt="Landing page on a phone" width="19%" />
+  <img src="./docs/images/screenshots/play-lesson-mobile.webp" alt="A mission on a phone" width="19%" />
+  <img src="./docs/images/screenshots/passport-mobile.webp" alt="My passport on a phone" width="19%" />
+  <img src="./docs/images/screenshots/trips-mobile.webp" alt="Group trips on a phone" width="19%" />
+  <img src="./docs/images/screenshots/admin-mobile.webp" alt="The admin dashboard on a phone" width="19%" />
   <br />
   <sub>On a phone</sub>
 </p>
@@ -101,7 +102,8 @@ The whole stack (API, web app, mobile app, game content and deployment files) is
 
 </details>
 
-The screenshots come from a local stack with three fictional sample trips. Map tiles are missing
+The screenshots come from a local stack with three fictional sample trips, whose covers are the
+game's own Commons photos of their cities. Map tiles are missing
 because the capture ran offline. [docs/images/README.md](./docs/images/README.md) explains how to
 retake them.
 

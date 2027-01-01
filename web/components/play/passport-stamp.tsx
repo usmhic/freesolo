@@ -24,9 +24,9 @@ export function PassportStamp({ lesson, city, n, solved, index }: {
     >
       {solved ? (
         <>
-          <span aria-hidden className="text-xl leading-none sm:text-2xl">{city.emoji}</span>
-          <span className="mt-1 line-clamp-2 font-display text-xs font-extrabold leading-tight sm:text-sm">{lesson.era}</span>
-          <span className="mt-0.5 line-clamp-2 max-w-full text-[9px] font-semibold uppercase leading-tight tracking-wide">{lesson.place}</span>
+          <span aria-hidden className="text-lg leading-none sm:text-2xl">{city.emoji}</span>
+          <span className="mt-1 line-clamp-2 font-display text-[11px] font-extrabold leading-tight sm:text-sm">{lesson.era}</span>
+          <span className="mt-0.5 hidden max-w-full text-[9px] sm:line-clamp-2 font-semibold uppercase leading-tight tracking-wide">{lesson.place}</span>
         </>
       ) : (
         <span className="font-display text-lg font-bold">{n}</span>

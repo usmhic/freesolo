@@ -26,6 +26,7 @@ import {
 } from "@/lib/listings";
 import { formatDistance, formatDuration, modeLabel } from "@/lib/routing";
 import { HostAvatar, ListingCover, SeatsMeter } from "@/components/listing-card";
+import { cityPhotoFor } from "@/lib/stock-photos";
 import { TripRouteMap } from "./trip-route-map";
 import { BackLink } from "@/components/site/back-link";
 
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: listing.title,
     description: listing.description.slice(0, 160),
-    openGraph: listing.coverImage ? { images: [listing.coverImage] } : undefined,
+    openGraph: { images: [listing.coverImage ?? cityPhotoFor(listing)?.url].filter((u): u is string => !!u) },
   };
 }
 
@@ -51,6 +52,7 @@ export default async function TripPage({ params }: Props) {
   const included = parseList(listing.included);
   const route = parseRoute(listing.route);
   const vetted = listing.joinPolicy === "approval";
+  const stockPhoto = listing.coverImage ? null : cityPhotoFor(listing);
 
   return (
     <div className="pb-28 lg:pb-0">
@@ -62,10 +64,21 @@ export default async function TripPage({ params }: Props) {
           <ListingCover
             listing={listing}
             priority
+            credit={false}
             className="aspect-[4/5] sm:aspect-[21/9]"
             emojiClassName="items-start pt-[18%] text-8xl sm:items-center sm:pt-0 sm:text-9xl"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent" />
+          {stockPhoto && (
+            <a
+              href={stockPhoto.page}
+              target="_blank"
+              rel="noreferrer"
+              className="absolute end-3 top-3 z-10 max-w-[70%] truncate rounded-full bg-black/35 px-2.5 py-1 text-[11px] text-white/90 backdrop-blur hover:text-white"
+            >
+              📷 {stockPhoto.author} · {stockPhoto.license}
+            </a>
+          )}
           <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-10">
             <div className="flex flex-wrap gap-2">
               <span className="rounded-full bg-sunset px-3 py-1 text-xs font-bold uppercase tracking-wide">
