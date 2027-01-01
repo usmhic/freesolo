@@ -1,0 +1,114 @@
+{
+  "id": "tangier-hercules",
+  "lat": 35.7594,
+  "lng": -5.9386,
+  "minutes": 20,
+  "points": 200,
+  "free": false,
+  "accepted": [
+    "africa",
+    "afrique",
+    "áfrica",
+    "africa continent",
+    "أفريقيا",
+    "إفريقيا",
+    "افريقيا"
+  ],
+  "rubric": "Correct if the player says the opening looks like Africa (the continent), in any language.",
+  "sources": [
+    {
+      "label": "Caves of Hercules — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Caves_of_Hercules"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A window shaped like a continent",
+      "place": "Caves of Hercules, Cap Spartel",
+      "era": "Legend & millstones",
+      "hook": "Walk down into the cave and turn to face the sea. The opening in the rock has a famous shape.",
+      "challenge": "Which continent does the opening look like?",
+      "hints": [
+        "Think of the map of the continent you're standing on.",
+        "It's upside down compared with a map, and Tangier is on it."
+      ],
+      "story": "Legend says Hercules rested here before one of his labours. For centuries people cut round millstones out of the walls, and the marks are still there. Seen from inside, the sea opening looks like a mirror image of Africa.",
+      "facts": [
+        {
+          "value": "Cap Spartel",
+          "label": "nearby cape"
+        },
+        {
+          "value": "Africa",
+          "label": "the opening's shape"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Une fenêtre en forme de continent",
+      "place": "Grottes d'Hercule, cap Spartel",
+      "era": "Légende et meules",
+      "hook": "Descendez dans la grotte et tournez-vous vers la mer. L'ouverture dans la roche a une forme célèbre.",
+      "challenge": "À quel continent ressemble l'ouverture ?",
+      "hints": [
+        "Pensez à la carte du continent sur lequel vous vous trouvez.",
+        "Elle est inversée par rapport à une carte, et Tanger y figure."
+      ],
+      "story": "La légende dit qu'Hercule s'y reposa avant l'un de ses travaux. Pendant des siècles, on a taillé des meules rondes dans les parois, et les traces sont encore visibles. Vue de l'intérieur, l'ouverture sur la mer ressemble à l'Afrique en miroir.",
+      "facts": [
+        {
+          "value": "Cap Spartel",
+          "label": "cap voisin"
+        },
+        {
+          "value": "Afrique",
+          "label": "la forme de l'ouverture"
+        }
+      ]
+    },
+    "es": {
+      "title": "Una ventana con forma de continente",
+      "place": "Cuevas de Hércules, cabo Espartel",
+      "era": "Leyenda y piedras de molino",
+      "hook": "Baja a la cueva y ponte de cara al mar. La abertura en la roca tiene una forma famosa.",
+      "challenge": "¿A qué continente se parece la abertura?",
+      "hints": [
+        "Piensa en el mapa del continente que pisas.",
+        "Está al revés respecto a un mapa, y Tánger está en él."
+      ],
+      "story": "La leyenda dice que Hércules descansó aquí antes de uno de sus trabajos. Durante siglos se tallaron piedras de molino redondas en las paredes, y las marcas siguen ahí. Vista desde dentro, la abertura al mar parece África reflejada en un espejo.",
+      "facts": [
+        {
+          "value": "Cabo Espartel",
+          "label": "cabo cercano"
+        },
+        {
+          "value": "África",
+          "label": "la forma de la abertura"
+        }
+      ]
+    },
+    "ar": {
+      "title": "نافذة على شكل قارة",
+      "place": "مغارة هرقل، رأس سبارطيل",
+      "era": "أسطورة وأحجار رحى",
+      "hook": "انزل إلى المغارة واستدر نحو البحر. للفتحة في الصخر شكل مشهور.",
+      "challenge": "أي قارة تشبه الفتحة؟",
+      "hints": [
+        "فكّر في خريطة القارة التي تقف عليها.",
+        "شكلها مقلوب مقارنة بالخريطة، وطنجة عليها."
+      ],
+      "story": "تقول الأسطورة إن هرقل استراح هنا قبل إحدى مهامه. ولقرون، نحت الناس أحجار رحى مستديرة من الجدران، وما زالت آثارها باقية. ومن الداخل، تبدو الفتحة المطلّة على البحر صورة معكوسة لأفريقيا.",
+      "facts": [
+        {
+          "value": "رأس سبارطيل",
+          "label": "الرأس القريب"
+        },
+        {
+          "value": "أفريقيا",
+          "label": "شكل الفتحة"
+        }
+      ]
+    }
+  }
+}

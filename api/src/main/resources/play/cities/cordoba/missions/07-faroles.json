@@ -1,0 +1,125 @@
+{
+  "id": "cordoba-faroles",
+  "lat": 37.888,
+  "lng": -4.7778,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "lanterns",
+    "lantern",
+    "lamps",
+    "lamp",
+    "street lamps",
+    "faroles",
+    "farol",
+    "farolas",
+    "lanternes",
+    "lanterne",
+    "lampadaires",
+    "فوانيس",
+    "فانوس",
+    "مصابيح"
+  ],
+  "rubric": "Correct if the player says lanterns or lamps, in any language.",
+  "sources": [
+    {
+      "label": "Christ of the Lanterns — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Christ_of_the_Lanterns"
+    },
+    {
+      "label": "Capuchinos Square and the Christ of the Lanterns — Arte en Córdoba",
+      "url": "https://www.artencordoba.com/en/capuchinos-square-cordoba-cristo-faroles/"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The Christ at night",
+      "place": "Plaza de Capuchinos",
+      "era": "1794",
+      "hook": "Find the quiet whitewashed square of Capuchinos and the stone cross in its middle.",
+      "challenge": "What stands in a ring around the crucifix?",
+      "hints": [
+        "They're lit when it gets dark.",
+        "They give the statue its nickname."
+      ],
+      "story": "The stone crucifix was carved in 1794 for this Capuchin square. The wrought-iron lanterns around it gave it its name, the Christ of the Lanterns. At night, lit by them against the white walls, it's one of the most photographed corners of Córdoba.",
+      "facts": [
+        {
+          "value": "1794",
+          "label": "carved"
+        },
+        {
+          "value": "Capuchinos",
+          "label": "the square"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Le Christ de la nuit",
+      "place": "Place des Capucins",
+      "era": "1794",
+      "hook": "Trouvez la paisible place blanchie des Capucins et la croix de pierre en son centre.",
+      "challenge": "Qu'est-ce qui entoure le crucifix en cercle ?",
+      "hints": [
+        "On les allume à la tombée de la nuit.",
+        "Ils donnent son surnom à la statue."
+      ],
+      "story": "Le crucifix de pierre fut sculpté en 1794 pour cette place des Capucins. Les lanternes de fer forgé qui l'entourent lui ont donné son nom, le Christ aux Lanternes. La nuit, éclairé par elles contre les murs blancs, c'est l'un des coins les plus photographiés de Cordoue.",
+      "facts": [
+        {
+          "value": "1794",
+          "label": "sculpté"
+        },
+        {
+          "value": "Capucins",
+          "label": "la place"
+        }
+      ]
+    },
+    "es": {
+      "title": "El Cristo de la noche",
+      "place": "Plaza de Capuchinos",
+      "era": "1794",
+      "hook": "Busca la tranquila plaza encalada de Capuchinos y la cruz de piedra en su centro.",
+      "challenge": "¿Qué rodea al crucifijo en círculo?",
+      "hints": [
+        "Se encienden al anochecer.",
+        "Dan su apodo a la imagen."
+      ],
+      "story": "El crucifijo de piedra se talló en 1794 para esta plaza de los Capuchinos. Los faroles de hierro forjado que lo rodean le dieron su nombre, el Cristo de los Faroles. De noche, iluminado por ellos contra las paredes blancas, es uno de los rincones más fotografiados de Córdoba.",
+      "facts": [
+        {
+          "value": "1794",
+          "label": "tallado"
+        },
+        {
+          "value": "Capuchinos",
+          "label": "la plaza"
+        }
+      ]
+    },
+    "ar": {
+      "title": "المسيح في الليل",
+      "place": "ساحة الكبوشيين",
+      "era": "1794",
+      "hook": "ابحث عن ساحة الكبوشيين الهادئة ذات الجدران البيضاء والصليب الحجري في وسطها.",
+      "challenge": "ما الذي يقف في دائرة حول الصليب؟",
+      "hints": [
+        "تُضاء عند حلول الظلام.",
+        "هي التي أعطت التمثال لقبه."
+      ],
+      "story": "نُحت الصليب الحجري عام 1794 لساحة الكبوشيين هذه. وأعطته الفوانيس الحديدية المحيطة به اسمه: مسيح الفوانيس. وفي الليل، حين تضيئه أمام الجدران البيضاء، يصبح من أكثر زوايا قرطبة تصويراً.",
+      "facts": [
+        {
+          "value": "1794",
+          "label": "نُحت"
+        },
+        {
+          "value": "الكبوشيون",
+          "label": "الساحة"
+        }
+      ]
+    }
+  }
+}

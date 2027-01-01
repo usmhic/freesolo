@@ -1,11 +1,9 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BookOpenCheck,
   Camera,
   ChevronDown,
   Footprints,
-  Library,
   MapPinned,
   ScrollText,
   Sparkles,
@@ -27,7 +25,6 @@ import { SectionHeading } from "@/components/site/section-heading";
 export const revalidate = 60;
 
 const STEP_ICONS = [MapPinned, Footprints, Camera, Sparkles];
-const WHY_ICONS = [MapPinned, Library, BookOpenCheck, Users];
 const RANK_KEYS = ["day-tripper", "wanderer", "backpacker", "pathfinder", "trailblazer", "globetrotter", "cartographer"] as const;
 
 export default async function HomePage() {
@@ -87,7 +84,6 @@ export default async function HomePage() {
             <SectionHeading
               eyebrow={t.citiesEyebrow}
               title={fill(t.citiesTitle, { cities: cities.length, missions: cities.reduce((n, c) => n + c.lessons, 0) })}
-              lead={t.citiesLead}
               action={<Link href="/play" className="btn-outline">{t.allCities} <ArrowRight className="size-4" /></Link>}
             />
             <div className="rail mt-8 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
@@ -143,37 +139,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ── Why it works ─────────────────────────────────────────────────── */}
-      <section className="py-14 sm:py-24">
-        <div className="container-page">
-          <SectionHeading eyebrow={t.whyEyebrow} title={t.whyTitle} lead={t.whyLead} center />
-          <div className="mt-8 grid overflow-hidden rounded-3xl border border-line bg-surface sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
-            {t.why.map(([title, body], i) => {
-              const Icon = WHY_ICONS[i];
-              return (
-                <div
-                  key={title}
-                  className="flex gap-4 border-line p-5 not-first:border-t sm:block sm:p-7 sm:not-first:border-t-0 sm:[&:nth-child(n+3)]:border-t sm:even:border-s lg:[&:nth-child(n+3)]:border-t-0 lg:not-first:border-s"
-                >
-                  <Icon className="mt-0.5 size-6 shrink-0 text-sunset" />
-                  <div className="min-w-0">
-                    <h3 className="font-display text-lg font-bold sm:mt-4">{title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-soft sm:mt-2">{body}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* ── Group trips (live) ───────────────────────────────────────────── */}
       <section className="border-t border-line bg-surface/50 py-14 sm:py-20">
         <div className="container-page">
           <SectionHeading
             eyebrow={t.tripsEyebrow}
             title={t.tripsTitle}
-            lead={t.tripsLead}
             action={<Link href="/trips" className="btn-outline">{t.allTrips} <ArrowRight className="size-4" /></Link>}
           />
           {trips.length > 0 ? (

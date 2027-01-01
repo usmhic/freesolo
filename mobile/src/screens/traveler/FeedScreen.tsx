@@ -3,7 +3,7 @@ import React, { useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { FlatList, View } from "react-native";
 import { Icon } from "../../components/Icon";
 import { ListingCard } from "../../components/ListingCard";
-import { Chip, ChipRow, LoadFailed, Loading, Message, Refresh, Segments, T, Touch } from "../../components/ui";
+import { Chip, ChipRow, IconButton, LoadFailed, Loading, Message, Refresh, Segments, T, Touch } from "../../components/ui";
 import { fetchData } from "../../lib/api";
 import { TOPICS, type Topic } from "../../lib/listing";
 import type { Listing } from "../../lib/types";
@@ -49,6 +49,7 @@ export default function FeedScreen({ route, navigation: header }: any) {
         onCancelButtonPress: () => setSearch(""),
         onClose: () => setSearch(""),
       },
+      headerLeft: () => <IconButton icon="map" label="Map" onPress={() => navigation.navigate("ExploreMap")} />,
       headerRight: () => (
         <Touch
           accessibilityLabel={`City: ${city ?? "anywhere"}. Change`}

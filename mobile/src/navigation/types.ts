@@ -4,8 +4,8 @@ import type { Booking, BookingStatus, Listing } from "../lib/types";
 
 /** Each tab has its own native header, so each holds a small stack of its own. */
 export type TabParams = {
+  Play: undefined;
   Explore: NavigatorScreenParams<{ Feed: { city?: string } | undefined }> | undefined;
-  Map: undefined;
   Host: undefined;
   Alerts: undefined;
   Profile: undefined;
@@ -21,6 +21,11 @@ export type RootParams = {
   Main: NavigatorScreenParams<TabParams> | undefined;
   City: { city?: string } | undefined;
   Listing: { experienceId: string };
+  ExploreMap: undefined;
+  // The city game
+  PlayCity: { cityId: string; name?: string };
+  Mission: { lessonId: string; title?: string };
+  Passport: undefined;
   Booking: { listing: Listing };
   Confirmed: { listing: Listing; seats: number; status: BookingStatus };
   CreateListing: { kind: Listing["kind"] };

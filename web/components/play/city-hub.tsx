@@ -169,7 +169,7 @@ export function CityHub({ cityId, signedIn }: { cityId: string; signedIn: boolea
           <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-white/80">{city.country}</p>
           <h1 className="mt-1 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">{city.name}</h1>
           <p className="mt-2 font-display text-xl font-bold text-white/90">{city.tagline}</p>
-          <p className="mt-4 line-clamp-3 max-w-2xl leading-relaxed text-white/90 sm:line-clamp-none">{city.intro}</p>
+          <p className="mt-4 hidden max-w-2xl leading-relaxed text-white/90 sm:line-clamp-2">{city.intro}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             {next ? (
               <Link href={`/play/lessons/${next.id}`} className="btn bg-white px-6 py-3 text-[15px] text-navy shadow-lg hover:bg-white/90">

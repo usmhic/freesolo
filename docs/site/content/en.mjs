@@ -3,7 +3,7 @@ export default {
   meta: {
     title: 'A history game for people who travel alone',
     description:
-      'FreeSolo turns a city into short history missions you solve on the spot. Five cities, 33 missions, four languages, every fact sourced.',
+      'FreeSolo turns a city into short history missions you solve on the spot. Five cities, 38 missions, four languages, every fact sourced.',
     tagline: 'A history game for the city you’re in.',
   },
   hero: {
@@ -107,7 +107,7 @@ export default {
     done: [
       'Working today',
       [
-        '33 missions in Tangier, Porto, Córdoba, Rotterdam and Salzburg',
+        '38 missions in Tangier, Porto, Córdoba, Rotterdam and Salzburg',
         'French, English, Arabic and Spanish',
         'Group trips with requests, hosts and chat',
         'A website, and an iOS and Android app that runs but isn’t in the stores yet',

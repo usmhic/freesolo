@@ -11,7 +11,7 @@ export default {
     title: 'One API that knows the rules',
     lead: 'A Spring Boot API owns the data and the rules. A Next.js site and an Expo app play on top of it. The history itself is plain files in the repository.',
     facts: [
-      ['33', 'missions, one JSON file each'],
+      ['38', 'missions, one JSON file each'],
       ['4', 'languages in every mission'],
       ['1', 'database, with a schema per domain'],
       ['0', 'accounts needed for the first missions'],

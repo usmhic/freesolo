@@ -1,0 +1,127 @@
+{
+  "id": "rotterdam-markthal",
+  "lat": 51.92,
+  "lng": 4.4867,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "fruit",
+    "fruits",
+    "vegetables",
+    "fruit and vegetables",
+    "food",
+    "produce",
+    "légumes",
+    "fruits et légumes",
+    "frutas",
+    "verduras",
+    "frutas y verduras",
+    "comida",
+    "فواكه",
+    "خضروات",
+    "خضار",
+    "طعام"
+  ],
+  "rubric": "Correct if the player says the ceiling shows fruit, vegetables or other food, in any language.",
+  "sources": [
+    {
+      "label": "Market Hall (Rotterdam) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Market_Hall_(Rotterdam)"
+    },
+    {
+      "label": "The story of the building — Markthal",
+      "url": "https://www.markthal.nl/en/story-of-the-building"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A market under a rainbow",
+      "place": "Markthal",
+      "era": "2014",
+      "hook": "Step inside the giant horseshoe-shaped hall and look straight up.",
+      "challenge": "What is painted across the huge arched ceiling?",
+      "hints": [
+        "It matches what the stalls below are selling.",
+        "Think of a harvest spilling from the sky."
+      ],
+      "story": "The Markthal opened in 2014: a covered market with homes built into its arch. Its ceiling, the Horn of Plenty by Arno Coenen and Iris Roskam, is one of the largest artworks in the country. The windows in the ceiling belong to the apartments above.",
+      "facts": [
+        {
+          "value": "2014",
+          "label": "opened"
+        },
+        {
+          "value": "Horn of Plenty",
+          "label": "the ceiling's name"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un marché sous un arc-en-ciel",
+      "place": "Markthal",
+      "era": "2014",
+      "hook": "Entrez dans l'immense halle en fer à cheval et levez la tête.",
+      "challenge": "Qu'est-ce qui est peint sur l'immense voûte ?",
+      "hints": [
+        "Cela rappelle ce que vendent les étals en dessous.",
+        "Imaginez une récolte qui tombe du ciel."
+      ],
+      "story": "La Markthal a ouvert en 2014 : un marché couvert avec des logements dans son arche. Sa voûte, la Corne d'abondance d'Arno Coenen et Iris Roskam, est l'une des plus grandes œuvres d'art du pays. Les fenêtres dans la voûte sont celles des appartements.",
+      "facts": [
+        {
+          "value": "2014",
+          "label": "ouverture"
+        },
+        {
+          "value": "Corne d'abondance",
+          "label": "le nom de la voûte"
+        }
+      ]
+    },
+    "es": {
+      "title": "Un mercado bajo un arcoíris",
+      "place": "Markthal",
+      "era": "2014",
+      "hook": "Entra en el enorme mercado con forma de herradura y mira hacia arriba.",
+      "challenge": "¿Qué está pintado en el enorme techo abovedado?",
+      "hints": [
+        "Tiene que ver con lo que venden los puestos de abajo.",
+        "Imagina una cosecha que cae del cielo."
+      ],
+      "story": "La Markthal abrió en 2014: un mercado cubierto con viviendas dentro de su arco. Su techo, el Cuerno de la abundancia de Arno Coenen e Iris Roskam, es una de las mayores obras de arte del país. Las ventanas del techo son las de los pisos de arriba.",
+      "facts": [
+        {
+          "value": "2014",
+          "label": "apertura"
+        },
+        {
+          "value": "Cuerno de la abundancia",
+          "label": "nombre del techo"
+        }
+      ]
+    },
+    "ar": {
+      "title": "سوق تحت قوس قزح",
+      "place": "ماركتهال",
+      "era": "2014",
+      "hook": "ادخل القاعة الضخمة التي على شكل حدوة حصان وانظر إلى الأعلى.",
+      "challenge": "ماذا رُسم على السقف المقوّس الضخم؟",
+      "hints": [
+        "له علاقة بما تبيعه الأكشاك في الأسفل.",
+        "تخيّل محصولاً يتساقط من السماء."
+      ],
+      "story": "افتُتحت ماركتهال عام 2014: سوق مسقوف بُنيت المساكن داخل قوسه. وسقفها، «قرن الوفرة» للفنانين أرنو كوينن وإيريس روسكام، من أكبر الأعمال الفنية في البلاد. والنوافذ في السقف هي نوافذ الشقق في الأعلى.",
+      "facts": [
+        {
+          "value": "2014",
+          "label": "الافتتاح"
+        },
+        {
+          "value": "قرن الوفرة",
+          "label": "اسم السقف"
+        }
+      ]
+    }
+  }
+}

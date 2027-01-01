@@ -9,6 +9,10 @@ import { useAlerts } from "../context/AlertsContext";
 import { useAuth } from "../context/AuthContext";
 import AppliedScreen from "../screens/auth/AppliedScreen";
 import ApplyScreen from "../screens/auth/ApplyScreen";
+import MissionScreen from "../screens/play/MissionScreen";
+import PassportScreen from "../screens/play/PassportScreen";
+import PlayCityScreen from "../screens/play/PlayCityScreen";
+import PlayScreen from "../screens/play/PlayScreen";
 import SignInScreen from "../screens/auth/SignInScreen";
 import WelcomeScreen from "../screens/auth/WelcomeScreen";
 import VenueDashboardScreen from "../screens/business/VenueDashboardScreen";
@@ -63,8 +67,8 @@ function tab(name: string, Screen: ComponentType<any>, options: NativeStackNavig
   };
 }
 
+const PlayTab = tab("PlayHome", PlayScreen, { title: "Play" });
 const ExploreTab = tab("Feed", FeedScreen, { title: "Explore" });
-const MapTab = tab("ExploreMap", MapScreen, { title: "Map", headerLargeTitle: false });
 const HostTab = tab("Hosting", HostScreen, { title: "Host" });
 const AlertsTab = tab("AlertList", AlertsScreen, { title: "Alerts" });
 const ProfileTab = tab("Me", ProfileScreen, { title: "Profile" });
@@ -101,8 +105,8 @@ function Tabs({ icons }: { icons: TabIcons }) {
         tabBarMinimizeBehavior: "onScrollDown",
       }}
     >
+      <Tab.Screen name="Play" component={PlayTab} options={{ tabBarIcon: icons.Play }} />
       <Tab.Screen name="Explore" component={ExploreTab} options={{ tabBarIcon: icons.Explore }} />
-      <Tab.Screen name="Map" component={MapTab} options={{ tabBarIcon: icons.Map }} />
       <Tab.Screen name="Host" component={HostTab} options={{ tabBarIcon: icons.Host }} />
       <Tab.Screen
         name="Alerts"
@@ -138,6 +142,10 @@ export default function AppNavigator({ tabIcons }: { tabIcons: TabIcons }) {
             {() => <Tabs icons={tabIcons} />}
           </Stack.Screen>
           <Stack.Screen name="Listing" component={ListingScreen} options={{ title: "" }} />
+          <Stack.Screen name="ExploreMap" component={MapScreen} options={{ title: "Map" }} />
+          <Stack.Screen name="PlayCity" component={PlayCityScreen} options={{ title: "" }} />
+          <Stack.Screen name="Mission" component={MissionScreen} options={{ title: "" }} />
+          <Stack.Screen name="Passport" component={PassportScreen} options={{ title: "Passport" }} />
           <Stack.Screen name="UserProfile" component={UserProfileScreen} options={{ title: "" }} />
           <Stack.Screen name="GroupChat" component={GroupChatScreen} options={{ title: "Group chat" }} />
           <Stack.Screen name="HostRequests" component={HostRequestsScreen} options={{ title: "Your group" }} />
