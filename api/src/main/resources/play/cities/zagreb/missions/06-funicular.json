@@ -1,0 +1,116 @@
+{
+  "id": "zagreb-funicular",
+  "lat": 45.8136,
+  "lng": 15.9731,
+  "minutes": 5,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "2",
+    "two",
+    "deux",
+    "dos",
+    "zwei",
+    "dva",
+    "اثنتان",
+    "اثنان",
+    "عربتان"
+  ],
+  "rubric": "Correct if the player says two (cars).",
+  "sources": [
+    {
+      "label": "Zagreb Funicular — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Zagreb_Funicular"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A ride of one minute",
+      "place": "Zagreb Funicular",
+      "era": "1890",
+      "hook": "Find the little blue cable railway on Tomićeva street, just off Ilica, and watch it climb.",
+      "challenge": "How many cars run on the track?",
+      "hints": [
+        "When one goes up, another comes down.",
+        "Count them where they pass each other."
+      ],
+      "story": "The funicular opened in 1890 and links the Lower Town to the Upper Town. Its track is only 66 m long, one of the shortest in the world and one of the steepest. The ride takes about a minute.",
+      "facts": [
+        {
+          "value": "66 m",
+          "label": "of track"
+        },
+        {
+          "value": "1890",
+          "label": "opened"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un trajet d'une minute",
+      "place": "Funiculaire de Zagreb",
+      "era": "1890",
+      "hook": "Trouvez le petit funiculaire bleu de la rue Tomićeva, près d'Ilica, et regardez-le monter.",
+      "challenge": "Combien de voitures roulent sur la voie ?",
+      "hints": [
+        "Quand l'une monte, une autre descend.",
+        "Comptez-les là où elles se croisent."
+      ],
+      "story": "Le funiculaire a ouvert en 1890 et relie la ville basse à la ville haute. Sa voie ne mesure que 66 m : l'une des plus courtes du monde, et des plus raides. Le trajet dure environ une minute.",
+      "facts": [
+        {
+          "value": "66 m",
+          "label": "de voie"
+        },
+        {
+          "value": "1890",
+          "label": "ouverture"
+        }
+      ]
+    },
+    "es": {
+      "title": "Un viaje de un minuto",
+      "place": "Funicular de Zagreb",
+      "era": "1890",
+      "hook": "Busca el pequeño funicular azul de la calle Tomićeva, junto a Ilica, y míralo subir.",
+      "challenge": "¿Cuántos vagones circulan por la vía?",
+      "hints": [
+        "Cuando uno sube, otro baja.",
+        "Cuéntalos donde se cruzan."
+      ],
+      "story": "El funicular abrió en 1890 y une la ciudad baja con la alta. Su vía mide solo 66 m: una de las más cortas del mundo y de las más empinadas. El viaje dura un minuto más o menos.",
+      "facts": [
+        {
+          "value": "66 m",
+          "label": "de vía"
+        },
+        {
+          "value": "1890",
+          "label": "apertura"
+        }
+      ]
+    },
+    "ar": {
+      "title": "رحلة دقيقة واحدة",
+      "place": "قطار زغرب المائل",
+      "era": "1890",
+      "hook": "ابحث عن القطار المائل الأزرق الصغير في شارع توميتشيفا قرب شارع إليتسا، وراقبه يصعد.",
+      "challenge": "كم عربة تسير على السكة؟",
+      "hints": [
+        "حين تصعد واحدة تنزل أخرى.",
+        "عُدّها حيث تلتقيان."
+      ],
+      "story": "افتُتح القطار المائل عام 1890 ويربط المدينة السفلى بالعليا. طول سكته 66 متراً فقط، وهي من أقصر السكك في العالم وأشدّها انحداراً. وتستغرق الرحلة نحو دقيقة.",
+      "facts": [
+        {
+          "value": "66 م",
+          "label": "طول السكة"
+        },
+        {
+          "value": "1890",
+          "label": "الافتتاح"
+        }
+      ]
+    }
+  }
+}

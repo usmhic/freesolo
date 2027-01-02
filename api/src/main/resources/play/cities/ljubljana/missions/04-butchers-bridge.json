@@ -1,0 +1,118 @@
+{
+  "id": "ljubljana-butchers-bridge",
+  "lat": 46.0513,
+  "lng": 14.5081,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "padlocks",
+    "padlock",
+    "locks",
+    "love locks",
+    "lock",
+    "cadenas",
+    "candados",
+    "candado",
+    "ključavnice",
+    "أقفال",
+    "قفل"
+  ],
+  "rubric": "Correct if the player says padlocks or love locks.",
+  "sources": [
+    {
+      "label": "Butchers' Bridge — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Butchers%27_Bridge"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Love and strange statues",
+      "place": "Butchers' Bridge",
+      "era": "2010",
+      "hook": "Walk onto the new footbridge by the market and look at its steel wires.",
+      "challenge": "What have couples clipped onto the wires?",
+      "hints": [
+        "Each one comes with a key, usually thrown in the river.",
+        "It's a promise of love that won't open."
+      ],
+      "story": "The bridge opened in 2010, and couples soon began clipping padlocks to its wires. Look for Jakov Brdar's bronzes too: Adam and Eve leaving Paradise, a startled satyr and Prometheus running.",
+      "facts": [
+        {
+          "value": "2010",
+          "label": "opened"
+        },
+        {
+          "value": "Jakov Brdar",
+          "label": "sculptor"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Amour et statues étranges",
+      "place": "Pont des Bouchers",
+      "era": "2010",
+      "hook": "Avancez sur la passerelle récente, près du marché, et regardez ses câbles d'acier.",
+      "challenge": "Qu'ont accroché les couples aux câbles ?",
+      "hints": [
+        "Chacun vient avec une clé, souvent jetée dans la rivière.",
+        "C'est une promesse d'amour qui ne s'ouvre pas."
+      ],
+      "story": "Le pont a ouvert en 2010, et les couples y ont vite accroché des cadenas. Cherchez aussi les bronzes de Jakov Brdar : Adam et Ève chassés du paradis, un satyre effrayé et Prométhée en fuite.",
+      "facts": [
+        {
+          "value": "2010",
+          "label": "ouverture"
+        },
+        {
+          "value": "Jakov Brdar",
+          "label": "sculpteur"
+        }
+      ]
+    },
+    "es": {
+      "title": "Amor y estatuas extrañas",
+      "place": "Puente de los Carniceros",
+      "era": "2010",
+      "hook": "Sube a la pasarela nueva junto al mercado y mira sus cables de acero.",
+      "challenge": "¿Qué han enganchado las parejas a los cables?",
+      "hints": [
+        "Cada uno tiene una llave, casi siempre tirada al río.",
+        "Es una promesa de amor que no se abre."
+      ],
+      "story": "El puente abrió en 2010 y las parejas empezaron pronto a enganchar candados en sus cables. Busca también los bronces de Jakov Brdar: Adán y Eva saliendo del Paraíso, un sátiro asustado y Prometeo corriendo.",
+      "facts": [
+        {
+          "value": "2010",
+          "label": "apertura"
+        },
+        {
+          "value": "Jakov Brdar",
+          "label": "escultor"
+        }
+      ]
+    },
+    "ar": {
+      "title": "حب وتماثيل غريبة",
+      "place": "جسر الجزّارين",
+      "era": "2010",
+      "hook": "امشِ على جسر المشاة الجديد قرب السوق وانظر إلى أسلاكه الفولاذية.",
+      "challenge": "ماذا علّق العشاق على الأسلاك؟",
+      "hints": [
+        "لكل واحد مفتاح، يُرمى غالباً في النهر.",
+        "وعد حب لا يُفتح."
+      ],
+      "story": "افتُتح الجسر عام 2010، وسرعان ما بدأ العشاق يعلّقون الأقفال على أسلاكه. وابحث أيضاً عن تماثيل ياكوف بردار البرونزية: آدم وحواء يغادران الجنة، وساتير مذعور، وبروميثيوس يركض.",
+      "facts": [
+        {
+          "value": "2010",
+          "label": "الافتتاح"
+        },
+        {
+          "value": "ياكوف بردار",
+          "label": "النحّات"
+        }
+      ]
+    }
+  }
+}

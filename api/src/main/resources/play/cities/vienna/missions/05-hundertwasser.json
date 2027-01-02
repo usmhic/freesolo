@@ -1,0 +1,120 @@
+{
+  "id": "vienna-hundertwasser",
+  "lat": 48.2073,
+  "lng": 16.3943,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "trees",
+    "tree",
+    "plants",
+    "bäume",
+    "baum",
+    "arbres",
+    "arbre",
+    "árboles",
+    "arboles",
+    "árbol",
+    "أشجار",
+    "شجر",
+    "شجرة"
+  ],
+  "rubric": "Correct if the player says trees (or plants/bushes) growing on the building.",
+  "sources": [
+    {
+      "label": "Hundertwasserhaus — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hundertwasserhaus"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A house that hates straight lines",
+      "place": "Hundertwasserhaus",
+      "era": "1985",
+      "hook": "Stand on the corner of Löwengasse and Kegelgasse and take in the colourful, bumpy building.",
+      "challenge": "What grows out of the balconies and the roof?",
+      "hints": [
+        "They have roots in the flats.",
+        "The artist called them tenants."
+      ],
+      "story": "The painter Friedensreich Hundertwasser hated straight lines. His council housing, finished in 1985, has wavy floors, onion domes and about 250 trees and bushes on its roofs and terraces. People still live in its 53 flats, so admire it from the street.",
+      "facts": [
+        {
+          "value": "1985",
+          "label": "finished"
+        },
+        {
+          "value": "53",
+          "label": "flats"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Une maison qui déteste les lignes droites",
+      "place": "Maison Hundertwasser",
+      "era": "1985",
+      "hook": "Placez-vous à l'angle de la Löwengasse et de la Kegelgasse et regardez l'immeuble coloré et bosselé.",
+      "challenge": "Qu'est-ce qui pousse sur les balcons et le toit ?",
+      "hints": [
+        "Ils ont leurs racines dans les appartements.",
+        "L'artiste les appelait des locataires."
+      ],
+      "story": "Le peintre Friedensreich Hundertwasser détestait les lignes droites. Son immeuble social, achevé en 1985, a des sols ondulés, des bulbes et environ 250 arbres et arbustes sur ses toits et terrasses. Ses 53 logements sont habités : admirez-le depuis la rue.",
+      "facts": [
+        {
+          "value": "1985",
+          "label": "achevée"
+        },
+        {
+          "value": "53",
+          "label": "logements"
+        }
+      ]
+    },
+    "es": {
+      "title": "Una casa que odia las líneas rectas",
+      "place": "Casa Hundertwasser",
+      "era": "1985",
+      "hook": "Ponte en la esquina de Löwengasse y Kegelgasse y mira el edificio colorido y ondulado.",
+      "challenge": "¿Qué crece en los balcones y el tejado?",
+      "hints": [
+        "Tienen raíces en los pisos.",
+        "El artista los llamaba inquilinos."
+      ],
+      "story": "El pintor Friedensreich Hundertwasser odiaba las líneas rectas. Su edificio de viviendas sociales, terminado en 1985, tiene suelos ondulados, cúpulas de bulbo y unos 250 árboles y arbustos en tejados y terrazas. Sus 53 pisos están habitados, así que admíralo desde la calle.",
+      "facts": [
+        {
+          "value": "1985",
+          "label": "terminada"
+        },
+        {
+          "value": "53",
+          "label": "pisos"
+        }
+      ]
+    },
+    "ar": {
+      "title": "بيت يكره الخطوط المستقيمة",
+      "place": "بيت هوندرتفاسر",
+      "era": "1985",
+      "hook": "قف عند زاوية شارعي لوفنغاسه وكيغلغاسه وتأمّل المبنى الملوّن المتموّج.",
+      "challenge": "ما الذي ينمو من الشرفات والسطح؟",
+      "hints": [
+        "جذورها في الشقق.",
+        "سمّاها الفنان سكّاناً."
+      ],
+      "story": "كان الرسام فريدنسرايش هوندرتفاسر يكره الخطوط المستقيمة. ومبناه السكني الشعبي الذي اكتمل عام 1985 فيه أرضيات متموجة وقباب بصلية ونحو 250 شجرة وشجيرة على سطوحه وشرفاته. شققه الثلاث والخمسون مسكونة، فتأمّله من الشارع.",
+      "facts": [
+        {
+          "value": "1985",
+          "label": "اكتماله"
+        },
+        {
+          "value": "53",
+          "label": "شقة"
+        }
+      ]
+    }
+  }
+}

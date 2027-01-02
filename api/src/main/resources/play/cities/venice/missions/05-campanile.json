@@ -1,0 +1,122 @@
+{
+  "id": "venice-campanile",
+  "lat": 45.434,
+  "lng": 12.3389,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "angel",
+    "archangel",
+    "gabriel",
+    "archangel gabriel",
+    "ange",
+    "archange",
+    "ángel",
+    "angel gabriel",
+    "arcángel",
+    "angelo",
+    "arcangelo",
+    "ملاك",
+    "الملاك",
+    "جبريل",
+    "جبرائيل"
+  ],
+  "rubric": "Correct if the player says an angel (the archangel Gabriel).",
+  "sources": [
+    {
+      "label": "St Mark's Campanile — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/St_Mark%27s_Campanile"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The tower that fell down",
+      "place": "St Mark's Campanile",
+      "era": "1902 & 1912",
+      "hook": "Stand at the foot of the tall brick bell tower in St Mark's Square and look right to the top.",
+      "challenge": "What golden figure turns with the wind at the top?",
+      "hints": [
+        "It has wings but it isn't a lion.",
+        "A messenger from heaven."
+      ],
+      "story": "On 14 July 1902 the old bell tower collapsed into a pile of bricks. Venice rebuilt it 'where it was and how it was', and the new tower opened on 25 April 1912, Saint Mark's day. At the top, a gilded archangel Gabriel works as a weather vane.",
+      "facts": [
+        {
+          "value": "1902",
+          "label": "collapsed"
+        },
+        {
+          "value": "98.6 m",
+          "label": "tall"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Le clocher qui s'est effondré",
+      "place": "Campanile de Saint-Marc",
+      "era": "1902 et 1912",
+      "hook": "Placez-vous au pied du haut clocher de brique de la place Saint-Marc et regardez tout en haut.",
+      "challenge": "Quelle figure dorée tourne au vent au sommet ?",
+      "hints": [
+        "Elle a des ailes, mais ce n'est pas un lion.",
+        "Un messager du ciel."
+      ],
+      "story": "Le 14 juillet 1902, le vieux clocher s'est effondré en un tas de briques. Venise l'a rebâti « là où il était et comme il était », et le nouveau a ouvert le 25 avril 1912, jour de la Saint-Marc. Au sommet, un archange Gabriel doré sert de girouette.",
+      "facts": [
+        {
+          "value": "1902",
+          "label": "effondré"
+        },
+        {
+          "value": "98,6 m",
+          "label": "de haut"
+        }
+      ]
+    },
+    "es": {
+      "title": "La torre que se cayó",
+      "place": "Campanario de San Marcos",
+      "era": "1902 y 1912",
+      "hook": "Ponte al pie del alto campanario de ladrillo de la plaza de San Marcos y mira hasta arriba.",
+      "challenge": "¿Qué figura dorada gira con el viento en lo alto?",
+      "hints": [
+        "Tiene alas, pero no es un león.",
+        "Un mensajero del cielo."
+      ],
+      "story": "El 14 de julio de 1902 el viejo campanario se derrumbó en un montón de ladrillos. Venecia lo reconstruyó «donde estaba y como estaba», y el nuevo se inauguró el 25 de abril de 1912, día de San Marcos. En lo alto, un arcángel Gabriel dorado hace de veleta.",
+      "facts": [
+        {
+          "value": "1902",
+          "label": "derrumbe"
+        },
+        {
+          "value": "98,6 m",
+          "label": "de altura"
+        }
+      ]
+    },
+    "ar": {
+      "title": "البرج الذي سقط",
+      "place": "برج جرس القديس مرقس",
+      "era": "1902 و1912",
+      "hook": "قف عند أسفل برج الجرس الطويل المبني بالآجر في ساحة القديس مرقس وانظر إلى قمته.",
+      "challenge": "ما الشكل الذهبي الذي يدور مع الريح في القمة؟",
+      "hints": [
+        "له جناحان لكنه ليس أسداً.",
+        "رسول من السماء."
+      ],
+      "story": "في 14 يوليو 1902 انهار برج الجرس القديم كومةً من الآجر. فأعادت البندقية بناءه «حيث كان وكما كان»، وافتُتح البرج الجديد في 25 أبريل 1912، يوم القديس مرقس. وفي قمته تمثال مذهّب للملاك جبريل يعمل دوّارةً للريح.",
+      "facts": [
+        {
+          "value": "1902",
+          "label": "الانهيار"
+        },
+        {
+          "value": "98.6 م",
+          "label": "الارتفاع"
+        }
+      ]
+    }
+  }
+}

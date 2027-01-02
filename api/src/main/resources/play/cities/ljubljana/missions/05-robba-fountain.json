@@ -1,0 +1,117 @@
+{
+  "id": "ljubljana-robba-fountain",
+  "lat": 46.0497,
+  "lng": 14.5067,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "dolphin",
+    "dolphins",
+    "dauphin",
+    "dauphins",
+    "delfín",
+    "delfin",
+    "delfines",
+    "delfini",
+    "دلفين",
+    "دلافين"
+  ],
+  "rubric": "Correct if the player says dolphins. Jugs or water jars are also held, but the question asks for the animal.",
+  "sources": [
+    {
+      "label": "Robba Fountain — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Robba_Fountain"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Three rivers in marble",
+      "place": "Robba Fountain, Town Square",
+      "era": "1751",
+      "hook": "Find the white fountain in front of the Town Hall. Three bearded men sit in its basin.",
+      "challenge": "What animal does each river god hold?",
+      "hints": [
+        "It lives in the sea, not in rivers.",
+        "It's smiling and splashing."
+      ],
+      "story": "Francesco Robba carved the fountain in 1751. The three figures are the rivers Sava, Krka and Ljubljanica. The original is now safe in the National Gallery; the one in the square is a copy put up in 2006.",
+      "facts": [
+        {
+          "value": "1751",
+          "label": "unveiled"
+        },
+        {
+          "value": "3",
+          "label": "rivers"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Trois rivières en marbre",
+      "place": "Fontaine Robba, place de la Mairie",
+      "era": "1751",
+      "hook": "Trouvez la fontaine blanche devant l'hôtel de ville. Trois hommes barbus sont assis dans son bassin.",
+      "challenge": "Quel animal tient chaque dieu-fleuve ?",
+      "hints": [
+        "Il vit dans la mer, pas dans les rivières.",
+        "Il sourit et éclabousse."
+      ],
+      "story": "Francesco Robba a sculpté la fontaine en 1751. Les trois figures sont la Save, la Krka et la Ljubljanica. L'original est à l'abri à la Galerie nationale ; celle de la place est une copie installée en 2006.",
+      "facts": [
+        {
+          "value": "1751",
+          "label": "inaugurée"
+        },
+        {
+          "value": "3",
+          "label": "rivières"
+        }
+      ]
+    },
+    "es": {
+      "title": "Tres ríos de mármol",
+      "place": "Fuente de Robba, plaza del Ayuntamiento",
+      "era": "1751",
+      "hook": "Busca la fuente blanca frente al ayuntamiento. En su pila se sientan tres hombres con barba.",
+      "challenge": "¿Qué animal sostiene cada dios del río?",
+      "hints": [
+        "Vive en el mar, no en los ríos.",
+        "Sonríe y salpica."
+      ],
+      "story": "Francesco Robba talló la fuente en 1751. Las tres figuras son los ríos Sava, Krka y Ljubljanica. El original está a salvo en la Galería Nacional; la de la plaza es una copia colocada en 2006.",
+      "facts": [
+        {
+          "value": "1751",
+          "label": "inaugurada"
+        },
+        {
+          "value": "3",
+          "label": "ríos"
+        }
+      ]
+    },
+    "ar": {
+      "title": "ثلاثة أنهار من الرخام",
+      "place": "نافورة روبا، ساحة البلدية",
+      "era": "1751",
+      "hook": "ابحث عن النافورة البيضاء أمام مبنى البلدية. يجلس في حوضها ثلاثة رجال ملتحين.",
+      "challenge": "أي حيوان يحمله كل إله نهر؟",
+      "hints": [
+        "يعيش في البحر لا في الأنهار.",
+        "يبتسم ويرشّ الماء."
+      ],
+      "story": "نحت فرانتشيسكو روبا النافورة عام 1751. والتماثيل الثلاثة هي أنهار سافا وكركا وليوبليانيتسا. الأصل محفوظ اليوم في المعرض الوطني، وما في الساحة نسخة وُضعت عام 2006.",
+      "facts": [
+        {
+          "value": "1751",
+          "label": "الكشف عنها"
+        },
+        {
+          "value": "3",
+          "label": "أنهار"
+        }
+      ]
+    }
+  }
+}

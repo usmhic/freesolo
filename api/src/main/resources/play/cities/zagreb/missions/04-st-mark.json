@@ -1,0 +1,121 @@
+{
+  "id": "zagreb-st-mark",
+  "lat": 45.8164,
+  "lng": 15.9735,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "coats of arms",
+    "coat of arms",
+    "crests",
+    "crest",
+    "shields",
+    "blasons",
+    "blason",
+    "armoiries",
+    "escudos",
+    "escudo",
+    "grbovi",
+    "grb",
+    "شعارات",
+    "شعار"
+  ],
+  "rubric": "Correct if the player says coats of arms (crests, shields): Zagreb's and the old kingdom of Croatia, Slavonia and Dalmatia.",
+  "sources": [
+    {
+      "label": "St. Mark's Church, Zagreb — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/St._Mark%27s_Church,_Zagreb"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A roof you can read",
+      "place": "St. Mark's Church",
+      "era": "1878–1882",
+      "hook": "Walk to the little church on St. Mark's Square, between the parliament and the government.",
+      "challenge": "What do the coloured roof tiles show?",
+      "hints": [
+        "There are two of them, side by side.",
+        "One has a white castle on red."
+      ],
+      "story": "The church is medieval, but its tiled roof dates from a renovation of 1878–1882. One shows the arms of the Triune Kingdom of Croatia, Slavonia and Dalmatia; the other, Zagreb's white castle on red.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "coats of arms"
+        },
+        {
+          "value": "1882",
+          "label": "roof finished"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un toit qui se lit",
+      "place": "Église Saint-Marc",
+      "era": "1878–1882",
+      "hook": "Allez jusqu'à la petite église de la place Saint-Marc, entre le parlement et le gouvernement.",
+      "challenge": "Que montrent les tuiles colorées du toit ?",
+      "hints": [
+        "Il y en a deux, côte à côte.",
+        "L'un montre un château blanc sur fond rouge."
+      ],
+      "story": "L'église est médiévale, mais son toit de tuiles date d'une rénovation de 1878–1882. L'un montre les armes du royaume trinitaire de Croatie, Slavonie et Dalmatie ; l'autre, le château blanc sur fond rouge de Zagreb.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "blasons"
+        },
+        {
+          "value": "1882",
+          "label": "toit achevé"
+        }
+      ]
+    },
+    "es": {
+      "title": "Un tejado que se lee",
+      "place": "Iglesia de San Marcos",
+      "era": "1878–1882",
+      "hook": "Ve a la pequeña iglesia de la plaza de San Marcos, entre el parlamento y el gobierno.",
+      "challenge": "¿Qué muestran las tejas de colores del tejado?",
+      "hints": [
+        "Hay dos, uno al lado del otro.",
+        "Uno tiene un castillo blanco sobre rojo."
+      ],
+      "story": "La iglesia es medieval, pero su tejado de tejas es de una reforma de 1878–1882. Uno muestra el escudo del Reino Trino de Croacia, Eslavonia y Dalmacia; el otro, el castillo blanco sobre rojo de Zagreb.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "escudos"
+        },
+        {
+          "value": "1882",
+          "label": "tejado terminado"
+        }
+      ]
+    },
+    "ar": {
+      "title": "سقف يُقرأ",
+      "place": "كنيسة القديس مرقس",
+      "era": "1878–1882",
+      "hook": "اذهب إلى الكنيسة الصغيرة في ساحة القديس مرقس، بين البرلمان ومقر الحكومة.",
+      "challenge": "ماذا يُظهر بلاط السقف الملوّن؟",
+      "hints": [
+        "هناك اثنان جنباً إلى جنب.",
+        "في أحدهما قلعة بيضاء على خلفية حمراء."
+      ],
+      "story": "الكنيسة من العصور الوسطى، لكن سقفها المبلّط يعود إلى ترميم 1878–1882. يُظهر أحدهما شعار المملكة الثلاثية كرواتيا وسلافونيا ودالماسيا، والآخر قلعة زغرب البيضاء على الأحمر.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "شعاران"
+        },
+        {
+          "value": "1882",
+          "label": "اكتمال السقف"
+        }
+      ]
+    }
+  }
+}

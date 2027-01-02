@@ -1,0 +1,120 @@
+{
+  "id": "vienna-secession",
+  "lat": 48.2002,
+  "lng": 16.3657,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "laurel",
+    "laurel leaves",
+    "bay",
+    "bay leaves",
+    "laurier",
+    "feuilles de laurier",
+    "laurel",
+    "hojas de laurel",
+    "lorbeer",
+    "lorbeerblätter",
+    "غار",
+    "أوراق الغار",
+    "ورق الغار"
+  ],
+  "rubric": "Correct if the player says laurel (bay) leaves. 'Cabbage' is the nickname, not the plant: nudge them.",
+  "sources": [
+    {
+      "label": "Secession building — Vienna Secession",
+      "url": "https://secession.at/building"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The golden cabbage",
+      "place": "Secession Building",
+      "era": "1898",
+      "hook": "Walk to the white building on Friedrichstraße with a golden ball of leaves on top.",
+      "challenge": "What plant are the golden leaves?",
+      "hints": [
+        "It's the plant of victory crowns.",
+        "Critics gave the dome a vegetable nickname, but that's not the plant."
+      ],
+      "story": "Young artists broke away from the old academy and, in 1898, Joseph Maria Olbrich built them this hall. Its dome is woven from thousands of gilded iron laurel leaves. Critics mocked it as a 'cabbage head', and the name stuck with affection.",
+      "facts": [
+        {
+          "value": "1898",
+          "label": "opened"
+        },
+        {
+          "value": "3,000",
+          "label": "golden leaves"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Le chou doré",
+      "place": "Pavillon de la Sécession",
+      "era": "1898",
+      "hook": "Rendez-vous au bâtiment blanc de la Friedrichstraße surmonté d'une boule de feuilles dorées.",
+      "challenge": "De quelle plante sont les feuilles dorées ?",
+      "hints": [
+        "C'est la plante des couronnes de victoire.",
+        "Les critiques ont donné au dôme un surnom de légume, mais ce n'est pas la plante."
+      ],
+      "story": "De jeunes artistes ont quitté la vieille académie et, en 1898, Joseph Maria Olbrich leur a bâti ce pavillon. Son dôme est tressé de milliers de feuilles de laurier en fer doré. Les critiques l'ont moqué en « tête de chou », et le surnom est resté, avec tendresse.",
+      "facts": [
+        {
+          "value": "1898",
+          "label": "ouverture"
+        },
+        {
+          "value": "3 000",
+          "label": "feuilles dorées"
+        }
+      ]
+    },
+    "es": {
+      "title": "La col dorada",
+      "place": "Edificio de la Secesión",
+      "era": "1898",
+      "hook": "Ve al edificio blanco de la Friedrichstraße con una bola de hojas doradas encima.",
+      "challenge": "¿De qué planta son las hojas doradas?",
+      "hints": [
+        "Es la planta de las coronas de victoria.",
+        "Los críticos le pusieron a la cúpula un apodo de verdura, pero no es esa planta."
+      ],
+      "story": "Unos artistas jóvenes rompieron con la vieja academia y, en 1898, Joseph Maria Olbrich les construyó esta sala. Su cúpula está tejida con miles de hojas de laurel de hierro dorado. Los críticos se burlaron llamándola «cabeza de col», y el apodo se quedó con cariño.",
+      "facts": [
+        {
+          "value": "1898",
+          "label": "apertura"
+        },
+        {
+          "value": "3.000",
+          "label": "hojas doradas"
+        }
+      ]
+    },
+    "ar": {
+      "title": "الملفوفة الذهبية",
+      "place": "مبنى الانفصال",
+      "era": "1898",
+      "hook": "اذهب إلى المبنى الأبيض في شارع فريدريش شتراسه وفوقه كرة من أوراق ذهبية.",
+      "challenge": "من أي نبات هذه الأوراق الذهبية؟",
+      "hints": [
+        "هو نبات أكاليل النصر.",
+        "أطلق النقاد على القبة اسم خضار، لكنه ليس هذا النبات."
+      ],
+      "story": "انشقّ فنانون شباب عن الأكاديمية القديمة، وبنى لهم يوزف ماريا أولبريش هذه القاعة عام 1898. وقبتها منسوجة من آلاف أوراق الغار الحديدية المذهّبة. سخر منها النقاد وسمّوها «رأس الملفوف»، فبقي الاسم بمودّة.",
+      "facts": [
+        {
+          "value": "1898",
+          "label": "الافتتاح"
+        },
+        {
+          "value": "3000",
+          "label": "ورقة ذهبية"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "zagreb",
+  "order": 8,
+  "hidden": true,
+  "emoji": "☂️",
+  "colors": [
+    "#1D3557",
+    "#E63946"
+  ],
+  "center": [
+    45.8131,
+    15.9775
+  ],
+  "text": {
+    "en": {
+      "name": "Zagreb",
+      "country": "Croatia",
+      "tagline": "Red umbrellas, a noon cannon and a miracle in a gate",
+      "intro": "Two hilltop towns, Gradec and Kaptol, grew into one city. Climb their lanes and you'll find a roof painted with coats of arms, a cannon that fires every noon and a painting that came through a fire."
+    },
+    "fr": {
+      "name": "Zagreb",
+      "country": "Croatie",
+      "tagline": "Parasols rouges, canon de midi et miracle sous une porte",
+      "intro": "Deux villes perchées, Gradec et Kaptol, n'en ont formé qu'une. Montez leurs ruelles : un toit peint de blasons, un canon qui tonne chaque midi et un tableau sorti d'un incendie."
+    },
+    "es": {
+      "name": "Zagreb",
+      "country": "Croacia",
+      "tagline": "Sombrillas rojas, un cañón al mediodía y un milagro en una puerta",
+      "intro": "Dos pueblos en lo alto, Gradec y Kaptol, acabaron siendo una sola ciudad. Sube por sus calles y verás un tejado pintado de escudos, un cañón que dispara cada mediodía y un cuadro que salió de un incendio."
+    },
+    "ar": {
+      "name": "زغرب",
+      "country": "كرواتيا",
+      "tagline": "مظلات حمراء ومدفع الظهيرة ومعجزة في بوابة",
+      "intro": "بلدتان على تلّتين، غراديتس وكابتول، صارتا مدينة واحدة. اصعد أزقتهما لتجد سقفاً مرسوماً بالشعارات، ومدفعاً يُطلق كل ظهيرة، ولوحة نجت من حريق."
+    }
+  }
+}

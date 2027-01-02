@@ -1,0 +1,117 @@
+{
+  "id": "zagreb-stone-gate",
+  "lat": 45.8156,
+  "lng": 15.9752,
+  "minutes": 10,
+  "points": 150,
+  "free": true,
+  "accepted": [
+    "candles",
+    "candle",
+    "bougies",
+    "bougie",
+    "cierges",
+    "velas",
+    "vela",
+    "svijeće",
+    "شموع",
+    "شمعة"
+  ],
+  "rubric": "Correct if the player says candles.",
+  "sources": [
+    {
+      "label": "Stone Gate — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stone_Gate"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The painting that didn't burn",
+      "place": "Stone Gate",
+      "era": "1731",
+      "hook": "Walk up Radićeva street into the dark old gate of the Upper Town. Step inside and look at the shrine.",
+      "challenge": "What do people light in front of the painting?",
+      "hints": [
+        "They flicker.",
+        "You can buy them right there."
+      ],
+      "story": "In 1731 a great fire swept the Upper Town and burned this gate. Three days later a painting of the Virgin Mary was found in the ashes, undamaged. A shrine grew around it, and in 1991 she was named patron of Zagreb.",
+      "facts": [
+        {
+          "value": "1731",
+          "label": "the fire"
+        },
+        {
+          "value": "1991",
+          "label": "city patron"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Le tableau qui n'a pas brûlé",
+      "place": "Porte de Pierre",
+      "era": "1731",
+      "hook": "Montez la rue Radićeva jusqu'à la vieille porte sombre de la ville haute. Entrez et regardez le sanctuaire.",
+      "challenge": "Qu'allument les gens devant le tableau ?",
+      "hints": [
+        "Elles vacillent.",
+        "On peut les acheter sur place."
+      ],
+      "story": "En 1731, un grand incendie ravagea la ville haute et brûla cette porte. Trois jours plus tard, on trouva dans les cendres un tableau de la Vierge Marie, intact. Un sanctuaire est né autour, et en 1991 elle fut proclamée patronne de Zagreb.",
+      "facts": [
+        {
+          "value": "1731",
+          "label": "l'incendie"
+        },
+        {
+          "value": "1991",
+          "label": "patronne de la ville"
+        }
+      ]
+    },
+    "es": {
+      "title": "El cuadro que no ardió",
+      "place": "Puerta de Piedra",
+      "era": "1731",
+      "hook": "Sube por la calle Radićeva hasta la vieja puerta oscura de la ciudad alta. Entra y mira el santuario.",
+      "challenge": "¿Qué encienden las personas ante el cuadro?",
+      "hints": [
+        "Parpadean.",
+        "Las venden allí mismo."
+      ],
+      "story": "En 1731 un gran incendio arrasó la ciudad alta y quemó esta puerta. Tres días después se encontró entre las cenizas un cuadro de la Virgen María, intacto. Alrededor nació un santuario, y en 1991 fue proclamada patrona de Zagreb.",
+      "facts": [
+        {
+          "value": "1731",
+          "label": "el incendio"
+        },
+        {
+          "value": "1991",
+          "label": "patrona"
+        }
+      ]
+    },
+    "ar": {
+      "title": "اللوحة التي لم تحترق",
+      "place": "البوابة الحجرية",
+      "era": "1731",
+      "hook": "اصعد شارع راديتشيفا حتى البوابة القديمة المعتمة للمدينة العليا. ادخل وانظر إلى المزار.",
+      "challenge": "ماذا يُشعل الناس أمام اللوحة؟",
+      "hints": [
+        "ترتعش أضواؤها.",
+        "تُباع في المكان نفسه."
+      ],
+      "story": "عام 1731 اجتاح حريق كبير المدينة العليا وأحرق هذه البوابة. وبعد ثلاثة أيام وُجدت بين الرماد لوحة للسيدة العذراء سليمة. فنشأ حولها مزار، وفي عام 1991 أُعلنت شفيعة زغرب.",
+      "facts": [
+        {
+          "value": "1731",
+          "label": "الحريق"
+        },
+        {
+          "value": "1991",
+          "label": "شفيعة المدينة"
+        }
+      ]
+    }
+  }
+}

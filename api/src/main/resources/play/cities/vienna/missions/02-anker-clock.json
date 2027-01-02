@@ -1,0 +1,116 @@
+{
+  "id": "vienna-anker-clock",
+  "lat": 48.2114,
+  "lng": 16.3738,
+  "minutes": 10,
+  "points": 100,
+  "free": true,
+  "accepted": [
+    "12",
+    "twelve",
+    "douze",
+    "doce",
+    "zwölf",
+    "zwoelf",
+    "اثنا عشر",
+    "اثني عشر",
+    "١٢"
+  ],
+  "rubric": "Correct if the player says twelve (figures).",
+  "sources": [
+    {
+      "label": "Anker Clock — wien.info",
+      "url": "https://www.wien.info/en/sightseeing/sights/from-a-to-z/anker-clock-339092"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A clock that parades",
+      "place": "Anker Clock, Hoher Markt",
+      "era": "1911–1914",
+      "hook": "Find the bridge between two buildings on Hoher Markt. A figure slowly drifts across it. Come at noon if you can.",
+      "challenge": "How many figures cross the clock over twelve hours?",
+      "hints": [
+        "One for each hour of the dial.",
+        "At noon they all come out, one after another, each with its own music."
+      ],
+      "story": "The painter Franz Matsch designed this Art Nouveau clock for an insurance company, and it was built between 1911 and 1914. Figures from Vienna's history, some in pairs, float across it through the day.",
+      "facts": [
+        {
+          "value": "1914",
+          "label": "finished"
+        },
+        {
+          "value": "12:00",
+          "label": "full parade"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Une horloge qui défile",
+      "place": "Horloge Anker, Hoher Markt",
+      "era": "1911–1914",
+      "hook": "Trouvez le pont entre deux immeubles sur le Hoher Markt. Un personnage le traverse lentement. Venez à midi si vous pouvez.",
+      "challenge": "Combien de personnages traversent l'horloge en douze heures ?",
+      "hints": [
+        "Un par heure du cadran.",
+        "À midi, ils sortent tous, l'un après l'autre, chacun avec sa musique."
+      ],
+      "story": "Le peintre Franz Matsch a dessiné cette horloge Art nouveau pour une compagnie d'assurance, construite entre 1911 et 1914. Des figures de l'histoire de Vienne, parfois en couple, y défilent toute la journée.",
+      "facts": [
+        {
+          "value": "1914",
+          "label": "achevée"
+        },
+        {
+          "value": "12 h",
+          "label": "grand défilé"
+        }
+      ]
+    },
+    "es": {
+      "title": "Un reloj que desfila",
+      "place": "Reloj Anker, Hoher Markt",
+      "era": "1911–1914",
+      "hook": "Busca el puente entre dos edificios en el Hoher Markt. Una figura lo cruza despacio. Ven a mediodía si puedes.",
+      "challenge": "¿Cuántas figuras cruzan el reloj en doce horas?",
+      "hints": [
+        "Una por cada hora de la esfera.",
+        "A mediodía salen todas, una tras otra, cada una con su música."
+      ],
+      "story": "El pintor Franz Matsch diseñó este reloj modernista para una aseguradora, y se construyó entre 1911 y 1914. Figuras de la historia de Viena, algunas en pareja, lo cruzan durante el día.",
+      "facts": [
+        {
+          "value": "1914",
+          "label": "terminado"
+        },
+        {
+          "value": "12:00",
+          "label": "gran desfile"
+        }
+      ]
+    },
+    "ar": {
+      "title": "ساعة تستعرض",
+      "place": "ساعة أنكر، هوهر ماركت",
+      "era": "1911–1914",
+      "hook": "ابحث عن الجسر بين مبنيين في ساحة هوهر ماركت. تعبره شخصية ببطء. تعال عند الظهر إن استطعت.",
+      "challenge": "كم شخصية تعبر الساعة خلال اثنتي عشرة ساعة؟",
+      "hints": [
+        "واحدة لكل ساعة على الميناء.",
+        "عند الظهر تخرج كلها، واحدة تلو الأخرى، ومع كل منها موسيقاها."
+      ],
+      "story": "صمّم الرسام فرانتس ماتش هذه الساعة على طراز الفن الجديد لشركة تأمين، وبُنيت بين 1911 و1914. تعبرها طوال النهار شخصيات من تاريخ فيينا، بعضها أزواج.",
+      "facts": [
+        {
+          "value": "1914",
+          "label": "اكتمالها"
+        },
+        {
+          "value": "12:00",
+          "label": "العرض الكامل"
+        }
+      ]
+    }
+  }
+}

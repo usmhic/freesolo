@@ -20,6 +20,9 @@ import java.util.*;
  * play/cities/porto/missions/01-*.json     one file per mission, played in file-name order
  * </pre>
  *
+ * A city with {@code "hidden": true} in its city.json is not listed, but its page and missions
+ * open by their links, so a new city can be played and checked before it goes public.
+ *
  * Content lives in the repository so every fact is reviewed like code (see
  * play/README.md). A file that breaks the rules below stops the API from
  * starting, with a message naming the file's id and the problem.
@@ -94,7 +97,7 @@ public class PlayContent {
             List<LessonContent> inLang = loaded.missions().stream().map(m -> view(m, lang)).toList();
             CityText t = c.text().get(lang);
             cities.get(lang).put(c.id(), new CityContent(c.id(), t.name(), t.country(), c.emoji(), t.tagline(), t.intro(),
-                    c.colors(), c.order(), c.center(), c.photo(), inLang));
+                    c.colors(), c.order(), c.center(), c.photo(), inLang, Boolean.TRUE.equals(c.hidden())));
             inLang.forEach(l -> lessons.get(lang).put(l.id(), l));
         }
         loaded.missions().forEach(m -> lessonCity.put(m.id(), c.id()));
@@ -137,7 +140,13 @@ public class PlayContent {
 
     // ── Reads ────────────────────────────────────────────────────────────────
 
-    public Collection<CityContent> cities(String lang) {
+    /** The cities players can pick. Hidden ones are left out; see {@link #allCities}. */
+    public List<CityContent> cities(String lang) {
+        return cities.get(lang).values().stream().filter(c -> !c.hidden()).toList();
+    }
+
+    /** Every city, hidden ones included, for checks on the content itself. */
+    public Collection<CityContent> allCities(String lang) {
         return cities.get(lang).values();
     }
 

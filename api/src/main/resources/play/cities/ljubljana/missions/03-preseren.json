@@ -1,0 +1,115 @@
+{
+  "id": "ljubljana-preseren",
+  "lat": 46.0514,
+  "lng": 14.506,
+  "minutes": 10,
+  "points": 150,
+  "free": true,
+  "accepted": [
+    "julija",
+    "julia",
+    "julie",
+    "julija primic",
+    "julia primic",
+    "يوليا",
+    "يوليجا",
+    "جوليا"
+  ],
+  "rubric": "Correct if the player names Julija (Julija Primic), the woman whose bust is on the house the poet faces.",
+  "sources": [
+    {
+      "label": "Prešeren Monument (Ljubljana) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pre%C5%A1eren_Monument_(Ljubljana)"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The poet's long look",
+      "place": "Prešeren Monument",
+      "era": "1905",
+      "hook": "Stand by the statue of the poet France Prešeren. Follow his gaze across the square to a house.",
+      "challenge": "Whose face looks back at him from that house?",
+      "hints": [
+        "Look for a small bust on the façade.",
+        "She was the love of his life, and she never said yes."
+      ],
+      "story": "Slovenia's national poet loved Julija Primic, who married someone else. When his statue was put up in 1905, he was turned to face the window of the house where she had lived. Her bust is on that house, so they look at each other for ever.",
+      "facts": [
+        {
+          "value": "1905",
+          "label": "statue unveiled"
+        },
+        {
+          "value": "Julija",
+          "label": "his muse"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Le long regard du poète",
+      "place": "Monument Prešeren",
+      "era": "1905",
+      "hook": "Placez-vous près de la statue du poète France Prešeren. Suivez son regard jusqu'à une maison de l'autre côté de la place.",
+      "challenge": "Quel visage le regarde depuis cette maison ?",
+      "hints": [
+        "Cherchez un petit buste sur la façade.",
+        "C'était l'amour de sa vie, et elle n'a jamais dit oui."
+      ],
+      "story": "Le poète national slovène aimait Julija Primic, qui en épousa un autre. Quand sa statue fut érigée en 1905, on la tourna vers la fenêtre de la maison où elle avait vécu. Son buste orne cette maison : ils se regardent pour toujours.",
+      "facts": [
+        {
+          "value": "1905",
+          "label": "statue inaugurée"
+        },
+        {
+          "value": "Julija",
+          "label": "sa muse"
+        }
+      ]
+    },
+    "es": {
+      "title": "La larga mirada del poeta",
+      "place": "Monumento a Prešeren",
+      "era": "1905",
+      "hook": "Ponte junto a la estatua del poeta France Prešeren. Sigue su mirada hasta una casa al otro lado de la plaza.",
+      "challenge": "¿Qué rostro le devuelve la mirada desde esa casa?",
+      "hints": [
+        "Busca un pequeño busto en la fachada.",
+        "Fue el amor de su vida, y nunca le dijo que sí."
+      ],
+      "story": "El poeta nacional de Eslovenia amaba a Julija Primic, que se casó con otro. Cuando levantaron su estatua en 1905, la orientaron hacia la ventana de la casa donde ella vivió. Su busto está en esa casa, así que se miran para siempre.",
+      "facts": [
+        {
+          "value": "1905",
+          "label": "estatua inaugurada"
+        },
+        {
+          "value": "Julija",
+          "label": "su musa"
+        }
+      ]
+    },
+    "ar": {
+      "title": "نظرة الشاعر الطويلة",
+      "place": "نصب بريشيرن",
+      "era": "1905",
+      "hook": "قف قرب تمثال الشاعر فرانتسه بريشيرن. تتبّع نظرته عبر الساحة حتى تصل إلى بيت.",
+      "challenge": "وجه من يبادله النظر من ذلك البيت؟",
+      "hints": [
+        "ابحث عن تمثال نصفي صغير على الواجهة.",
+        "كانت حب حياته، ولم تقبل به قط."
+      ],
+      "story": "أحبّ شاعر سلوفينيا الوطني يوليا بريميتس، لكنها تزوجت غيره. وحين نُصب تمثاله عام 1905 وُجّه نحو نافذة البيت الذي سكنته. وعلى ذلك البيت تمثالها النصفي، فهما يتبادلان النظر إلى الأبد.",
+      "facts": [
+        {
+          "value": "1905",
+          "label": "إزاحة الستار"
+        },
+        {
+          "value": "يوليا",
+          "label": "ملهمته"
+        }
+      ]
+    }
+  }
+}

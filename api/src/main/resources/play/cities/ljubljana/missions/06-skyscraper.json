@@ -1,0 +1,115 @@
+{
+  "id": "ljubljana-skyscraper",
+  "lat": 46.0528,
+  "lng": 14.5032,
+  "minutes": 10,
+  "points": 200,
+  "free": false,
+  "accepted": [
+    "13",
+    "thirteen",
+    "treize",
+    "trece",
+    "dreizehn",
+    "trinajst",
+    "ثلاثة عشر",
+    "ثلاث عشرة"
+  ],
+  "rubric": "Correct if the player says thirteen (storeys).",
+  "sources": [
+    {
+      "label": "Nebotičnik — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Neboti%C4%8Dnik"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The skyscraper of 1933",
+      "place": "Nebotičnik",
+      "era": "1933",
+      "hook": "Stand on the corner of Slovenska and Štefanova street and look up at the white tower.",
+      "challenge": "How many storeys does it have?",
+      "hints": [
+        "Count from the street to the café at the top.",
+        "Some people think it's an unlucky number."
+      ],
+      "story": "Nebotičnik means 'skyscraper', and in 1933 it earned the name: at about 70 m it was the tallest building in Yugoslavia and, for a while, one of Europe's tallest homes. Vladimir Šubic designed it. The café on top still has a view over the old town.",
+      "facts": [
+        {
+          "value": "1933",
+          "label": "opened"
+        },
+        {
+          "value": "70 m",
+          "label": "tall"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Le gratte-ciel de 1933",
+      "place": "Nebotičnik",
+      "era": "1933",
+      "hook": "Placez-vous à l'angle des rues Slovenska et Štefanova et levez les yeux vers la tour blanche.",
+      "challenge": "Combien d'étages compte-t-il ?",
+      "hints": [
+        "Comptez de la rue jusqu'au café du sommet.",
+        "Certains trouvent ce nombre porte-malheur."
+      ],
+      "story": "Nebotičnik signifie « gratte-ciel », et en 1933 il méritait ce nom : avec environ 70 m, c'était le plus haut bâtiment de Yougoslavie et, un temps, l'un des plus hauts immeubles d'habitation d'Europe. Vladimir Šubic l'a dessiné. Le café du sommet domine toujours la vieille ville.",
+      "facts": [
+        {
+          "value": "1933",
+          "label": "ouverture"
+        },
+        {
+          "value": "70 m",
+          "label": "de haut"
+        }
+      ]
+    },
+    "es": {
+      "title": "El rascacielos de 1933",
+      "place": "Nebotičnik",
+      "era": "1933",
+      "hook": "Ponte en la esquina de las calles Slovenska y Štefanova y mira la torre blanca.",
+      "challenge": "¿Cuántas plantas tiene?",
+      "hints": [
+        "Cuenta desde la calle hasta el café de arriba.",
+        "Hay quien cree que es un número de mala suerte."
+      ],
+      "story": "Nebotičnik significa «rascacielos», y en 1933 se ganó el nombre: con unos 70 m era el edificio más alto de Yugoslavia y, durante un tiempo, uno de los edificios de viviendas más altos de Europa. Lo diseñó Vladimir Šubic. El café de arriba sigue mirando al casco antiguo.",
+      "facts": [
+        {
+          "value": "1933",
+          "label": "apertura"
+        },
+        {
+          "value": "70 m",
+          "label": "de altura"
+        }
+      ]
+    },
+    "ar": {
+      "title": "ناطحة سحاب 1933",
+      "place": "نيبوتيتشنيك",
+      "era": "1933",
+      "hook": "قف عند زاوية شارعي سلوفينسكا وشتيفانوفا وانظر إلى البرج الأبيض.",
+      "challenge": "كم طابقاً فيه؟",
+      "hints": [
+        "عُدّ من الشارع حتى المقهى في الأعلى.",
+        "يظن بعض الناس أنه رقم نحس."
+      ],
+      "story": "نيبوتيتشنيك تعني «ناطحة سحاب»، وقد استحقت الاسم عام 1933: فبارتفاع نحو 70 متراً كانت أعلى مبنى في يوغوسلافيا، ولفترة من أعلى المباني السكنية في أوروبا. صمّمها فلاديمير شوبيتس. وما زال المقهى في قمتها يطل على المدينة القديمة.",
+      "facts": [
+        {
+          "value": "1933",
+          "label": "الافتتاح"
+        },
+        {
+          "value": "70 م",
+          "label": "الارتفاع"
+        }
+      ]
+    }
+  }
+}

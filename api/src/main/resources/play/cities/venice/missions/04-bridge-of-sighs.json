@@ -1,0 +1,120 @@
+{
+  "id": "venice-bridge-of-sighs",
+  "lat": 45.434,
+  "lng": 12.3409,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "flowers",
+    "flower",
+    "fleurs",
+    "fleur",
+    "flores",
+    "flor",
+    "fiori",
+    "fiore",
+    "petals",
+    "زهور",
+    "أزهار",
+    "وردة",
+    "ورود"
+  ],
+  "rubric": "Correct if the player says flowers (the stone grilles are carved as flowers).",
+  "sources": [
+    {
+      "label": "Bridge of Sighs — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Bridge_of_Sighs"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The prisoners' last view",
+      "place": "Bridge of Sighs",
+      "era": "c. 1600",
+      "hook": "Stand on the Ponte della Paglia by the water and look at the white covered bridge across the little canal.",
+      "challenge": "What shape are the stone grilles in its windows?",
+      "hints": [
+        "Look closely: they're not plain bars.",
+        "Each has eight petals."
+      ],
+      "story": "Built soon after 1600, the bridge joins the Doge's Palace to the New Prison. Its small windows are filled with stone carved as flowers. Lord Byron made the name famous: the sighs of prisoners catching a last glimpse of the lagoon.",
+      "facts": [
+        {
+          "value": "1600",
+          "label": "begun"
+        },
+        {
+          "value": "Byron",
+          "label": "named it in English"
+        }
+      ]
+    },
+    "fr": {
+      "title": "La dernière vue des prisonniers",
+      "place": "Pont des Soupirs",
+      "era": "vers 1600",
+      "hook": "Placez-vous sur le Ponte della Paglia, au bord de l'eau, et regardez le pont blanc couvert au-dessus du petit canal.",
+      "challenge": "Quelle forme ont les grilles de pierre de ses fenêtres ?",
+      "hints": [
+        "Regardez bien : ce ne sont pas de simples barreaux.",
+        "Chacune a huit pétales."
+      ],
+      "story": "Bâti peu après 1600, le pont relie le palais des Doges aux Prisons neuves. Ses petites fenêtres sont fermées de pierre sculptée en fleurs. Lord Byron a rendu le nom célèbre : les soupirs des prisonniers apercevant une dernière fois la lagune.",
+      "facts": [
+        {
+          "value": "1600",
+          "label": "commencé"
+        },
+        {
+          "value": "Byron",
+          "label": "l'a nommé en anglais"
+        }
+      ]
+    },
+    "es": {
+      "title": "La última vista de los presos",
+      "place": "Puente de los Suspiros",
+      "era": "hacia 1600",
+      "hook": "Ponte en el Ponte della Paglia, junto al agua, y mira el puente blanco cubierto sobre el pequeño canal.",
+      "challenge": "¿Qué forma tienen las celosías de piedra de sus ventanas?",
+      "hints": [
+        "Fíjate: no son simples barrotes.",
+        "Cada una tiene ocho pétalos."
+      ],
+      "story": "Construido poco después de 1600, el puente une el Palacio Ducal con las Prisiones Nuevas. Sus ventanitas están cerradas con piedra tallada en forma de flores. Lord Byron hizo famoso el nombre: los suspiros de los presos al ver la laguna por última vez.",
+      "facts": [
+        {
+          "value": "1600",
+          "label": "empezado"
+        },
+        {
+          "value": "Byron",
+          "label": "le dio el nombre en inglés"
+        }
+      ]
+    },
+    "ar": {
+      "title": "آخر ما يراه السجناء",
+      "place": "جسر التنهدات",
+      "era": "نحو 1600",
+      "hook": "قف على جسر باليا عند الماء وانظر إلى الجسر الأبيض المسقوف فوق القناة الصغيرة.",
+      "challenge": "ما شكل الشبكات الحجرية في نوافذه؟",
+      "hints": [
+        "دقّق النظر: ليست قضباناً عادية.",
+        "لكل منها ثماني بتلات."
+      ],
+      "story": "بُني الجسر بُعيد عام 1600، ويصل قصر الدوق بالسجن الجديد. ونوافذه الصغيرة مسدودة بحجر منحوت على شكل زهور. وجعل اللورد بايرون الاسم مشهوراً: تنهدات السجناء وهم يلقون آخر نظرة على البحيرة.",
+      "facts": [
+        {
+          "value": "1600",
+          "label": "بدء البناء"
+        },
+        {
+          "value": "بايرون",
+          "label": "سمّاه بالإنجليزية"
+        }
+      ]
+    }
+  }
+}

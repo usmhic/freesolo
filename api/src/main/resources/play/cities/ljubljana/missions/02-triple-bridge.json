@@ -1,0 +1,115 @@
+{
+  "id": "ljubljana-triple-bridge",
+  "lat": 46.051,
+  "lng": 14.5063,
+  "minutes": 10,
+  "points": 100,
+  "free": true,
+  "accepted": [
+    "3",
+    "three",
+    "trois",
+    "tres",
+    "drei",
+    "tri",
+    "ثلاثة",
+    "ثلاث"
+  ],
+  "rubric": "Correct if the player says three (bridges).",
+  "sources": [
+    {
+      "label": "Triple Bridge — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Triple_Bridge"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "One bridge, or three?",
+      "place": "Triple Bridge",
+      "era": "1842 & 1932",
+      "hook": "Stand at the foot of the bridge by Prešeren Square and look along the river.",
+      "challenge": "How many bridges make up the Triple Bridge?",
+      "hints": [
+        "The name gives it away.",
+        "Count the walkways side by side."
+      ],
+      "story": "The stone bridge in the middle opened in 1842. Too narrow for the crowds, it got two footbridges on either side, designed by Jože Plečnik and opened in 1932. Together they fan out like a welcome into the old town.",
+      "facts": [
+        {
+          "value": "1842",
+          "label": "middle bridge"
+        },
+        {
+          "value": "1932",
+          "label": "Plečnik's two"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un pont, ou trois ?",
+      "place": "Triple Pont",
+      "era": "1842 et 1932",
+      "hook": "Placez-vous au pied du pont, côté place Prešeren, et regardez le long de la rivière.",
+      "challenge": "Combien de ponts forment le Triple Pont ?",
+      "hints": [
+        "Le nom vous aide.",
+        "Comptez les passages côte à côte."
+      ],
+      "story": "Le pont de pierre central a ouvert en 1842. Trop étroit pour la foule, il a reçu deux passerelles de part et d'autre, dessinées par Jože Plečnik et ouvertes en 1932. Ensemble, elles s'ouvrent en éventail vers la vieille ville.",
+      "facts": [
+        {
+          "value": "1842",
+          "label": "pont central"
+        },
+        {
+          "value": "1932",
+          "label": "les deux de Plečnik"
+        }
+      ]
+    },
+    "es": {
+      "title": "¿Un puente o tres?",
+      "place": "Triple Puente",
+      "era": "1842 y 1932",
+      "hook": "Ponte al pie del puente, junto a la plaza Prešeren, y mira a lo largo del río.",
+      "challenge": "¿Cuántos puentes forman el Triple Puente?",
+      "hints": [
+        "El nombre te lo dice.",
+        "Cuenta los pasos que van en paralelo."
+      ],
+      "story": "El puente de piedra del centro abrió en 1842. Era estrecho para tanta gente, así que Jože Plečnik le añadió dos pasarelas, una a cada lado, abiertas en 1932. Juntos se abren en abanico hacia el casco antiguo.",
+      "facts": [
+        {
+          "value": "1842",
+          "label": "puente central"
+        },
+        {
+          "value": "1932",
+          "label": "los dos de Plečnik"
+        }
+      ]
+    },
+    "ar": {
+      "title": "جسر واحد أم ثلاثة؟",
+      "place": "الجسر الثلاثي",
+      "era": "1842 و1932",
+      "hook": "قف عند طرف الجسر قرب ساحة بريشيرن وانظر على امتداد النهر.",
+      "challenge": "كم جسراً يتكوّن منه الجسر الثلاثي؟",
+      "hints": [
+        "الاسم يكشف الجواب.",
+        "عُدّ الممرات المتجاورة."
+      ],
+      "story": "افتُتح الجسر الحجري في الوسط عام 1842. ولأنه ضاق بالناس، أضاف إليه المعماري يوجيه بليتشنيك جسرين للمشاة على جانبيه افتُتحا عام 1932. ويتفرّع الثلاثة معاً كأنها ترحيب بالمدينة القديمة.",
+      "facts": [
+        {
+          "value": "1842",
+          "label": "الجسر الأوسط"
+        },
+        {
+          "value": "1932",
+          "label": "جسرا بليتشنيك"
+        }
+      ]
+    }
+  }
+}

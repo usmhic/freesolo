@@ -1,0 +1,40 @@
+{
+  "id": "vienna",
+  "order": 7,
+  "hidden": true,
+  "emoji": "🎡",
+  "colors": [
+    "#5A1E2B",
+    "#D9A441"
+  ],
+  "center": [
+    48.2085,
+    16.3721
+  ],
+  "text": {
+    "en": {
+      "name": "Vienna",
+      "country": "Austria",
+      "tagline": "Emperors, a golden cabbage and a wobbly house",
+      "intro": "The Habsburgs ruled an empire from here for centuries. They left a cathedral with a patterned roof and churches built to end plagues. Then artists rebelled, and the city got golden domes and houses with trees for tenants."
+    },
+    "fr": {
+      "name": "Vienne",
+      "country": "Autriche",
+      "tagline": "Des empereurs, un chou doré et une maison qui ondule",
+      "intro": "Les Habsbourg ont gouverné un empire d'ici pendant des siècles. Ils ont laissé une cathédrale au toit à motifs et des églises bâties contre la peste. Puis des artistes se sont rebellés, et la ville a reçu des dômes dorés et des maisons où les arbres sont locataires."
+    },
+    "es": {
+      "name": "Viena",
+      "country": "Austria",
+      "tagline": "Emperadores, una col dorada y una casa ondulada",
+      "intro": "Los Habsburgo gobernaron un imperio desde aquí durante siglos. Dejaron una catedral con el tejado dibujado e iglesias levantadas contra la peste. Luego los artistas se rebelaron, y la ciudad ganó cúpulas doradas y casas donde los árboles son inquilinos."
+    },
+    "ar": {
+      "name": "فيينا",
+      "country": "النمسا",
+      "tagline": "أباطرة وملفوف ذهبي وبيت متموّج",
+      "intro": "حكم آل هابسبورغ إمبراطورية من هنا طوال قرون. وتركوا كاتدرائية بسقف مزخرف وكنائس بُنيت لوقف الطاعون. ثم تمرّد الفنانون، فنالت المدينة قباباً ذهبية وبيوتاً تسكنها الأشجار."
+    }
+  }
+}

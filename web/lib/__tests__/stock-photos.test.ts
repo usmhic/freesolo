@@ -16,7 +16,9 @@ describe("stock photos", () => {
       ];
       expect(photos).toEqual(expected.map(({ url, page, author, license }) => ({ url, page, author, license })));
     }
-    expect(CITY_PHOTOS.map((c) => c.city).sort()).toEqual(readdirSync(cities).filter((n) => !n.includes(".")).sort());
+    // Every city with a photo of its own is listed; new cities without photos yet keep the gradient.
+    const withPhotos = readdirSync(cities).filter((n) => !n.includes(".") && json(join(cities, n, "city.json")).photo);
+    expect(CITY_PHOTOS.map((c) => c.city).sort()).toEqual(withPhotos.sort());
   });
 
   it("only uses photos that ship with the web app", () => {

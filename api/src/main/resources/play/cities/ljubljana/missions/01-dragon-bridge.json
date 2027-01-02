@@ -1,0 +1,116 @@
+{
+  "id": "ljubljana-dragon-bridge",
+  "lat": 46.0522,
+  "lng": 14.5103,
+  "minutes": 10,
+  "points": 100,
+  "free": true,
+  "accepted": [
+    "4",
+    "four",
+    "quatre",
+    "cuatro",
+    "vier",
+    "štiri",
+    "أربعة",
+    "اربعة",
+    "أربع"
+  ],
+  "rubric": "Correct if the player says four (big dragons at the corners). Twenty in all counts as close but the question asks for the big corner ones.",
+  "sources": [
+    {
+      "label": "Dragon Bridge (Ljubljana) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Bridge_(Ljubljana)"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Here be dragons",
+      "place": "Dragon Bridge",
+      "era": "1901",
+      "hook": "Walk onto the bridge over the Ljubljanica and look at its corners.",
+      "challenge": "How many big dragons guard the corners?",
+      "hints": [
+        "Count one per corner.",
+        "Ignore the little ones on the railings."
+      ],
+      "story": "The bridge opened in 1901 and the dragon became the city's emblem. Four big copper dragons sit at the corners, with sixteen small ones along the sides. Locals say the dragons wag their tails when a virgin walks across.",
+      "facts": [
+        {
+          "value": "1901",
+          "label": "opened"
+        },
+        {
+          "value": "20",
+          "label": "dragons in all"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Ici vivent des dragons",
+      "place": "Pont des Dragons",
+      "era": "1901",
+      "hook": "Avancez sur le pont au-dessus de la Ljubljanica et regardez ses coins.",
+      "challenge": "Combien de grands dragons gardent les coins ?",
+      "hints": [
+        "Un par coin.",
+        "Ignorez les petits sur les rambardes."
+      ],
+      "story": "Le pont a ouvert en 1901 et le dragon est devenu l'emblème de la ville. Quatre grands dragons de cuivre trônent aux coins, et seize petits longent les côtés. On raconte qu'ils remuent la queue quand une vierge traverse.",
+      "facts": [
+        {
+          "value": "1901",
+          "label": "ouverture"
+        },
+        {
+          "value": "20",
+          "label": "dragons en tout"
+        }
+      ]
+    },
+    "es": {
+      "title": "Aquí hay dragones",
+      "place": "Puente de los Dragones",
+      "era": "1901",
+      "hook": "Sube al puente sobre el Ljubljanica y mira sus esquinas.",
+      "challenge": "¿Cuántos dragones grandes vigilan las esquinas?",
+      "hints": [
+        "Uno por esquina.",
+        "No cuentes los pequeños de las barandillas."
+      ],
+      "story": "El puente abrió en 1901 y el dragón se convirtió en el emblema de la ciudad. Cuatro grandes dragones de cobre ocupan las esquinas y dieciséis pequeños adornan los lados. Dicen que mueven la cola cuando cruza una virgen.",
+      "facts": [
+        {
+          "value": "1901",
+          "label": "apertura"
+        },
+        {
+          "value": "20",
+          "label": "dragones en total"
+        }
+      ]
+    },
+    "ar": {
+      "title": "هنا تعيش التنانين",
+      "place": "جسر التنانين",
+      "era": "1901",
+      "hook": "امشِ على الجسر فوق نهر ليوبليانيتسا وانظر إلى زواياه.",
+      "challenge": "كم تنيناً كبيراً يحرس الزوايا؟",
+      "hints": [
+        "واحد في كل زاوية.",
+        "لا تعدّ التنانين الصغيرة على الحواجز."
+      ],
+      "story": "افتُتح الجسر عام 1901 وصار التنين شعار المدينة. أربعة تنانين نحاسية كبيرة في الزوايا، وستة عشر صغيراً على الجانبين. ويقول الأهالي إنها تهزّ ذيولها حين تعبر عذراء.",
+      "facts": [
+        {
+          "value": "1901",
+          "label": "الافتتاح"
+        },
+        {
+          "value": "20",
+          "label": "تنيناً في المجموع"
+        }
+      ]
+    }
+  }
+}

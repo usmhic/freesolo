@@ -1,0 +1,115 @@
+{
+  "id": "vienna-karlskirche",
+  "lat": 48.1982,
+  "lng": 16.3718,
+  "minutes": 10,
+  "points": 150,
+  "free": true,
+  "accepted": [
+    "2",
+    "two",
+    "deux",
+    "dos",
+    "zwei",
+    "اثنان",
+    "اثنتان",
+    "عمودان"
+  ],
+  "rubric": "Correct if the player says two (columns).",
+  "sources": [
+    {
+      "label": "Karlskirche — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Karlskirche"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A church against the plague",
+      "place": "Karlskirche",
+      "era": "1716–1737",
+      "hook": "Stand by the pond on Karlsplatz and look at the church's front, with its great green dome.",
+      "challenge": "How many giant columns stand on either side of the entrance?",
+      "hints": [
+        "They are carved in spirals, like a comic strip going up.",
+        "Count the ones taller than the roof."
+      ],
+      "story": "In 1713, after Vienna's last great plague, Emperor Charles VI vowed to build a church to Saint Charles Borromeo, a healer of the sick. Fischer von Erlach designed it. Its columns copy Trajan's Column in Rome, and their spiral reliefs tell the saint's life.",
+      "facts": [
+        {
+          "value": "1713",
+          "label": "the vow"
+        },
+        {
+          "value": "1737",
+          "label": "finished"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Une église contre la peste",
+      "place": "Karlskirche",
+      "era": "1716–1737",
+      "hook": "Placez-vous près du bassin de la Karlsplatz et regardez la façade de l'église et son grand dôme vert.",
+      "challenge": "Combien de colonnes géantes encadrent l'entrée ?",
+      "hints": [
+        "Elles sont sculptées en spirale, comme une bande dessinée qui monte.",
+        "Comptez celles plus hautes que le toit."
+      ],
+      "story": "En 1713, après la dernière grande peste de Vienne, l'empereur Charles VI fit vœu de bâtir une église à saint Charles Borromée, guérisseur des malades. Fischer von Erlach l'a dessinée. Ses colonnes imitent la colonne Trajane de Rome, et leurs reliefs en spirale racontent la vie du saint.",
+      "facts": [
+        {
+          "value": "1713",
+          "label": "le vœu"
+        },
+        {
+          "value": "1737",
+          "label": "achevée"
+        }
+      ]
+    },
+    "es": {
+      "title": "Una iglesia contra la peste",
+      "place": "Karlskirche",
+      "era": "1716–1737",
+      "hook": "Ponte junto al estanque de la Karlsplatz y mira la fachada de la iglesia, con su gran cúpula verde.",
+      "challenge": "¿Cuántas columnas gigantes flanquean la entrada?",
+      "hints": [
+        "Están talladas en espiral, como un cómic que sube.",
+        "Cuenta las que superan el tejado."
+      ],
+      "story": "En 1713, tras la última gran peste de Viena, el emperador Carlos VI prometió levantar una iglesia a san Carlos Borromeo, sanador de enfermos. La diseñó Fischer von Erlach. Sus columnas imitan la Columna de Trajano de Roma, y sus relieves en espiral cuentan la vida del santo.",
+      "facts": [
+        {
+          "value": "1713",
+          "label": "la promesa"
+        },
+        {
+          "value": "1737",
+          "label": "terminada"
+        }
+      ]
+    },
+    "ar": {
+      "title": "كنيسة ضد الطاعون",
+      "place": "كنيسة كارلسكيرشه",
+      "era": "1716–1737",
+      "hook": "قف قرب البركة في ساحة كارلسبلاتس وانظر إلى واجهة الكنيسة وقبتها الخضراء الكبيرة.",
+      "challenge": "كم عموداً عملاقاً يقف على جانبي المدخل؟",
+      "hints": [
+        "نُحتت لولبياً، كشريط مصوّر يصعد.",
+        "عُدّ الأعمدة الأعلى من السقف."
+      ],
+      "story": "عام 1713، بعد آخر طاعون كبير في فيينا، نذر الإمبراطور كارل السادس أن يبني كنيسة للقديس كارلو بوروميو، شافي المرضى. صمّمها فيشر فون إرلاخ. وأعمدتها تحاكي عمود تراجان في روما، ونقوشها اللولبية تروي حياة القديس.",
+      "facts": [
+        {
+          "value": "1713",
+          "label": "النذر"
+        },
+        {
+          "value": "1737",
+          "label": "اكتمالها"
+        }
+      ]
+    }
+  }
+}
