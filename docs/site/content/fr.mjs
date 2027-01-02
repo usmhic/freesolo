@@ -8,7 +8,7 @@ export default {
   },
   hero: {
     title: 'Chaque rue a une histoire. Jouez-la.',
-    lead: 'FreeSolo transforme la ville que vous visitez en courtes missions d’histoire. Celle-ci est à Tanger, et la photo devient nette quand vous trouvez.',
+    lead: 'De courtes missions d’histoire dans la ville où vous êtes. Essayez celle-ci : la photo devient nette quand vous trouvez.',
     wrong: 'Ce n’est pas ça. Réessayez, ou demandez un indice.',
     won: 'Dans le jeu, cela vaut 100 miles et le premier tampon de votre passeport.',
     cta: 'Voir la suite du voyage',
@@ -17,37 +17,37 @@ export default {
   },
   problem: {
     title: 'On peut traverser huit siècles et ne voir qu’une place',
-    text: 'Voyager seul, c’est aller à son rythme. C’est aussi n’avoir personne pour vous dire ce que vous regardez. Un guide papier récite, et une visite de groupe décide de l’heure du départ. FreeSolo vous pose une question, et il faut lever les yeux pour y répondre.',
+    text: 'Seul, personne ne vous dit ce que vous regardez. FreeSolo pose une question, et vous levez les yeux pour répondre.',
   },
   steps: {
     title: 'Une journée à Tanger',
     lead: 'Ce sont de vrais écrans de l’application.',
     items: [
       [
-        'Dites où vous êtes',
-        'Choisissez une ville. Les trois premières missions de chacune sont gratuites, sans compte.',
+        'Choisissez une ville',
+        'Trois missions gratuites.',
       ],
       [
         'Recevez une balade',
-        'Indiquez combien de jours vous restez. Les missions sont rangées dans l’ordre de la marche et réparties sur ces jours.',
+        'Missions dans l’ordre de marche.',
       ],
       [
         'Regardez de près',
-        'Chaque mission est un vrai lieu, avec une question. La photo reste floue jusqu’à la réponse.',
+        'La photo s’éclaircit à la réponse.',
       ],
       [
-        'Lisez ce qui s’est passé',
-        'Vos propres mots comptent, en quatre langues. Puis l’histoire s’ouvre, avec ses sources.',
+        'Lisez l’histoire',
+        'En quatre langues, avec sources.',
       ],
       [
-        'Récoltez un tampon',
-        'Chaque mission rapporte des miles et un tampon dans votre passeport. Tamponnez toute une ville et vous voilà du coin.',
+        'Un tampon',
+        'Des miles et un tampon.',
       ],
     ],
   },
   cities: {
     title: 'Cinq villes pour commencer',
-    lead: 'Chaque mission tient dans un fichier, avec ses sources, en quatre langues. Quiconque connaît une ville peut proposer la suivante.',
+    lead: 'Chaque mission sourcée, en quatre langues.',
   },
   cases: {
     title: 'Pour qui',
@@ -116,7 +116,7 @@ export default {
         '38 missions à Tanger, Porto, Cordoue, Rotterdam et Salzbourg',
         'Français, anglais, arabe et espagnol',
         'Des voyages de groupe, avec demandes, hôtes et discussion',
-        'Un site web, et une application iOS et Android qui fonctionne mais n’est pas encore dans les stores',
+        'Le jeu sur le web, et sur iOS et Android (pas encore dans les stores)',
       ],
     ],
     next: [

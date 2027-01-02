@@ -8,7 +8,7 @@ export default {
   },
   hero: {
     title: 'Every street has a story. Play it.',
-    lead: 'FreeSolo turns the city you’re visiting into short history missions. This one is in Tangier, and the photo clears when you solve it.',
+    lead: 'Short history missions in the city you’re in. Try this one: the photo clears when you solve it.',
     wrong: 'Not that one. Try again, or ask for a hint.',
     won: 'In the game, that’s 100 miles and the first stamp in your passport.',
     cta: 'See the rest of the trip',
@@ -17,34 +17,34 @@ export default {
   },
   problem: {
     title: 'You can walk past eight centuries and only see a square',
-    text: 'Travelling alone means going at your own pace. It also means nobody is there to tell you what you’re looking at. A guidebook talks at you, and a group tour decides when you leave. FreeSolo asks you one question, and you have to look up to answer it.',
+    text: 'Alone, nobody tells you what you’re looking at. FreeSolo asks one question, and you look up to answer it.',
   },
   steps: {
     title: 'One day in Tangier',
     lead: 'These are real screens from the app.',
     items: [
       [
-        'Say where you are',
-        'Pick a city. The first three missions of each one are free, with no account.',
+        'Pick a city',
+        'First three missions free.',
       ],
       [
         'Get a walk',
-        'Say how many days you have. The missions are put in walking order and split across them.',
+        'Missions in walking order.',
       ],
       [
         'Look closely',
-        'Each mission is a real place with a question. The photo stays blurred until you find the answer.',
+        'The photo clears when you solve it.',
       ],
       [
-        'Read what happened',
-        'Your own words count, in four languages. Then the story opens, with its sources.',
+        'Read the story',
+        'In four languages, with sources.',
       ],
-      ['Get a stamp', 'Each mission earns miles and a stamp in your passport. Stamp a whole city and you’re a local.'],
+      ['Get a stamp', 'Miles and a passport stamp.'],
     ],
   },
   cities: {
     title: 'Five cities to start with',
-    lead: 'Each mission is one file with its sources, in four languages. Anyone who knows a city can propose the next one.',
+    lead: 'Every mission sourced, in four languages.',
   },
   cases: {
     title: 'Who it’s for',
@@ -110,7 +110,7 @@ export default {
         '38 missions in Tangier, Porto, Córdoba, Rotterdam and Salzburg',
         'French, English, Arabic and Spanish',
         'Group trips with requests, hosts and chat',
-        'A website, and an iOS and Android app that runs but isn’t in the stores yet',
+        'The game on the web, and on iOS and Android (not in the stores yet)',
       ],
     ],
     next: [
