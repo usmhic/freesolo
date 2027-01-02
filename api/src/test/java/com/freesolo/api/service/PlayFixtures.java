@@ -25,7 +25,7 @@ final class PlayFixtures {
     static CityFile city(String id) {
         Map<String, CityText> text = new HashMap<>();
         for (String lang : Languages.SUPPORTED) text.put(lang, new CityText(id + " " + lang, "Land", "tag", "intro"));
-        return new CityFile(id, 1, "🏰", List.of("#000000", "#ffffff"), new double[]{0, 0}, null, text);
+        return new CityFile(id, 1, "🏰", List.of("#000000", "#ffffff"), new double[]{0, 0}, null, text, false);
     }
 
     /** "town": far, near (both free) and mid (in the pack), on a line east of the centre. */

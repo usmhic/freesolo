@@ -1,0 +1,119 @@
+{
+  "id": "vienna-stephansdom",
+  "lat": 48.2085,
+  "lng": 16.3731,
+  "minutes": 10,
+  "points": 100,
+  "free": true,
+  "accepted": [
+    "eagle",
+    "double-headed eagle",
+    "double eagle",
+    "aigle",
+    "aigle bicéphale",
+    "águila",
+    "aguila",
+    "águila bicéfala",
+    "adler",
+    "doppeladler",
+    "نسر",
+    "النسر ذو الرأسين"
+  ],
+  "rubric": "Correct if the player says an eagle (the double-headed eagle) made by the roof tiles on the south side.",
+  "sources": [
+    {
+      "label": "St. Stephen's Cathedral, Vienna — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Stephansdom"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A roof made of tiles",
+      "place": "St. Stephen's Cathedral",
+      "era": "Roof rebuilt 1952",
+      "hook": "Stand on Stephansplatz, on the south side of the cathedral, and look up at its steep, colourful roof.",
+      "challenge": "Which animal do the tiles draw?",
+      "hints": [
+        "It has two heads.",
+        "It was the emblem of the Habsburg empire."
+      ],
+      "story": "About 230,000 glazed tiles cover the roof. On the south side they form the double-headed eagle of the Habsburgs; on the north, the arms of Vienna and Austria. The roof burned in 1945 and was rebuilt on steel, reopening fully in 1952.",
+      "facts": [
+        {
+          "value": "230,000",
+          "label": "tiles"
+        },
+        {
+          "value": "136 m",
+          "label": "south tower"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un toit en carreaux",
+      "place": "Cathédrale Saint-Étienne",
+      "era": "Toit refait en 1952",
+      "hook": "Placez-vous sur la Stephansplatz, côté sud de la cathédrale, et levez les yeux vers son toit pentu et coloré.",
+      "challenge": "Quel animal dessinent les tuiles ?",
+      "hints": [
+        "Il a deux têtes.",
+        "C'était l'emblème de l'empire des Habsbourg."
+      ],
+      "story": "Environ 230 000 tuiles vernissées couvrent le toit. Côté sud, elles forment l'aigle bicéphale des Habsbourg ; côté nord, les armes de Vienne et de l'Autriche. Le toit a brûlé en 1945 et a été reconstruit sur une charpente d'acier, rouvert entièrement en 1952.",
+      "facts": [
+        {
+          "value": "230 000",
+          "label": "tuiles"
+        },
+        {
+          "value": "136 m",
+          "label": "tour sud"
+        }
+      ]
+    },
+    "es": {
+      "title": "Un tejado de azulejos",
+      "place": "Catedral de San Esteban",
+      "era": "Tejado rehecho en 1952",
+      "hook": "Ponte en la Stephansplatz, en el lado sur de la catedral, y mira su tejado empinado y colorido.",
+      "challenge": "¿Qué animal dibujan las tejas?",
+      "hints": [
+        "Tiene dos cabezas.",
+        "Era el emblema del imperio de los Habsburgo."
+      ],
+      "story": "Unas 230.000 tejas vidriadas cubren el tejado. En el lado sur forman el águila bicéfala de los Habsburgo; en el norte, los escudos de Viena y Austria. El tejado ardió en 1945 y se rehízo sobre acero; reabrió del todo en 1952.",
+      "facts": [
+        {
+          "value": "230.000",
+          "label": "tejas"
+        },
+        {
+          "value": "136 m",
+          "label": "torre sur"
+        }
+      ]
+    },
+    "ar": {
+      "title": "سقف من البلاط",
+      "place": "كاتدرائية القديس ستيفان",
+      "era": "أُعيد بناء السقف 1952",
+      "hook": "قف في ساحة شتيفانسبلاتس على الجانب الجنوبي من الكاتدرائية وانظر إلى سقفها المائل الملوّن.",
+      "challenge": "أي حيوان يرسمه البلاط؟",
+      "hints": [
+        "له رأسان.",
+        "كان شعار إمبراطورية آل هابسبورغ."
+      ],
+      "story": "يغطي السقفَ نحو 230 ألف بلاطة مزججة. وعلى الجانب الجنوبي تشكّل النسر ذا الرأسين شعار آل هابسبورغ، وعلى الشمالي شعاري فيينا والنمسا. احترق السقف عام 1945 وأُعيد بناؤه على هيكل فولاذي، وأُعيد فتحه كاملاً عام 1952.",
+      "facts": [
+        {
+          "value": "230 ألف",
+          "label": "بلاطة"
+        },
+        {
+          "value": "136 م",
+          "label": "البرج الجنوبي"
+        }
+      ]
+    }
+  }
+}

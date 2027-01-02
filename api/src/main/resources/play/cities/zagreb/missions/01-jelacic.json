@@ -1,0 +1,117 @@
+{
+  "id": "zagreb-jelacic",
+  "lat": 45.813,
+  "lng": 15.9773,
+  "minutes": 10,
+  "points": 100,
+  "free": true,
+  "accepted": [
+    "sabre",
+    "saber",
+    "sword",
+    "sable",
+    "épée",
+    "espada",
+    "sabla",
+    "mač",
+    "سيف",
+    "السيف"
+  ],
+  "rubric": "Correct if the player says a sabre or sword.",
+  "sources": [
+    {
+      "label": "Ban Jelačić Square — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ban_Jela%C4%8Di%C4%87_Square"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The rider in the square",
+      "place": "Ban Jelačić Square",
+      "era": "1866",
+      "hook": "Stand in the main square, by the bronze rider everyone meets under.",
+      "challenge": "What does the rider hold up in his right hand?",
+      "hints": [
+        "It's a weapon.",
+        "It's curved."
+      ],
+      "story": "Ban Josip Jelačić led Croatia in 1848. Anton Fernkorn's statue went up in 1866, was taken down by the Yugoslav authorities after the Second World War and came back in 1990, turned to face south.",
+      "facts": [
+        {
+          "value": "1866",
+          "label": "unveiled"
+        },
+        {
+          "value": "1990",
+          "label": "returned"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Le cavalier de la place",
+      "place": "Place Ban-Jelačić",
+      "era": "1866",
+      "hook": "Placez-vous sur la grande place, près du cavalier de bronze sous lequel tout le monde se donne rendez-vous.",
+      "challenge": "Que brandit le cavalier de la main droite ?",
+      "hints": [
+        "C'est une arme.",
+        "Elle est courbe."
+      ],
+      "story": "Le ban Josip Jelačić dirigea la Croatie en 1848. La statue d'Anton Fernkorn fut érigée en 1866, retirée par les autorités yougoslaves après la Seconde Guerre mondiale et rendue en 1990, tournée vers le sud.",
+      "facts": [
+        {
+          "value": "1866",
+          "label": "inaugurée"
+        },
+        {
+          "value": "1990",
+          "label": "revenue"
+        }
+      ]
+    },
+    "es": {
+      "title": "El jinete de la plaza",
+      "place": "Plaza Ban Jelačić",
+      "era": "1866",
+      "hook": "Ponte en la plaza principal, junto al jinete de bronce bajo el que todos quedan.",
+      "challenge": "¿Qué alza el jinete con la mano derecha?",
+      "hints": [
+        "Es un arma.",
+        "Es curva."
+      ],
+      "story": "El ban Josip Jelačić gobernó Croacia en 1848. La estatua de Anton Fernkorn se levantó en 1866, las autoridades yugoslavas la retiraron tras la Segunda Guerra Mundial y volvió en 1990, mirando al sur.",
+      "facts": [
+        {
+          "value": "1866",
+          "label": "inaugurada"
+        },
+        {
+          "value": "1990",
+          "label": "regresó"
+        }
+      ]
+    },
+    "ar": {
+      "title": "الفارس في الساحة",
+      "place": "ساحة بان يلاتشيتش",
+      "era": "1866",
+      "hook": "قف في الساحة الرئيسية قرب الفارس البرونزي الذي يلتقي الجميع تحته.",
+      "challenge": "ماذا يرفع الفارس بيده اليمنى؟",
+      "hints": [
+        "إنه سلاح.",
+        "إنه منحنٍ."
+      ],
+      "story": "قاد الحاكم يوسيب يلاتشيتش كرواتيا عام 1848. ونُصب تمثاله من صنع أنتون فيرنكورن عام 1866، وأزالته السلطات اليوغوسلافية بعد الحرب العالمية الثانية، ثم عاد عام 1990 ووجهه نحو الجنوب.",
+      "facts": [
+        {
+          "value": "1866",
+          "label": "إزاحة الستار"
+        },
+        {
+          "value": "1990",
+          "label": "عودته"
+        }
+      ]
+    }
+  }
+}

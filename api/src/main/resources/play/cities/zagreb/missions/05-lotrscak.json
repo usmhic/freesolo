@@ -1,0 +1,117 @@
+{
+  "id": "zagreb-lotrscak",
+  "lat": 45.8146,
+  "lng": 15.9733,
+  "minutes": 10,
+  "points": 150,
+  "free": false,
+  "accepted": [
+    "cannon",
+    "gun",
+    "canon",
+    "cañón",
+    "canon de midi",
+    "top",
+    "topovnjak",
+    "grički top",
+    "مدفع",
+    "المدفع"
+  ],
+  "rubric": "Correct if the player says a cannon (the Grič cannon).",
+  "sources": [
+    {
+      "label": "Lotrščak Tower — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lotr%C5%A1%C4%8Dak_Tower"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Boom at noon",
+      "place": "Lotrščak Tower",
+      "era": "1266",
+      "hook": "Stand by the old stone tower at the top of the funicular, just before midday. Cover your ears.",
+      "challenge": "What fires from the tower every day at noon?",
+      "hints": [
+        "You'll hear it across the city.",
+        "Pigeons jump every time."
+      ],
+      "story": "The tower guarded the Upper Town from the 13th century. Its bell once warned that the gates were closing, and earned it the name 'thieves' bell'. Since 1 January 1877 the Grič cannon has fired from the top every noon, and locals set their watches by it.",
+      "facts": [
+        {
+          "value": "1266",
+          "label": "tower built"
+        },
+        {
+          "value": "1877",
+          "label": "first noon shot"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Boum à midi",
+      "place": "Tour Lotrščak",
+      "era": "1266",
+      "hook": "Placez-vous près de la vieille tour de pierre en haut du funiculaire, juste avant midi. Bouchez-vous les oreilles.",
+      "challenge": "Qu'est-ce qui tire depuis la tour chaque jour à midi ?",
+      "hints": [
+        "On l'entend dans toute la ville.",
+        "Les pigeons sursautent à chaque fois."
+      ],
+      "story": "La tour gardait la ville haute dès le XIIIe siècle. Sa cloche annonçait la fermeture des portes, d'où son nom de « cloche des voleurs ». Depuis le 1er janvier 1877, le canon de Grič tire du sommet chaque midi, et les habitants règlent leur montre sur lui.",
+      "facts": [
+        {
+          "value": "1266",
+          "label": "tour bâtie"
+        },
+        {
+          "value": "1877",
+          "label": "premier coup de midi"
+        }
+      ]
+    },
+    "es": {
+      "title": "Bum a mediodía",
+      "place": "Torre Lotrščak",
+      "era": "1266",
+      "hook": "Ponte junto a la vieja torre de piedra en lo alto del funicular, justo antes del mediodía. Tápate los oídos.",
+      "challenge": "¿Qué dispara desde la torre cada día a mediodía?",
+      "hints": [
+        "Se oye en toda la ciudad.",
+        "Las palomas saltan cada vez."
+      ],
+      "story": "La torre vigilaba la ciudad alta desde el siglo XIII. Su campana avisaba del cierre de las puertas, y de ahí su nombre de «campana de los ladrones». Desde el 1 de enero de 1877, el cañón de Grič dispara desde arriba cada mediodía, y la gente pone el reloj en hora con él.",
+      "facts": [
+        {
+          "value": "1266",
+          "label": "torre construida"
+        },
+        {
+          "value": "1877",
+          "label": "primer disparo"
+        }
+      ]
+    },
+    "ar": {
+      "title": "دويّ عند الظهر",
+      "place": "برج لوترشتشاك",
+      "era": "1266",
+      "hook": "قف قرب البرج الحجري القديم أعلى القطار المائل قبيل الظهر. سدّ أذنيك.",
+      "challenge": "ما الذي يُطلق من البرج كل يوم عند الظهر؟",
+      "hints": [
+        "تسمعه في أرجاء المدينة.",
+        "يقفز الحمام في كل مرة."
+      ],
+      "story": "حرس البرج المدينة العليا منذ القرن الثالث عشر. وكان جرسه ينذر بإغلاق البوابات، فسُمّي «جرس اللصوص». ومنذ الأول من يناير 1877 يُطلق مدفع غريتش من أعلاه كل ظهيرة، ويضبط الأهالي ساعاتهم عليه.",
+      "facts": [
+        {
+          "value": "1266",
+          "label": "بناء البرج"
+        },
+        {
+          "value": "1877",
+          "label": "أول طلقة ظهر"
+        }
+      ]
+    }
+  }
+}

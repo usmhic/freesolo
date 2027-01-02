@@ -1,0 +1,119 @@
+{
+  "id": "venice-lion-column",
+  "lat": 45.4336,
+  "lng": 12.3398,
+  "minutes": 10,
+  "points": 150,
+  "free": true,
+  "accepted": [
+    "lion",
+    "winged lion",
+    "lion of st mark",
+    "lion ailé",
+    "león",
+    "leon",
+    "león alado",
+    "leone",
+    "leone alato",
+    "أسد",
+    "الأسد",
+    "أسد مجنح"
+  ],
+  "rubric": "Correct if the player says a lion (the winged lion of St Mark).",
+  "sources": [
+    {
+      "label": "Columns of San Marco and San Todaro — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Columns_of_San_Marco_and_San_Todaro"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Two saints on two columns",
+      "place": "Piazzetta San Marco",
+      "era": "12th–13th century",
+      "hook": "Walk to the waterfront between the Doge's Palace and the library. Two tall granite columns stand there.",
+      "challenge": "What animal sits on top of one of the columns?",
+      "hints": [
+        "It has wings.",
+        "It's the symbol of Saint Mark and of Venice."
+      ],
+      "story": "The columns were raised in the 12th or 13th century at the city's front door on the water. One carries the winged lion of Saint Mark. The other carries Saint Theodore, Venice's patron saint before Mark's relics arrived.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "columns"
+        },
+        {
+          "value": "Theodore",
+          "label": "the first patron"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Deux saints sur deux colonnes",
+      "place": "Piazzetta San Marco",
+      "era": "XIIe–XIIIe s.",
+      "hook": "Allez au bord de l'eau, entre le palais des Doges et la bibliothèque. Deux hautes colonnes de granit s'y dressent.",
+      "challenge": "Quel animal est perché sur l'une des colonnes ?",
+      "hints": [
+        "Il a des ailes.",
+        "C'est le symbole de saint Marc et de Venise."
+      ],
+      "story": "Les colonnes ont été dressées au XIIe ou XIIIe siècle, à la porte de la ville sur l'eau. L'une porte le lion ailé de saint Marc. L'autre porte saint Théodore, patron de Venise avant l'arrivée des reliques de Marc.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "colonnes"
+        },
+        {
+          "value": "Théodore",
+          "label": "premier patron"
+        }
+      ]
+    },
+    "es": {
+      "title": "Dos santos en dos columnas",
+      "place": "Piazzetta San Marco",
+      "era": "Siglos XII–XIII",
+      "hook": "Ve a la orilla, entre el Palacio Ducal y la biblioteca. Allí se alzan dos altas columnas de granito.",
+      "challenge": "¿Qué animal está en lo alto de una de las columnas?",
+      "hints": [
+        "Tiene alas.",
+        "Es el símbolo de san Marcos y de Venecia."
+      ],
+      "story": "Las columnas se levantaron en el siglo XII o XIII, en la puerta de la ciudad sobre el agua. Una lleva el león alado de san Marcos. La otra, a san Teodoro, patrón de Venecia antes de que llegaran las reliquias de Marcos.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "columnas"
+        },
+        {
+          "value": "Teodoro",
+          "label": "primer patrón"
+        }
+      ]
+    },
+    "ar": {
+      "title": "قديسان على عمودين",
+      "place": "ساحة بياتزيتا سان ماركو",
+      "era": "القرن 12–13",
+      "hook": "اذهب إلى الواجهة المائية بين قصر الدوق والمكتبة. هناك عمودان طويلان من الغرانيت.",
+      "challenge": "أي حيوان يعلو أحد العمودين؟",
+      "hints": [
+        "له جناحان.",
+        "هو رمز القديس مرقس والبندقية."
+      ],
+      "story": "رُفع العمودان في القرن الثاني عشر أو الثالث عشر عند باب المدينة على الماء. يحمل أحدهما الأسد المجنّح رمز القديس مرقس، ويحمل الآخر القديس تيودور، شفيع البندقية قبل وصول رفات مرقس.",
+      "facts": [
+        {
+          "value": "2",
+          "label": "عمودان"
+        },
+        {
+          "value": "تيودور",
+          "label": "الشفيع الأول"
+        }
+      ]
+    }
+  }
+}

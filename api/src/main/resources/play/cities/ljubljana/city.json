@@ -1,0 +1,40 @@
+{
+  "id": "ljubljana",
+  "order": 6,
+  "hidden": true,
+  "emoji": "🐉",
+  "colors": [
+    "#1F4E3D",
+    "#7FB77E"
+  ],
+  "center": [
+    46.0511,
+    14.5058
+  ],
+  "text": {
+    "en": {
+      "name": "Ljubljana",
+      "country": "Slovenia",
+      "tagline": "Dragons, bridges and one very shy poet",
+      "intro": "A small capital on a green river. Dragons guard its bridges, the architect Jože Plečnik redrew its riverbanks, and a poet still gazes at the window of the woman he loved."
+    },
+    "fr": {
+      "name": "Ljubljana",
+      "country": "Slovénie",
+      "tagline": "Dragons, ponts et un poète très timide",
+      "intro": "Une petite capitale au bord d'une rivière verte. Des dragons gardent ses ponts, l'architecte Jože Plečnik a redessiné ses quais, et un poète fixe encore la fenêtre de la femme qu'il aimait."
+    },
+    "es": {
+      "name": "Liubliana",
+      "country": "Eslovenia",
+      "tagline": "Dragones, puentes y un poeta muy tímido",
+      "intro": "Una pequeña capital junto a un río verde. Los dragones vigilan sus puentes, el arquitecto Jože Plečnik rediseñó sus orillas y un poeta aún mira la ventana de la mujer que amaba."
+    },
+    "ar": {
+      "name": "ليوبليانا",
+      "country": "سلوفينيا",
+      "tagline": "تنانين وجسور وشاعر خجول جداً",
+      "intro": "عاصمة صغيرة على نهر أخضر. تحرس التنانين جسورها، وأعاد المعماري يوجيه بليتشنيك رسم ضفافها، وما زال شاعر يحدّق في نافذة المرأة التي أحبها."
+    }
+  }
+}

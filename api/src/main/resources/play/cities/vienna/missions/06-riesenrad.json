@@ -1,0 +1,113 @@
+{
+  "id": "vienna-riesenrad",
+  "lat": 48.2166,
+  "lng": 16.3959,
+  "minutes": 15,
+  "points": 200,
+  "free": false,
+  "accepted": [
+    "prater",
+    "the prater",
+    "wurstelprater",
+    "le prater",
+    "el prater",
+    "براتر"
+  ],
+  "rubric": "Correct if the player names the Prater (Wurstelprater), the park around the wheel.",
+  "sources": [
+    {
+      "label": "Wiener Riesenrad — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Riesenrad"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "The giant wheel",
+      "place": "Wiener Riesenrad",
+      "era": "1897",
+      "hook": "Walk to the big old Ferris wheel and look for the park's name on the gates and signs.",
+      "challenge": "What is the amusement park around the wheel called?",
+      "hints": [
+        "It's on every tram stop sign nearby.",
+        "It starts with a P."
+      ],
+      "story": "The Giant Wheel went up in 1897 for Emperor Franz Joseph's golden jubilee. At about 65 m it was among the tallest of its day. It was badly damaged in the Second World War and turned again with half its cabins. It starred in the film The Third Man.",
+      "facts": [
+        {
+          "value": "1897",
+          "label": "built"
+        },
+        {
+          "value": "65 m",
+          "label": "tall"
+        }
+      ]
+    },
+    "fr": {
+      "title": "La grande roue",
+      "place": "Grande roue de Vienne",
+      "era": "1897",
+      "hook": "Allez jusqu'à la vieille grande roue et cherchez le nom du parc sur les portes et les panneaux.",
+      "challenge": "Comment s'appelle le parc d'attractions autour de la roue ?",
+      "hints": [
+        "Il est écrit à chaque arrêt de tram voisin.",
+        "Il commence par un P."
+      ],
+      "story": "La grande roue a été montée en 1897 pour le jubilé d'or de l'empereur François-Joseph. Avec environ 65 m, elle comptait parmi les plus hautes de son temps. Gravement endommagée pendant la Seconde Guerre mondiale, elle a retourné avec moitié moins de cabines. Elle joue dans le film Le Troisième Homme.",
+      "facts": [
+        {
+          "value": "1897",
+          "label": "construite"
+        },
+        {
+          "value": "65 m",
+          "label": "de haut"
+        }
+      ]
+    },
+    "es": {
+      "title": "La noria gigante",
+      "place": "Noria de Viena",
+      "era": "1897",
+      "hook": "Ve hasta la vieja noria gigante y busca el nombre del parque en las puertas y los carteles.",
+      "challenge": "¿Cómo se llama el parque de atracciones que rodea la noria?",
+      "hints": [
+        "Está en cada parada de tranvía cercana.",
+        "Empieza por P."
+      ],
+      "story": "La noria se levantó en 1897 para el jubileo de oro del emperador Francisco José. Con unos 65 m estaba entre las más altas de su época. Quedó muy dañada en la Segunda Guerra Mundial y volvió a girar con la mitad de cabinas. Sale en la película El tercer hombre.",
+      "facts": [
+        {
+          "value": "1897",
+          "label": "construida"
+        },
+        {
+          "value": "65 m",
+          "label": "de altura"
+        }
+      ]
+    },
+    "ar": {
+      "title": "العجلة العملاقة",
+      "place": "عجلة فيينا العملاقة",
+      "era": "1897",
+      "hook": "اذهب إلى العجلة الدوّارة القديمة الكبيرة وابحث عن اسم المنتزه على البوابات واللافتات.",
+      "challenge": "ما اسم منتزه الألعاب المحيط بالعجلة؟",
+      "hints": [
+        "مكتوب على كل محطة ترام قريبة.",
+        "يبدأ بحرف P."
+      ],
+      "story": "نُصبت العجلة العملاقة عام 1897 احتفالاً باليوبيل الذهبي للإمبراطور فرانتس يوزف. وبارتفاع نحو 65 متراً كانت من أعلى عجلات زمانها. تضررت كثيراً في الحرب العالمية الثانية، ثم عادت تدور بنصف عرباتها. وظهرت في فيلم «الرجل الثالث».",
+      "facts": [
+        {
+          "value": "1897",
+          "label": "بناؤها"
+        },
+        {
+          "value": "65 م",
+          "label": "الارتفاع"
+        }
+      ]
+    }
+  }
+}

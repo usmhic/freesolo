@@ -1,0 +1,123 @@
+{
+  "id": "venice-bovolo",
+  "lat": 45.4353,
+  "lng": 12.3325,
+  "minutes": 10,
+  "points": 200,
+  "free": false,
+  "accepted": [
+    "spiral",
+    "snail",
+    "spiral staircase",
+    "helix",
+    "spirale",
+    "escargot",
+    "colimaçon",
+    "espiral",
+    "caracol",
+    "chiocciola",
+    "lumaca",
+    "bovolo",
+    "حلزون",
+    "حلزوني",
+    "لولبي",
+    "لولب"
+  ],
+  "rubric": "Correct if the player says spiral or snail (bovolo means snail in Venetian).",
+  "sources": [
+    {
+      "label": "Palazzo Contarini del Bovolo — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Palazzo_Contarini_del_Bovolo"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A staircase called snail",
+      "place": "Scala Contarini del Bovolo",
+      "era": "1499",
+      "hook": "Slip down the alleys off Campo Manin to find a hidden courtyard with a tower of white arches.",
+      "challenge": "What shape is the staircase?",
+      "hints": [
+        "Its name, bovolo, is a Venetian word for an animal.",
+        "The animal carries its house on its back."
+      ],
+      "story": "In 1499 the Contarini family added this tower of arches to the outside of their palace. Bovolo means 'snail' in Venetian, for the way the steps curl round and round. At the top, the arcade looks over the rooftops of the city.",
+      "facts": [
+        {
+          "value": "1499",
+          "label": "built"
+        },
+        {
+          "value": "Bovolo",
+          "label": "snail"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un escalier nommé escargot",
+      "place": "Scala Contarini del Bovolo",
+      "era": "1499",
+      "hook": "Faufilez-vous dans les ruelles près du Campo Manin jusqu'à une cour cachée avec une tour d'arches blanches.",
+      "challenge": "Quelle forme a l'escalier ?",
+      "hints": [
+        "Son nom, bovolo, est un mot vénitien pour un animal.",
+        "Cet animal porte sa maison sur son dos."
+      ],
+      "story": "En 1499, la famille Contarini a ajouté cette tour d'arcades à l'extérieur de son palais. Bovolo veut dire « escargot » en vénitien, pour les marches qui tournent sans fin. En haut, la galerie domine les toits de la ville.",
+      "facts": [
+        {
+          "value": "1499",
+          "label": "construit"
+        },
+        {
+          "value": "Bovolo",
+          "label": "escargot"
+        }
+      ]
+    },
+    "es": {
+      "title": "Una escalera llamada caracol",
+      "place": "Scala Contarini del Bovolo",
+      "era": "1499",
+      "hook": "Métete por los callejones junto al Campo Manin hasta un patio escondido con una torre de arcos blancos.",
+      "challenge": "¿Qué forma tiene la escalera?",
+      "hints": [
+        "Su nombre, bovolo, es una palabra veneciana para un animal.",
+        "Ese animal lleva su casa a cuestas."
+      ],
+      "story": "En 1499 la familia Contarini añadió esta torre de arcos al exterior de su palacio. Bovolo significa «caracol» en veneciano, por cómo los peldaños giran y giran. Arriba, la galería mira a los tejados de la ciudad.",
+      "facts": [
+        {
+          "value": "1499",
+          "label": "construida"
+        },
+        {
+          "value": "Bovolo",
+          "label": "caracol"
+        }
+      ]
+    },
+    "ar": {
+      "title": "درج اسمه الحلزون",
+      "place": "درج كونتاريني ديل بوفولو",
+      "era": "1499",
+      "hook": "تسلّل في الأزقة قرب ساحة كامبو مانين حتى تصل إلى فناء خفيّ فيه برج من الأقواس البيضاء.",
+      "challenge": "ما شكل الدرج؟",
+      "hints": [
+        "اسمه «بوفولو» كلمة بندقية تعني حيواناً.",
+        "هذا الحيوان يحمل بيته على ظهره."
+      ],
+      "story": "عام 1499 أضافت أسرة كونتاريني برج الأقواس هذا إلى خارج قصرها. و«بوفولو» تعني «حلزون» بلهجة البندقية، لأن الدرجات تلتف وتلتف. وفي الأعلى يطل الرواق على سطوح المدينة.",
+      "facts": [
+        {
+          "value": "1499",
+          "label": "بناؤه"
+        },
+        {
+          "value": "بوفولو",
+          "label": "الحلزون"
+        }
+      ]
+    }
+  }
+}

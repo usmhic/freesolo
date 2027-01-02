@@ -75,6 +75,11 @@ Some fields are shared by all languages:
 (two hex colours for the card gradient), `center` (`[lat, lng]`), an optional
 `photo`, and `text.<lang>` with `name`, `country`, `tagline` and `intro`.
 
+Add `"hidden": true` to keep a new city off the city list, the home page and
+the project website while its missions are tested. Its page still opens by
+its link, for example `/play/vienna`, and its missions work as usual. Remove
+the line (or set it to `false`) to launch the city.
+
 ## Photos
 
 Use a freely licensed photo from Wikimedia Commons.

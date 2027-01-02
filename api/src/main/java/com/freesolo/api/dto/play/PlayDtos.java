@@ -28,9 +28,12 @@ public final class PlayDtos {
     /** A city's words in one language. */
     public record CityText(String name, String country, String tagline, String intro) {}
 
-    /** {@code text} holds the city's words in every supported language. */
+    /**
+     * {@code text} holds the city's words in every supported language. A {@code hidden} city is
+     * left out of the city list while its missions are tested, but opens by its link.
+     */
     public record CityFile(String id, int order, String emoji, List<String> colors, double[] center, Photo photo,
-                           Map<String, CityText> text) {}
+                           Map<String, CityText> text, Boolean hidden) {}
 
     /** A mission's words in one language. */
     public record MissionText(String title, String place, String era, String hook, String challenge,
@@ -53,7 +56,7 @@ public final class PlayDtos {
 
     public record CityContent(String id, String name, String country, String emoji, String tagline, String intro,
                               List<String> colors, int order, double[] center, Photo photo,
-                              List<LessonContent> lessons) {}
+                              List<LessonContent> lessons, boolean hidden) {}
 
     // ── Responses ────────────────────────────────────────────────────────────
 

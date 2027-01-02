@@ -1,0 +1,40 @@
+{
+  "id": "venice",
+  "order": 9,
+  "hidden": true,
+  "emoji": "🛶",
+  "colors": [
+    "#0B4F6C",
+    "#F2C14E"
+  ],
+  "center": [
+    45.4371,
+    12.3326
+  ],
+  "text": {
+    "en": {
+      "name": "Venice",
+      "country": "Italy",
+      "tagline": "Stolen horses, a snail staircase and a tower that fell",
+      "intro": "A city built on water that ran a trading empire for a thousand years. Its merchants brought home treasures, some of them taken in war. Look up: the best stories here are on rooftops, columns and bridges."
+    },
+    "fr": {
+      "name": "Venise",
+      "country": "Italie",
+      "tagline": "Chevaux volés, escalier escargot et clocher tombé",
+      "intro": "Une ville bâtie sur l'eau qui a tenu un empire marchand pendant mille ans. Ses marchands ont rapporté des trésors, certains pris à la guerre. Levez les yeux : ici, les meilleures histoires sont sur les toits, les colonnes et les ponts."
+    },
+    "es": {
+      "name": "Venecia",
+      "country": "Italia",
+      "tagline": "Caballos robados, una escalera caracol y una torre que cayó",
+      "intro": "Una ciudad construida sobre el agua que dirigió un imperio comercial durante mil años. Sus mercaderes trajeron tesoros, algunos tomados en la guerra. Mira hacia arriba: aquí las mejores historias están en tejados, columnas y puentes."
+    },
+    "ar": {
+      "name": "البندقية",
+      "country": "إيطاليا",
+      "tagline": "خيول مسروقة ودرج حلزوني وبرج سقط",
+      "intro": "مدينة مبنية على الماء حكمت إمبراطورية تجارية ألف عام. وجلب تجارها كنوزاً، بعضها غنائم حرب. ارفع عينيك: أجمل الحكايات هنا على السطوح والأعمدة والجسور."
+    }
+  }
+}

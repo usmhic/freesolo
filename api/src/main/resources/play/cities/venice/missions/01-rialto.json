@@ -1,0 +1,119 @@
+{
+  "id": "venice-rialto",
+  "lat": 45.438,
+  "lng": 12.3359,
+  "minutes": 10,
+  "points": 100,
+  "free": true,
+  "accepted": [
+    "shops",
+    "shop",
+    "stores",
+    "boutiques",
+    "boutique",
+    "magasins",
+    "tiendas",
+    "negozi",
+    "botteghe",
+    "محلات",
+    "دكاكين",
+    "متاجر"
+  ],
+  "rubric": "Correct if the player says shops (or stalls, boutiques).",
+  "sources": [
+    {
+      "label": "Rialto Bridge — Wikipedia",
+      "url": "https://www.wikiwand.com/en/Rialto_bridge"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A bridge you can shop on",
+      "place": "Rialto Bridge",
+      "era": "1591",
+      "hook": "Climb the great stone bridge over the Grand Canal and look at what lines its steps.",
+      "challenge": "What lines both sides of the bridge?",
+      "hints": [
+        "You can buy a souvenir without leaving it.",
+        "They have doors and windows."
+      ],
+      "story": "For centuries this was the only way across the Grand Canal on foot. Earlier wooden bridges burned or collapsed, and in 1591 Antonio da Ponte finished this stone arch. Two covered ramps rise to a central portico, with a row of shops on each.",
+      "facts": [
+        {
+          "value": "1591",
+          "label": "completed"
+        },
+        {
+          "value": "Da Ponte",
+          "label": "architect"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Un pont où faire ses courses",
+      "place": "Pont du Rialto",
+      "era": "1591",
+      "hook": "Montez sur le grand pont de pierre au-dessus du Grand Canal et regardez ce qui borde ses marches.",
+      "challenge": "Qu'est-ce qui borde les deux côtés du pont ?",
+      "hints": [
+        "On peut acheter un souvenir sans le quitter.",
+        "Ils ont des portes et des vitrines."
+      ],
+      "story": "Pendant des siècles, c'était le seul moyen de traverser le Grand Canal à pied. Les ponts de bois ont brûlé ou se sont effondrés, et en 1591 Antonio da Ponte acheva cette arche de pierre. Deux rampes couvertes montent vers un portique central, bordées de boutiques.",
+      "facts": [
+        {
+          "value": "1591",
+          "label": "achevé"
+        },
+        {
+          "value": "Da Ponte",
+          "label": "architecte"
+        }
+      ]
+    },
+    "es": {
+      "title": "Un puente para ir de compras",
+      "place": "Puente de Rialto",
+      "era": "1591",
+      "hook": "Sube al gran puente de piedra sobre el Gran Canal y mira qué bordea sus escalones.",
+      "challenge": "¿Qué bordea los dos lados del puente?",
+      "hints": [
+        "Puedes comprar un recuerdo sin bajarte de él.",
+        "Tienen puertas y escaparates."
+      ],
+      "story": "Durante siglos fue la única forma de cruzar a pie el Gran Canal. Los puentes de madera ardieron o se hundieron, y en 1591 Antonio da Ponte terminó este arco de piedra. Dos rampas cubiertas suben a un pórtico central, con tiendas a los lados.",
+      "facts": [
+        {
+          "value": "1591",
+          "label": "terminado"
+        },
+        {
+          "value": "Da Ponte",
+          "label": "arquitecto"
+        }
+      ]
+    },
+    "ar": {
+      "title": "جسر للتسوّق",
+      "place": "جسر ريالتو",
+      "era": "1591",
+      "hook": "اصعد الجسر الحجري الكبير فوق القناة الكبرى وانظر إلى ما يصطفّ على درجاته.",
+      "challenge": "ما الذي يصطفّ على جانبي الجسر؟",
+      "hints": [
+        "يمكنك شراء تذكار دون أن تغادره.",
+        "لها أبواب وواجهات."
+      ],
+      "story": "ظل هذا الجسر قروناً الطريق الوحيد لعبور القناة الكبرى مشياً. احترقت الجسور الخشبية السابقة أو انهارت، فأتمّ أنطونيو دا بونتي هذا القوس الحجري عام 1591. يصعد منحدران مسقوفان إلى رواق في الوسط، وعلى جانبيهما صفوف من المحلات.",
+      "facts": [
+        {
+          "value": "1591",
+          "label": "اكتماله"
+        },
+        {
+          "value": "دا بونتي",
+          "label": "المعماري"
+        }
+      ]
+    }
+  }
+}

@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Four new cities, hidden for now: Ljubljana, Vienna, Zagreb and Venice, with six missions each in
+  all four languages. A city with `"hidden": true` in its `city.json` stays off the city list and
+  the project website, but its page opens by its link (`/play/vienna`) so it can be tested.
 - The phone app has the city game. A new **Play** tab (the first tab) shows your travel rank and
   miles and every city as a photo card. Each city opens a trail of numbered missions; a mission shows
   the place's photo blurred until you solve it, hints that cost miles, and a passport stamp with the

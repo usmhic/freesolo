@@ -1,0 +1,116 @@
+{
+  "id": "venice-horses",
+  "lat": 45.4345,
+  "lng": 12.3397,
+  "minutes": 10,
+  "points": 150,
+  "free": true,
+  "accepted": [
+    "4",
+    "four",
+    "quatre",
+    "cuatro",
+    "quattro",
+    "vier",
+    "أربعة",
+    "اربعة",
+    "أربع"
+  ],
+  "rubric": "Correct if the player says four (horses).",
+  "sources": [
+    {
+      "label": "Horses of Saint Mark — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Horses_of_Saint_Mark"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "Horses that travelled",
+      "place": "St Mark's Basilica",
+      "era": "1204",
+      "hook": "Stand in St Mark's Square and look up at the balcony above the basilica's main door.",
+      "challenge": "How many bronze horses stand on the balcony?",
+      "hints": [
+        "They stand in a row, as if pulling a chariot.",
+        "It's a team for one chariot."
+      ],
+      "story": "Venetian crusaders took the horses from Constantinople in 1204. Napoleon carried them off to Paris in 1797; they came back in 1815. Pollution harmed them, so since the early 1980s the ones outside are copies, and the originals rest inside the basilica.",
+      "facts": [
+        {
+          "value": "1204",
+          "label": "taken"
+        },
+        {
+          "value": "1815",
+          "label": "came home"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Des chevaux qui ont voyagé",
+      "place": "Basilique Saint-Marc",
+      "era": "1204",
+      "hook": "Placez-vous sur la place Saint-Marc et levez les yeux vers le balcon au-dessus de la porte principale.",
+      "challenge": "Combien de chevaux de bronze se tiennent sur le balcon ?",
+      "hints": [
+        "Ils sont alignés, comme s'ils tiraient un char.",
+        "C'est l'attelage d'un seul char."
+      ],
+      "story": "Des croisés vénitiens ont pris les chevaux à Constantinople en 1204. Napoléon les a emportés à Paris en 1797 ; ils sont revenus en 1815. La pollution les abîmait : depuis le début des années 1980, ceux de dehors sont des copies, et les originaux reposent dans la basilique.",
+      "facts": [
+        {
+          "value": "1204",
+          "label": "pris"
+        },
+        {
+          "value": "1815",
+          "label": "retour"
+        }
+      ]
+    },
+    "es": {
+      "title": "Caballos viajeros",
+      "place": "Basílica de San Marcos",
+      "era": "1204",
+      "hook": "Ponte en la plaza de San Marcos y mira el balcón sobre la puerta principal de la basílica.",
+      "challenge": "¿Cuántos caballos de bronce hay en el balcón?",
+      "hints": [
+        "Están en fila, como tirando de un carro.",
+        "Es el tiro de un solo carro."
+      ],
+      "story": "Los cruzados venecianos se llevaron los caballos de Constantinopla en 1204. Napoleón los trasladó a París en 1797 y volvieron en 1815. La contaminación los dañaba, así que desde principios de los años 80 los de fuera son copias y los originales están dentro.",
+      "facts": [
+        {
+          "value": "1204",
+          "label": "llevados"
+        },
+        {
+          "value": "1815",
+          "label": "regreso"
+        }
+      ]
+    },
+    "ar": {
+      "title": "خيول سافرت",
+      "place": "كاتدرائية القديس مرقس",
+      "era": "1204",
+      "hook": "قف في ساحة القديس مرقس وانظر إلى الشرفة فوق الباب الرئيسي للكاتدرائية.",
+      "challenge": "كم حصاناً برونزياً يقف على الشرفة؟",
+      "hints": [
+        "تقف في صف كأنها تجرّ عربة.",
+        "هي فريق عربة واحدة."
+      ],
+      "story": "أخذ الصليبيون البنادقة الخيول من القسطنطينية عام 1204. ونقلها نابليون إلى باريس عام 1797، فعادت عام 1815. أضرّ بها التلوث، فصارت التي في الخارج منذ مطلع الثمانينيات نسخاً، والأصلية محفوظة داخل الكاتدرائية.",
+      "facts": [
+        {
+          "value": "1204",
+          "label": "أُخذت"
+        },
+        {
+          "value": "1815",
+          "label": "عادت"
+        }
+      ]
+    }
+  }
+}

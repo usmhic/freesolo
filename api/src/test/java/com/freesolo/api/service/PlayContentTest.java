@@ -31,10 +31,29 @@ class PlayContentTest {
         for (String lang : Languages.SUPPORTED) {
             assertThat(SHIPPED.cities(lang)).extracting(CityContent::id)
                     .containsExactly("tangier", "porto", "cordoba", "rotterdam", "salzburg");
-            assertThat(SHIPPED.cities(lang)).allSatisfy(c -> assertThat(c.lessons()).hasSizeGreaterThanOrEqualTo(6));
+            assertThat(SHIPPED.allCities(lang)).allSatisfy(c -> assertThat(c.lessons()).hasSizeGreaterThanOrEqualTo(6));
         }
         assertThat(SHIPPED.city("tangier", "ar").name()).isEqualTo("طنجة");
         assertThat(SHIPPED.lesson("porto-luis-bridge", "fr").title()).isEqualTo("Le pont de l'atelier d'Eiffel");
+    }
+
+    @Test
+    void hiddenCitiesAreLeftOutOfTheListButStillOpenByTheirLink() {
+        for (String lang : Languages.SUPPORTED) {
+            assertThat(SHIPPED.allCities(lang)).filteredOn(CityContent::hidden).extracting(CityContent::id)
+                    .containsExactly("ljubljana", "vienna", "zagreb", "venice");
+        }
+        assertThat(SHIPPED.city("vienna", "fr").name()).isEqualTo("Vienne");
+        assertThat(SHIPPED.cityOf("venice-rialto")).isEqualTo("venice");
+
+        CityFile shown = PlayFixtures.city("shown");
+        CityFile hidden = new CityFile("secret", 2, shown.emoji(), shown.colors(), shown.center(), null, shown.text(), true);
+        PlayContent content = new PlayContent(List.of(
+                new PlayContent.Loaded(shown, List.of(PlayFixtures.mission("shown-a", 0, 0, true))),
+                new PlayContent.Loaded(hidden, List.of(PlayFixtures.mission("secret-a", 0, 0, true)))));
+        assertThat(content.cities("en")).extracting(CityContent::id).containsExactly("shown");
+        assertThat(content.city("secret", "en").hidden()).isTrue();
+        assertThat(content.lesson("secret-a", "en").id()).isEqualTo("secret-a");
     }
 
     @Test
@@ -42,7 +61,7 @@ class PlayContentTest {
         // The web app serves the photos; this catches a mission pointing at a file nobody added.
         Path photos = Path.of("..", "web", "public");
         List<String> missing = new ArrayList<>();
-        for (CityContent c : SHIPPED.cities("en")) {
+        for (CityContent c : SHIPPED.allCities("en")) {
             List<Photo> all = new ArrayList<>();
             if (c.photo() != null) all.add(c.photo());
             c.lessons().stream().map(LessonContent::photo).filter(p -> p != null).forEach(all::add);

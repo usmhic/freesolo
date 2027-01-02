@@ -14,6 +14,8 @@ export const cities = readdirSync(play)
     ...json(`${id}/city.json`),
     missions: readdirSync(new URL(`${id}/missions/`, play)).length,
   }))
+  // Hidden cities are still being tested in the game, so the site doesn't show them yet.
+  .filter((city) => !city.hidden)
   .sort((a, b) => a.order - b.order);
 
 export const words = {};

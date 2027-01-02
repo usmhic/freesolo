@@ -1,0 +1,117 @@
+{
+  "id": "zagreb-dolac",
+  "lat": 45.8146,
+  "lng": 15.977,
+  "minutes": 10,
+  "points": 100,
+  "free": true,
+  "accepted": [
+    "red",
+    "rouge",
+    "rojo",
+    "roja",
+    "crveno",
+    "crvena",
+    "rot",
+    "أحمر",
+    "احمر",
+    "حمراء"
+  ],
+  "rubric": "Correct if the player says red.",
+  "sources": [
+    {
+      "label": "Dolac Market — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dolac_Market"
+    }
+  ],
+  "text": {
+    "en": {
+      "title": "A sea of umbrellas",
+      "place": "Dolac Market",
+      "era": "1930",
+      "hook": "Climb the steps from the main square to the open-air market on the terrace above.",
+      "challenge": "What colour are the market umbrellas?",
+      "hints": [
+        "They match the city's favourite souvenir umbrella.",
+        "Think of ripe tomatoes."
+      ],
+      "story": "Dolac has been Zagreb's main market since 1930, set on a terrace between the old towns of Gradec and Kaptol. Farmers bring fruit, cheese and flowers every morning, under rows of red umbrellas.",
+      "facts": [
+        {
+          "value": "1930",
+          "label": "opened"
+        },
+        {
+          "value": "Every morning",
+          "label": "market day"
+        }
+      ]
+    },
+    "fr": {
+      "title": "Une mer de parasols",
+      "place": "Marché de Dolac",
+      "era": "1930",
+      "hook": "Montez les marches depuis la grande place jusqu'au marché en plein air sur la terrasse.",
+      "challenge": "De quelle couleur sont les parasols du marché ?",
+      "hints": [
+        "Comme le parapluie souvenir préféré de la ville.",
+        "Pensez aux tomates mûres."
+      ],
+      "story": "Dolac est le grand marché de Zagreb depuis 1930, sur une terrasse entre les vieilles villes de Gradec et Kaptol. Chaque matin, les paysans y apportent fruits, fromages et fleurs, sous des rangées de parasols rouges.",
+      "facts": [
+        {
+          "value": "1930",
+          "label": "ouverture"
+        },
+        {
+          "value": "Chaque matin",
+          "label": "jour de marché"
+        }
+      ]
+    },
+    "es": {
+      "title": "Un mar de sombrillas",
+      "place": "Mercado de Dolac",
+      "era": "1930",
+      "hook": "Sube las escaleras desde la plaza principal hasta el mercado al aire libre en la terraza.",
+      "challenge": "¿De qué color son las sombrillas del mercado?",
+      "hints": [
+        "Como el paraguas de recuerdo favorito de la ciudad.",
+        "Piensa en tomates maduros."
+      ],
+      "story": "Dolac es el mercado principal de Zagreb desde 1930, en una terraza entre los cascos antiguos de Gradec y Kaptol. Cada mañana los agricultores traen fruta, queso y flores bajo filas de sombrillas rojas.",
+      "facts": [
+        {
+          "value": "1930",
+          "label": "apertura"
+        },
+        {
+          "value": "Cada mañana",
+          "label": "día de mercado"
+        }
+      ]
+    },
+    "ar": {
+      "title": "بحر من المظلات",
+      "place": "سوق دولاتس",
+      "era": "1930",
+      "hook": "اصعد الدرج من الساحة الرئيسية إلى السوق المفتوح على المصطبة في الأعلى.",
+      "challenge": "ما لون مظلات السوق؟",
+      "hints": [
+        "مثل المظلة التذكارية المفضلة في المدينة.",
+        "فكّر في الطماطم الناضجة."
+      ],
+      "story": "دولاتس هو السوق الرئيسي في زغرب منذ 1930، على مصطبة بين بلدتي غراديتس وكابتول القديمتين. يحمل إليه المزارعون كل صباح الفاكهة والجبن والزهور تحت صفوف من المظلات الحمراء.",
+      "facts": [
+        {
+          "value": "1930",
+          "label": "الافتتاح"
+        },
+        {
+          "value": "كل صباح",
+          "label": "يوم السوق"
+        }
+      ]
+    }
+  }
+}
