@@ -8,7 +8,7 @@ export default {
   },
   hero: {
     title: 'Cada calle tiene una historia. Juégala.',
-    lead: 'FreeSolo convierte la ciudad que visitas en misiones cortas de historia. Esta es de Tánger, y la foto se aclara cuando la resuelves.',
+    lead: 'Misiones cortas de historia en la ciudad donde estás. Prueba esta: la foto se aclara cuando la resuelves.',
     wrong: 'Esa no es. Prueba otra vez o pide una pista.',
     won: 'En el juego son 100 millas y el primer sello de tu pasaporte.',
     cta: 'Ver el resto del viaje',
@@ -17,34 +17,34 @@ export default {
   },
   problem: {
     title: 'Puedes cruzar ocho siglos y ver solo una plaza',
-    text: 'Viajar solo es ir a tu ritmo. También es no tener a nadie que te cuente qué estás mirando. La guía recita, y la visita en grupo decide cuándo te vas. FreeSolo te hace una pregunta, y para responder hay que levantar la vista.',
+    text: 'Solo, nadie te cuenta qué estás mirando. FreeSolo te hace una pregunta, y levantas la vista para responder.',
   },
   steps: {
     title: 'Un día en Tánger',
     lead: 'Son pantallas reales de la aplicación.',
     items: [
       [
-        'Di dónde estás',
-        'Elige una ciudad. Las tres primeras misiones de cada una son gratis y sin cuenta.',
+        'Elige una ciudad',
+        'Tres misiones gratis.',
       ],
       [
         'Recibe un paseo',
-        'Di cuántos días tienes. Las misiones se ordenan para ir a pie y se reparten entre ellos.',
+        'Misiones en orden de paseo.',
       ],
       [
         'Mira de cerca',
-        'Cada misión es un lugar real con una pregunta. La foto sigue borrosa hasta que das con la respuesta.',
+        'La foto se aclara al resolverla.',
       ],
       [
-        'Lee qué pasó',
-        'Valen tus propias palabras, en cuatro idiomas. Después se abre la historia, con sus fuentes.',
+        'Lee la historia',
+        'En cuatro idiomas, con fuentes.',
       ],
-      ['Consigue un sello', 'Cada misión da millas y un sello en tu pasaporte. Sella una ciudad entera y ya eres de allí.'],
+      ['Consigue un sello', 'Millas y un sello.'],
     ],
   },
   cities: {
     title: 'Cinco ciudades para empezar',
-    lead: 'Cada misión es un archivo con sus fuentes, en cuatro idiomas. Quien conozca una ciudad puede proponer la siguiente.',
+    lead: 'Cada misión con sus fuentes, en cuatro idiomas.',
   },
   cases: {
     title: 'Para quién',
@@ -113,7 +113,7 @@ export default {
         '38 misiones en Tánger, Oporto, Córdoba, Róterdam y Salzburgo',
         'Francés, inglés, árabe y español',
         'Viajes en grupo con solicitudes, anfitriones y chat',
-        'Una web, y una aplicación para iOS y Android que funciona pero aún no está en las tiendas',
+        'El juego en la web, y en iOS y Android (aún no en las tiendas)',
       ],
     ],
     next: [
